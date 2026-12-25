@@ -1,0 +1,96 @@
+const form = document.getElementById('student-register-form');
+const feedback = document.getElementById('feedback');
+const submit = document.getElementById('submit');
+const requiredIds = ['name', 'email', 'phone', 'password', 'confirmPassword', 'educationLevel', 'school', 'major', 'terms', 'privacy'];
+
+function showError(id, message) {
+  const field = document.getElementById(id);
+  const error = document.getElementById(`${id}-error`);
+  error.textContent = message;
+  error.hidden = !message;
+  field.setAttribute('aria-invalid', String(Boolean(message)));
+}
+
+function clearErrors() {
+  requiredIds.concat('cv').forEach((id) => showError(id, ''));
+  feedback.innerHTML = '';
+}
+
+function validate() {
+  clearErrors();
+  let valid = true;
+  const values = Object.fromEntries(new FormData(form).entries());
+  const password = values.password || '';
+  const email = values.email || '';
+
+  requiredIds.forEach((id) => {
+    const value = id === 'terms' || id === 'privacy' ? document.getElementById(id).checked : String(values[id] || '').trim();
+    if (!value) {
+      showError(id, id === 'terms' ? 'Please agree to the Terms of Service.' : id === 'privacy' ? 'Please agree to the Privacy Policy.' : 'This field is required.');
+      valid = false;
+    }
+  });
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showError('email', 'Enter a valid email address.');
+    valid = false;
+  }
+  if (password && !/(?=.*\d).{8,}/.test(password)) {
+    showError('password', 'Use at least 8 characters and include a number.');
+    valid = false;
+  }
+  if (values.confirmPassword && values.confirmPassword !== password) {
+    showError('confirmPassword', 'Passwords do not match.');
+    valid = false;
+  }
+  const cv = form.elements.cv.files[0];
+  if (cv && (cv.size > 5 * 1024 * 1024 || !/\.(pdf|doc|docx)$/i.test(cv.name))) {
+    showError('cv', 'Upload a PDF, DOC, or DOCX file no larger than 5 MB.');
+    valid = false;
+  }
+  return valid;
+}
+
+form.addEventListener('input', (event) => {
+  if (requiredIds.includes(event.target.id) || event.target.id === 'cv') showError(event.target.id, '');
+});
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (!validate()) return;
+
+  const data = new FormData(form);
+  data.set('role', 'student');
+  data.set('termsAccepted', document.getElementById('terms').checked ? 'true' : 'false');
+  data.set('privacyAccepted', document.getElementById('privacy').checked ? 'true' : 'false');
+  const body = {
+    name: data.get('name'),
+    email: data.get('email'),
+    phone: data.get('phone'),
+    password: data.get('password'),
+    confirmPassword: data.get('confirmPassword'),
+    educationLevel: data.get('educationLevel'),
+    school: data.get('school'),
+    major: data.get('major'),
+    role: 'student',
+    termsAccepted: true,
+    privacyAccepted: true,
+  };
+  submit.disabled = true;
+  try {
+    let result;
+    try {
+      result = await api('/auth/register', { method: 'POST', body: data });
+    } catch (error) {
+      if (!/failed to fetch|load failed|network/i.test(error.message)) throw error;
+      result = frontendDemoRegister(body);
+      feedback.innerHTML = '<p class="registration-feedback registration-feedback-warning">Frontend demo account created. This account is stored only in this browser.</p>';
+    }
+    session.set(result.token, result.user);
+    if (!feedback.innerHTML) feedback.innerHTML = '<p class="registration-feedback registration-feedback-success">Account created. Redirecting to your dashboard…</p>';
+    window.setTimeout(() => location.replace('student.html'), 650);
+  } catch (error) {
+    submit.disabled = false;
+    if (/email already registered/i.test(error.message)) showError('email', 'This email is already registered. Sign in instead.');
+    else feedback.innerHTML = `<p class="registration-feedback registration-feedback-error">${esc(error.message)}</p>`;
+  }
+});
