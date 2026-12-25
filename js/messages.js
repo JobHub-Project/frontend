@@ -1,11 +1,11 @@
-﻿const currentUser = session.user;
+const currentUser = session.user;
 const applicationId = new URLSearchParams(location.search).get('application_id');
 const messageList = document.getElementById('message-list');
 const feedback = document.getElementById('message-feedback');
 const form = document.getElementById('message-form');
 const contentField = document.getElementById('message-content');
 
-if (!currentUser || !['seeker', 'employer'].includes(currentUser.role)) {
+if (!currentUser || !['student', 'employer'].includes(currentUser.role)) {
   location.replace('login.html');
 } else {
   renderNav('../');

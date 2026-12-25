@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Registration – JobHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body class="registration-page">
+  <main class="registration-shell registration-form-shell">
+    <a class="registration-brand" href="../index.html">JobHub<span>.</span></a>
+    <section class="registration-card">
+      <aside class="registration-aside">
+        <p class="registration-kicker">STUDENT / JOB SEEKER</p>
+        <h1>Build your career with JobHub.</h1>
+        <p>Create an account to explore job opportunities, apply for jobs, save jobs, and track your applications.</p>
+        <div class="registration-switch" aria-label="Registration type">
+          <a class="active" href="register-student.html" aria-current="page">Student</a>
+          <a href="register-employer.html">Employer</a>
+        </div>
+      </aside>
+      <div class="registration-form-panel">
+        <div class="registration-form-heading">
+          <h2>Create Student Account</h2>
+          <p>Fill in your details to get started.</p>
+        </div>
+        <div id="feedback" aria-live="polite"></div>
+        <form id="student-register-form" class="registration-form" novalidate>
+          <div class="registration-field registration-field-wide">
+            <label for="name">Full Name</label>
+            <input id="name" name="name" autocomplete="name" required>
+            <small id="name-error" hidden></small>
+          </div>
+          <div class="registration-field">
+            <label for="email">Email Address</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+            <small id="email-error" hidden></small>
+          </div>
+          <div class="registration-field">
+            <label for="phone">Phone Number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+            <small id="phone-error" hidden></small>
+          </div>
+          <div class="registration-field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="new-password" required>
+            <small id="password-error" hidden></small>
+          </div>
+          <div class="registration-field">
+            <label for="confirmPassword">Confirm Password</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required>
+            <small id="confirmPassword-error" hidden></small>
+          </div>
+          <div class="registration-field">
+            <label for="educationLevel">Education Level</label>
+            <select id="educationLevel" name="educationLevel" required>
+              <option value="">Select education level</option>
+              <option>High School</option>
+              <option>Diploma</option>
+              <option>Bachelor's Degree</option>
+              <option>Master's Degree</option>
+              <option>Other</option>
+            </select>
+            <small id="educationLevel-error" hidden></small>
+          </div>
+          <div class="registration-field">
+            <label for="school">University / School</label>
+            <input id="school" name="school" autocomplete="organization" required>
+            <small id="school-error" hidden></small>
+          </div>
+          <div class="registration-field registration-field-wide">
+            <label for="major">Major / Study Field</label>
+            <input id="major" name="major" required>
+            <small id="major-error" hidden></small>
+          </div>
+          <div class="registration-field registration-field-wide">
+            <label for="cv">Upload CV / Resume <span>(optional)</span></label>
+            <input id="cv" name="cv" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+            <small class="registration-field-help">PDF, DOC, or DOCX up to 5 MB.</small>
+            <small id="cv-error" hidden></small>
+          </div>
+          <div class="registration-consents registration-field-wide">
+            <label><input id="terms" name="terms" type="checkbox"><span>I agree to the Terms of Service.</span></label>
+            <small id="terms-error" hidden></small>
+            <label><input id="privacy" name="privacy" type="checkbox"><span>I agree to the Privacy Policy.</span></label>
+            <small id="privacy-error" hidden></small>
+          </div>
+          <button id="submit" class="registration-submit registration-field-wide" type="submit">Create Student Account</button>
+        </form>
+        <p class="registration-signin">Already have an account? <a href="login.html">Sign In</a></p>
+      </div>
+    </section>
+  </main>
+  <script src="../js/api.js"></script>
+  <script src="../js/register-student.js"></script>
+</body>
+</html>
