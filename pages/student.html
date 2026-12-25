@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Dashboard – JobHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body class="reference-page dashboard-page student-dashboard-page">
+  <header class="dashboard-topbar">
+    <a class="dashboard-brand" href="../index.html"><span aria-hidden="true">▰</span> JobHub.</a>
+    <nav class="dashboard-topnav" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <a href="jobs.html">Jobs</a>
+      <a href="companies.html">Companies</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="dashboard-top-actions">
+      <a class="dashboard-notification" href="#" aria-label="Notifications">♧</a>
+      <a class="dashboard-account" href="profile.html" aria-label="Student profile">♙</a>
+    </div>
+  </header>
+  <div class="dashboard-shell">
+    <aside class="dashboard-sidebar">
+      <div>
+        <div class="dashboard-user">
+          <span class="dashboard-user-avatar" aria-hidden="true">♙</span>
+          <strong id="sidebar-name">Student</strong>
+        </div>
+        <nav aria-label="Student navigation">
+          <a class="active" href="student.html"><span aria-hidden="true">▦</span>Dashboard</a>
+          <a href="jobs.html"><span aria-hidden="true">⌕</span>Find Jobs</a>
+          <a href="saved.html"><span aria-hidden="true">♡</span>Saved Jobs</a>
+          <a href="applications.html"><span aria-hidden="true">▤</span>My Applications</a>
+          <a href="profile.html"><span aria-hidden="true">♙</span>My Profile</a>
+        </nav>
+      </div>
+      <button id="dashboard-logout" type="button"><span aria-hidden="true">↪</span>Log Out</button>
+    </aside>
+    <main class="dashboard-main">
+      <section class="dashboard-welcome">
+        <div>
+          <h1 id="welcome">Welcome back!</h1>
+          <p>Let’s build your career together!</p>
+          <a class="dashboard-welcome-action" href="jobs.html">Explore Jobs</a>
+        </div>
+        <div class="dashboard-art" aria-hidden="true"><span>[Hero Illustration]</span></div>
+      </section>
+      <div id="feedback" class="dashboard-feedback"></div>
+      <section class="student-dashboard-cards" aria-label="Career tools">
+        <a class="student-dashboard-card" href="profile.html">
+          <span class="student-card-icon student-readiness-icon" aria-hidden="true"><strong id="readiness-ring">75%</strong></span>
+          <strong>Career Readiness Score</strong>
+          <small>View Details →</small>
+        </a>
+        <a class="student-dashboard-card" href="profile.html">
+          <span class="student-card-icon" aria-hidden="true">▥</span>
+          <strong>Skill Gap Detector</strong>
+          <small>Check Skills →</small>
+        </a>
+        <a class="student-dashboard-card" href="jobs.html">
+          <span class="student-card-icon" aria-hidden="true">✦</span>
+          <strong>Recommended Jobs for You</strong>
+          <small>View Jobs →</small>
+        </a>
+      </section>
+      <section class="dashboard-section student-top-picks">
+        <div class="dashboard-section-heading">
+          <h2>Top Job Picks</h2>
+          <a href="jobs.html">See all →</a>
+        </div>
+        <div id="recommendations" class="dashboard-recommendations"></div>
+      </section>
+    </main>
+  </div>
+  <script src="../js/api.js"></script>
+  <script src="../js/student.js"></script>
+</body>
+</html>

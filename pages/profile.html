@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Profile – JobHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-[#F3F4F6] text-[#1F2937]">
+  <header id="nav" class="border-b border-slate-200 bg-white"></header>
+  <main class="mx-auto max-w-5xl px-5 py-8">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div><h1 class="text-3xl font-extrabold">Student Profile</h1><p class="mt-1 text-sm text-slate-500">Keep your information and CV up to date.</p></div>
+      <a class="text-sm font-semibold text-blue-700" href="student.html">Back to dashboard</a>
+    </div>
+    <div id="feedback" class="mt-4"></div>
+    <form id="profile-form" class="mt-5 grid gap-5 lg:grid-cols-[1fr_300px]">
+      <div class="grid gap-5">
+        <section class="rounded-lg border border-slate-200 bg-white p-5">
+          <h2 class="mb-4 text-lg font-extrabold">Personal information</h2>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div><label class="mb-1 block text-sm font-semibold" for="name">Full name</label><input id="name" name="name" class="h-10 w-full rounded border border-slate-300 px-3" required></div>
+            <div><label class="mb-1 block text-sm font-semibold" for="email">Email</label><input id="email" name="email" type="email" class="h-10 w-full rounded border border-slate-200 bg-slate-50 px-3" readonly></div>
+            <div><label class="mb-1 block text-sm font-semibold" for="phone">Phone number</label><input id="phone" name="phone" type="tel" class="h-10 w-full rounded border border-slate-300 px-3"></div>
+            <div><label class="mb-1 block text-sm font-semibold" for="location">Location</label><input id="location" name="location" class="h-10 w-full rounded border border-slate-300 px-3"></div>
+            <div><label class="mb-1 block text-sm font-semibold" for="school">School / University</label><input id="school" name="school" class="h-10 w-full rounded border border-slate-300 px-3"></div>
+            <div><label class="mb-1 block text-sm font-semibold" for="major">Major</label><input id="major" name="major" class="h-10 w-full rounded border border-slate-300 px-3"></div>
+            <div><label class="mb-1 block text-sm font-semibold" for="graduation_year">Graduation year</label><input id="graduation_year" name="graduation_year" type="number" min="1950" max="2040" class="h-10 w-full rounded border border-slate-300 px-3"></div>
+            <div class="sm:col-span-2"><label class="mb-1 block text-sm font-semibold" for="bio">Bio</label><textarea id="bio" name="bio" rows="3" maxlength="2000" class="w-full rounded border border-slate-300 p-3"></textarea></div>
+          </div>
+        </section>
+        <section class="rounded-lg border border-slate-200 bg-white p-5">
+          <h2 class="mb-4 text-lg font-extrabold">Education</h2>
+          <label class="mb-1 block text-sm font-semibold" for="education">Degree, institution, and years</label>
+          <textarea id="education" name="education" rows="3" class="w-full rounded border border-slate-300 p-3" placeholder="e.g. Computer Science, University, 2022–2026"></textarea>
+        </section>
+        <section class="rounded-lg border border-slate-200 bg-white p-5">
+          <h2 class="mb-4 text-lg font-extrabold">Skills and experience</h2>
+          <label class="mb-1 block text-sm font-semibold" for="skills">Skills</label>
+          <input id="skills" name="skills" class="mb-4 h-10 w-full rounded border border-slate-300 px-3" placeholder="Separate skills with commas">
+          <label class="mb-1 block text-sm font-semibold" for="experience">Experience</label>
+          <textarea id="experience" name="experience" rows="4" class="w-full rounded border border-slate-300 p-3" placeholder="Roles, companies, and relevant experience"></textarea>
+        </section>
+        <section class="rounded-lg border border-slate-200 bg-white p-5">
+          <h2 class="mb-3 text-lg font-extrabold">Profile completion</h2>
+          <div class="h-2 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-label="Profile completion" aria-valuemin="0" aria-valuemax="100">
+            <div id="completion-bar" class="h-full rounded-full bg-[#1E3A5F] transition-all"></div>
+          </div>
+          <p id="completion-text" class="mt-2 text-sm text-slate-500"></p>
+        </section>
+        <button class="w-fit rounded bg-[#2563EB] px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700" type="submit">Save Changes</button>
+      </div>
+      <aside class="h-fit rounded-lg border border-slate-200 bg-white p-5">
+        <section class="border-b border-slate-200 pb-5">
+          <h2 class="font-extrabold">Career Readiness Score</h2>
+          <div class="mt-4 flex items-center gap-4">
+            <div id="readiness-score" class="grid h-20 w-20 shrink-0 place-items-center rounded-full border-8 border-blue-100 text-xl font-extrabold text-[#1E3A5F]">0</div>
+            <div>
+              <p id="readiness-label" class="font-bold">Needs improvement</p>
+              <p class="mt-1 text-xs leading-4 text-slate-500">A profile guide, not a guarantee of employment.</p>
+            </div>
+          </div>
+          <div id="readiness-suggestions" class="mt-4 grid gap-2 text-sm text-slate-600"></div>
+        </section>
+        <h2 class="mt-5 font-extrabold">CV / Resume</h2>
+        <p class="mt-2 text-sm leading-5 text-slate-500">Add a shareable PDF or DOCX link. You can update it at any time.</p>
+        <label class="mb-1 mt-4 block text-sm font-semibold" for="cv_url">CV link</label>
+        <input id="cv_url" name="cv_url" type="url" class="h-10 w-full rounded border border-slate-300 px-3" placeholder="https://…">
+        <label class="mb-1 mt-4 block text-sm font-semibold" for="portfolio_url">Portfolio link</label>
+        <input id="portfolio_url" name="portfolio_url" type="url" class="h-10 w-full rounded border border-slate-300 px-3" placeholder="https://…">
+        <p id="cv-state" class="mt-3 break-all text-xs text-slate-500"></p>
+      </aside>
+    </form>
+  </main>
+  <script src="../js/api.js"></script>
+  <script src="../js/profile.js"></script>
+</body>
+</html>

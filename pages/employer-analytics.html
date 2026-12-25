@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hiring Analytics | JobHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-[#F8F9FA] text-[#111827]">
+  <header id="nav" class="border-b border-slate-200 bg-white"></header>
+  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div><p class="text-sm font-bold uppercase tracking-wide text-slate-500">Employer portal</p><h1 class="mt-1 text-3xl font-extrabold">Hiring analytics</h1></div>
+      <a class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 no-underline" href="employer-applicants.html">Review applicants</a>
+    </div>
+    <div id="analytics-feedback" class="mt-4" aria-live="polite"></div>
+    <div class="mt-6 grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(260px,1fr)]">
+      <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="text-lg font-extrabold">Applications over the last six months</h2>
+        <p class="mt-1 text-sm text-slate-500">Monthly applications across your job postings.</p>
+        <canvas id="applications-chart" class="mt-5 h-64 w-full" role="img" aria-label="Monthly application counts"></canvas>
+        <div id="monthly-summary" class="mt-4"></div>
+      </section>
+      <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="text-lg font-extrabold">Application pipeline</h2>
+        <p class="mt-1 text-sm text-slate-500">Current status across all your job postings.</p>
+        <ul id="pipeline-list" class="mt-4 space-y-3"></ul>
+      </section>
+    </div>
+  </main>
+  <script src="../js/api.js"></script>
+  <script src="../js/employer-analytics.js"></script>
+</body>
+</html>

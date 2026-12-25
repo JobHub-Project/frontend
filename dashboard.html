@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Dashboard – JobHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script>
+    (() => {
+      let user = null;
+      try { user = JSON.parse(localStorage.getItem('jh_user') || 'null'); } catch (_) {}
+      if (!localStorage.getItem('jh_token') || !user) {
+        location.replace('home.html');
+        return;
+      }
+      if (user.role !== 'student') {
+        location.replace(user.role === 'employer' ? 'pages/employer.html' : 'pages/admin.html');
+      }
+    })();
+  </script>
+</head>
+<body class="reference-page dashboard-page student-dashboard-page">
+  <header class="dashboard-topbar">
+    <a class="dashboard-brand" href="dashboard.html"><span aria-hidden="true">▰</span> JobHub.</a>
+    <nav class="dashboard-topnav" aria-label="Main navigation">
+      <a href="index.html" data-dashboard-view="dashboard">Home</a>
+      <a href="#jobs" data-dashboard-view="jobs">Jobs</a>
+      <a href="#companies" data-dashboard-view="companies">Companies</a>
+    </nav>
+  </header>
+  <div class="dashboard-shell">
+    <aside class="dashboard-sidebar">
+      <div>
+        <div class="dashboard-user">
+          <span id="dashboard-user-avatar" class="dashboard-user-avatar" aria-hidden="true">MP</span>
+          <strong id="dashboard-user-name">Meta Poleng</strong>
+        </div>
+        <nav aria-label="Student navigation">
+          <a class="active" href="index.html" data-dashboard-view="dashboard"><span aria-hidden="true">▦</span>Dashboard</a>
+          <a href="#jobs" data-dashboard-view="jobs"><span aria-hidden="true">⌕</span>Find Jobs</a>
+          <a href="#saved" data-dashboard-view="saved"><span aria-hidden="true">♡</span>Saved Jobs</a>
+          <a href="#applications" data-dashboard-view="applications"><span aria-hidden="true">▤</span>My Applications</a>
+          <a href="#settings" data-dashboard-view="settings"><span aria-hidden="true">♙</span>My Profile</a>
+        </nav>
+      </div>
+      <button id="dashboard-logout" class="dashboard-sidebar-logout" type="button"><span aria-hidden="true">↪</span>Log Out</button>
+    </aside>
+    <main class="dashboard-main">
+      <div id="dashboard-view">
+      <section class="dashboard-welcome">
+        <div>
+          <h1 id="dashboard-welcome-name">Welcome back, Meta!</h1>
+          <p>Let’s build your career together!</p>
+          <a class="dashboard-welcome-action" href="#jobs" data-dashboard-view="jobs">Explore Jobs →</a>
+        </div>
+      </section>
+      <section class="student-dashboard-cards" aria-label="Career tools">
+        <a class="student-dashboard-card" href="#settings" data-dashboard-view="settings">
+          <span class="student-card-icon student-readiness-icon" aria-hidden="true"><strong>75%</strong></span>
+          <strong>Career Readiness Score</strong>
+          <small>View Details →</small>
+        </a>
+        <a class="student-dashboard-card" href="#skills" data-dashboard-view="skills">
+          <span class="student-card-icon" aria-hidden="true">▥</span>
+          <strong>Skill Gap Detector</strong>
+          <small>Check Skills →</small>
+        </a>
+        <a class="student-dashboard-card" href="#jobs" data-dashboard-view="jobs">
+          <span class="student-card-icon" aria-hidden="true">☆</span>
+          <strong>Recommended Jobs for You</strong>
+          <small>View Jobs →</small>
+        </a>
+      </section>
+      <section class="dashboard-section student-top-picks">
+        <div class="dashboard-section-heading">
+          <h2>Top Job Picks</h2>
+          <a href="#jobs" data-dashboard-view="jobs">See all →</a>
+        </div>
+        <div class="dashboard-recommendations">
+          <article class="dashboard-job-card">
+            <div class="dashboard-job-heading">
+              <span class="student-card-icon" aria-hidden="true">[G]</span>
+              <div class="dashboard-job-title">
+                <a href="pages/job.html">Junior Web Developer</a>
+                <p>Google · Phnom Penh</p>
+              </div>
+              <strong>$800 – $1,200</strong>
+            </div>
+            <div class="dashboard-job-meta">
+              <span>Hybrid</span>
+              <span>Full-time</span>
+            </div>
+          </article>
+        </div>
+      </section>
+      </div>
+      <section id="jobs-view" class="dashboard-jobs-view" hidden>
+        <div class="dashboard-jobs-heading">
+          <div>
+            <p class="dashboard-view-eyebrow">Career opportunities</p>
+            <h1>Find your next job</h1>
+            <p>Explore the latest roles matched to your interests and skills.</p>
+          </div>
+          <button id="close-jobs-view" type="button">Back to Dashboard</button>
+        </div>
+        <form id="dashboard-job-search" class="dashboard-job-search">
+          <label class="sr-only" for="dashboard-job-query">Search jobs</label>
+          <span class="dashboard-search-icon" aria-hidden="true">⌕</span>
+          <input id="dashboard-job-query" type="search" placeholder="Job title, company or keyword">
+          <button type="submit">Search jobs</button>
+        </form>
+        <div class="dashboard-job-toolbar">
+          <div class="dashboard-job-filters" aria-label="Job filters">
+            <button class="active" type="button" data-job-filter="">All jobs</button>
+            <button type="button" data-job-filter="Full-time">Full-time</button>
+            <button type="button" data-job-filter="Hybrid">Hybrid</button>
+            <button type="button" data-job-filter="Remote">Remote</button>
+          </div>
+          <span id="dashboard-job-count" class="dashboard-job-count"></span>
+        </div>
+        <div id="dashboard-job-results" class="dashboard-job-results"></div>
+      </section>
+      <section id="job-detail-view" class="dashboard-job-detail" hidden>
+        <button id="close-job-detail" class="dashboard-detail-back" type="button">← Back to jobs</button>
+        <div id="dashboard-job-detail-content"></div>
+      </section>
+      <section id="companies-view" class="dashboard-companies-view" hidden>
+        <div class="dashboard-jobs-heading">
+          <div>
+            <h1>Companies</h1>
+            <p>Explore organizations across Cambodia.</p>
+          </div>
+          <button id="close-companies-view" type="button">Back to Dashboard</button>
+        </div>
+        <form id="dashboard-company-search" class="dashboard-job-search">
+          <label class="sr-only" for="dashboard-company-query">Search companies</label>
+          <input id="dashboard-company-query" type="search" placeholder="Search companies...">
+          <button type="submit">Search</button>
+        </form>
+        <div id="dashboard-company-results" class="dashboard-company-results"></div>
+      </section>
+      <section id="company-detail-view" class="dashboard-company-detail" hidden>
+        <button id="close-company-detail" class="dashboard-detail-back" type="button">← Back to companies</button>
+        <div id="dashboard-company-detail-content"></div>
+      </section>
+      <section id="saved-view" class="dashboard-jobs-view" hidden>
+        <div class="dashboard-jobs-heading">
+          <div>
+            <h1>Saved Jobs</h1>
+            <p>Jobs you have saved for later.</p>
+          </div>
+          <button id="close-saved-view" type="button">Back to Dashboard</button>
+        </div>
+        <form id="dashboard-saved-search" class="dashboard-job-search">
+          <label class="sr-only" for="dashboard-saved-query">Search saved jobs</label>
+          <span class="dashboard-search-icon" aria-hidden="true">⌕</span>
+          <input id="dashboard-saved-query" type="search" placeholder="Search your saved jobs">
+          <button type="submit">Search</button>
+        </form>
+        <div id="dashboard-saved-count" class="dashboard-saved-count"></div>
+        <div id="dashboard-saved-results" class="dashboard-job-results"></div>
+      </section>
+      <section id="applications-view" class="dashboard-jobs-view dashboard-applications-view" hidden>
+        <div class="dashboard-jobs-heading">
+          <div>
+            <h1>My Applications</h1>
+            <p>Track the jobs you have applied for.</p>
+          </div>
+          <button id="close-applications-view" type="button">Back to Dashboard</button>
+        </div>
+        <form id="dashboard-application-search" class="dashboard-job-search">
+          <label class="sr-only" for="dashboard-application-query">Search applications</label>
+          <span class="dashboard-search-icon" aria-hidden="true">⌕</span>
+          <input id="dashboard-application-query" type="search" placeholder="Search applications">
+          <button type="submit">Search</button>
+        </form>
+        <div class="dashboard-status-tabs" aria-label="Filter applications">
+          <button class="active" type="button" data-application-status="">All</button>
+          <button type="button" data-application-status="Pending">Pending</button>
+          <button type="button" data-application-status="Accepted">Accepted</button>
+          <button type="button" data-application-status="Interview">Interview</button>
+          <button type="button" data-application-status="Rejected">Rejected</button>
+        </div>
+        <div id="dashboard-application-count" class="dashboard-saved-count"></div>
+        <div id="dashboard-application-results" class="dashboard-job-results"></div>
+      </section>
+      <section id="settings-view" class="dashboard-settings-view" hidden>
+        <div class="dashboard-jobs-heading">
+          <div>
+            <h1>My Profile</h1>
+            <p>Keep your personal and career information up to date.</p>
+          </div>
+          <button id="close-settings-view" type="button">Back to Dashboard</button>
+        </div>
+        <form id="dashboard-profile-form" class="dashboard-profile-grid">
+          <section class="dashboard-profile-card">
+            <h2>Personal Information</h2>
+            <div class="dashboard-profile-fields">
+              <label>Full name<input name="name" type="text" value="Meta Poleng"></label>
+              <label>Email<input name="email" type="email" value="meta@example.com"></label>
+              <label>Phone number<input name="phone" type="tel" placeholder="Phone number"></label>
+              <label>Location<input name="location" type="text" placeholder="Location"></label>
+              <label>School / University<input name="school" type="text" placeholder="School / University"></label>
+              <label>Major<input name="major" type="text" placeholder="Major"></label>
+              <label>Graduation year<input name="graduation" type="text" placeholder="Graduation year"></label>
+              <label class="dashboard-profile-wide">Bio<textarea name="bio" rows="4" placeholder="Tell employers about yourself"></textarea></label>
+            </div>
+          </section>
+          <aside class="dashboard-profile-card dashboard-profile-summary">
+            <h2>Career Readiness</h2>
+            <div class="dashboard-profile-readiness">
+              <span class="student-card-icon student-readiness-icon"><strong>75%</strong></span>
+              <div>
+                <strong>Looking good</strong>
+                <p>Complete your profile to improve your readiness.</p>
+              </div>
+            </div>
+            <div class="dashboard-profile-links">
+              <label>CV / Resume<input name="cv" type="url" placeholder="https://"></label>
+              <label>Portfolio link<input name="portfolio" type="url" placeholder="https://"></label>
+            </div>
+            <button type="submit">Save Profile</button>
+            <p id="dashboard-profile-status" class="dashboard-profile-status" role="status"></p>
+          </aside>
+        </form>
+      </section>
+      <section id="skills-view" class="dashboard-skills-view" hidden>
+        <div class="dashboard-jobs-heading">
+          <div>
+            <p class="dashboard-view-eyebrow">Career growth</p>
+            <h1>Skill Gap Detector</h1>
+            <p>Compare your skills with the roles you want and find the gaps to close.</p>
+          </div>
+          <button id="close-skills-view" type="button">Back to Dashboard</button>
+        </div>
+        <div class="dashboard-skills-summary">
+          <div>
+            <strong>JavaScript</strong>
+            <span>Matching role: Junior Web Developer</span>
+          </div>
+          <div class="dashboard-skills-score"><strong>68%</strong><span>Skill match</span></div>
+        </div>
+        <div class="dashboard-skills-grid">
+          <section class="dashboard-skills-card">
+            <div class="dashboard-skills-card-heading">
+              <h2>Your skills</h2>
+              <span>5 skills</span>
+            </div>
+            <ul class="dashboard-skill-list">
+              <li><span>HTML &amp; CSS</span><strong class="skill-level strong">Strong</strong></li>
+              <li><span>JavaScript</span><strong class="skill-level strong">Strong</strong></li>
+              <li><span>Git</span><strong class="skill-level intermediate">Intermediate</strong></li>
+              <li><span>React</span><strong class="skill-level beginner">Beginner</strong></li>
+              <li><span>Problem solving</span><strong class="skill-level strong">Strong</strong></li>
+            </ul>
+          </section>
+          <section class="dashboard-skills-card">
+            <div class="dashboard-skills-card-heading">
+              <h2>Skills to improve</h2>
+              <span>3 priorities</span>
+            </div>
+            <ul class="dashboard-improvement-list">
+              <li><div><strong>React</strong><p>Build component-based applications.</p></div><span>High priority</span></li>
+              <li><div><strong>REST APIs</strong><p>Connect frontends to web services.</p></div><span>High priority</span></li>
+              <li><div><strong>Testing</strong><p>Learn unit and integration testing.</p></div><span>Medium priority</span></li>
+            </ul>
+          </section>
+        </div>
+        <section class="dashboard-skills-actions">
+          <div><h2>Recommended next steps</h2><p>Small learning goals that will improve your match for this role.</p></div>
+          <a href="#jobs" data-dashboard-view="jobs">Explore matching jobs</a>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script>
+    const dashboardView = document.getElementById('dashboard-view');
+    const jobsView = document.getElementById('jobs-view');
+    const companiesView = document.getElementById('companies-view');
+    const savedView = document.getElementById('saved-view');
+    const applicationsView = document.getElementById('applications-view');
+    const settingsView = document.getElementById('settings-view');
+    const skillsView = document.getElementById('skills-view');
+    const jobResults = document.getElementById('dashboard-job-results');
+    const jobQuery = document.getElementById('dashboard-job-query');
+    const companyResults = document.getElementById('dashboard-company-results');
+    const companyQuery = document.getElementById('dashboard-company-query');
+    const savedResults = document.getElementById('dashboard-saved-results');
+    const savedQuery = document.getElementById('dashboard-saved-query');
+    const applicationResults = document.getElementById('dashboard-application-results');
+    const applicationQuery = document.getElementById('dashboard-application-query');
+    let applicationStatus = '';
+    let jobFilter = '';
+
+    function profileInitials(name) {
+      return String(name || '')
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(part => part.charAt(0).toUpperCase())
+        .join('') || 'U';
+    }
+
+    function applyProfile(profile) {
+      const name = String(profile.name || 'Meta Poleng').trim() || 'Meta Poleng';
+      const firstName = name.split(/\s+/)[0];
+      document.getElementById('dashboard-user-name').textContent = name;
+      document.getElementById('dashboard-user-avatar').textContent = profileInitials(name);
+      document.getElementById('dashboard-welcome-name').textContent = `Welcome back, ${firstName}!`;
+    }
+
+    function loadProfile() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('jobhub-profile') || 'null');
+        if (!saved) return;
+        const form = document.getElementById('dashboard-profile-form');
+        Object.entries(saved).forEach(([key, value]) => {
+          if (form.elements[key] && typeof value === 'string') form.elements[key].value = value;
+        });
+        applyProfile(saved);
+      } catch (_) {}
+    }
+
+    loadProfile();
+    const dashboardJobs = [
+      { title: 'Junior Web Developer', company: 'Google', location: 'Phnom Penh', arrangement: 'Hybrid', type: 'Full-time', salary: '$800 – $1,200', posted: '2 hours ago', featured: true, cover: 'assets/company-photos/modern-workspace.jpg', logo: '' },
+      { title: 'Digital Marketing Assistant', company: 'Smart Axiata', location: 'Phnom Penh', arrangement: 'Hybrid', type: 'Full-time', salary: '$350 – $600', posted: 'Today', cover: 'assets/company-photos/smart-axiata.png', logo: 'img/smart-axiata.png' },
+      { title: 'Customer Service Officer', company: 'Canadia Bank', location: 'Phnom Penh', arrangement: 'On-site', type: 'Full-time', salary: '$300 – $500', posted: 'Today', cover: 'assets/company-photos/canadia-bank.png', logo: 'img/canadai.png' },
+      { title: 'Junior UI/UX Designer', company: 'Prince Bank', location: 'Phnom Penh', arrangement: 'Remote', type: 'Full-time', salary: '$500 – $900', posted: '1 day ago', cover: 'assets/company-photos/prince-bank.png', logo: 'img/prince-bank.png' },
+      { title: 'Data Analyst Intern', company: 'Wing Bank', location: 'Phnom Penh', arrangement: 'On-site', type: 'Internship', salary: '$250 – $400', posted: '1 day ago', cover: 'assets/company-photos/wing-bank.png', logo: 'img/Wing%20.png' },
+      { title: 'IT Support Specialist', company: 'Cellcard', location: 'Phnom Penh', arrangement: 'On-site', type: 'Full-time', salary: '$450 – $750', posted: '2 days ago', cover: 'assets/company-photos/cellcard.png', logo: 'img/cellcard.png' }
+    ];
+    const dashboardCompanies = [
+      { name: 'Google', industry: 'Technology', location: 'Phnom Penh', openJobs: 12, cover: 'assets/company-photos/modern-workspace.jpg', logo: '', description: 'Technology company building products and services that help people find information and work more efficiently.' },
+      { name: 'Smart Axiata', industry: 'Telecommunications', location: 'Phnom Penh', openJobs: 8, cover: 'assets/company-photos/smart-axiata.png', logo: 'img/smart-axiata.png', description: 'One of Cambodia’s leading mobile and digital service providers, connecting people and businesses.' },
+      { name: 'Canadia Bank', industry: 'Banking', location: 'Phnom Penh', openJobs: 5, cover: 'assets/company-photos/canadia-bank.png', logo: 'img/canadai.png', description: 'A Cambodian bank providing retail, commercial and digital financial services.' }
+    ];
+    const savedJobs = [dashboardJobs[0], dashboardJobs[1]];
+    const applications = [
+      { title: 'Junior Web Developer', company: 'Google', location: 'Phnom Penh', status: 'Pending', date: 'Applied Dec 18' },
+      { title: 'Digital Marketing Assistant', company: 'Smart Axiata', location: 'Phnom Penh', status: 'Interview', date: 'Applied Dec 15' }
+    ];
+
+    function renderDashboardJobs(query = '') {
+      const term = query.trim().toLowerCase();
+      const jobs = dashboardJobs.filter(job => {
+        const matchesSearch = !term || [job.title, job.company, job.location].some(value => value.toLowerCase().includes(term));
+        const matchesFilter = !jobFilter || job.type === jobFilter || job.arrangement === jobFilter;
+        return matchesSearch && matchesFilter;
+      });
+      document.getElementById('dashboard-job-count').textContent = `${jobs.length} new ${jobs.length === 1 ? 'job' : 'jobs'} found`;
+      jobResults.innerHTML = jobs.map(job => `
+        <article class="dashboard-job-card dashboard-inpage-job" data-job-index="${dashboardJobs.indexOf(job)}" tabindex="0">
+          <div class="dashboard-job-cover" style="background-image: url('${job.cover}')">
+            ${job.logo
+              ? `<img class="dashboard-company-logo" src="${job.logo}" alt="${job.company} logo">`
+              : `<span class="dashboard-company-logo dashboard-company-logo-text" aria-label="${job.company} logo">${job.company.charAt(0)}</span>`}
+          </div>
+          <div class="dashboard-job-heading">
+            <div class="dashboard-job-title">
+              <strong>${job.title}</strong>
+              <p>${job.company}</p>
+              <p class="dashboard-job-location"><span aria-hidden="true">⌖</span> ${job.location}</p>
+            </div>
+            <div class="dashboard-job-price">
+              ${job.featured ? '<span class="dashboard-featured-label">Featured</span>' : ''}
+              <strong>${job.salary}</strong>
+              <small>/ month</small>
+            </div>
+          </div>
+          <div class="dashboard-job-meta">
+            <span>${job.arrangement}</span>
+            <span>${job.type}</span>
+            <small>${job.posted}</small>
+          </div>
+        </article>`).join('') || '<p class="dashboard-jobs-empty">No jobs match your search.</p>';
+      document.querySelectorAll('[data-job-index]').forEach(card => {
+        const openDetail = () => openJobDetail(Number(card.dataset.jobIndex));
+        card.addEventListener('click', openDetail);
+        card.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            openDetail();
+          }
+        });
+      });
+    }
+
+    function openJobDetail(index) {
+      const job = dashboardJobs[index];
+      if (!job) return;
+      jobsView.hidden = true;
+      document.getElementById('job-detail-view').hidden = false;
+      document.getElementById('dashboard-job-detail-content').innerHTML = `
+        <div class="dashboard-detail-cover" style="background-image: linear-gradient(180deg, rgba(15,23,42,.08), rgba(15,23,42,.72)), url('${job.cover}')">
+          ${job.logo
+            ? `<img class="dashboard-detail-logo" src="${job.logo}" alt="${job.company} logo">`
+            : `<span class="dashboard-detail-logo dashboard-detail-logo-text" aria-label="${job.company} logo">${job.company.charAt(0)}</span>`}
+          <div>
+            <span>${job.company}</span>
+            <h1>${job.title}</h1>
+          </div>
+        </div>
+        <div class="dashboard-detail-body">
+          <div>
+            <p class="dashboard-detail-location">⌖ ${job.location}</p>
+            <h2>About the role</h2>
+            <p>Join ${job.company} and contribute to a growing team in Phnom Penh. This ${job.type.toLowerCase()} role offers a collaborative environment and opportunities to build practical experience.</p>
+            <h2>Responsibilities</h2>
+            <ul><li>Work with the team to deliver assigned projects.</li><li>Communicate progress and collaborate across departments.</li><li>Learn new tools and contribute ideas that improve results.</li></ul>
+          </div>
+          <aside>
+            <strong>${job.salary}</strong>
+            <small>/ month</small>
+            <div class="dashboard-detail-tags"><span>${job.type}</span><span>${job.arrangement}</span></div>
+            <button type="button">Apply for this job</button>
+          </aside>
+        </div>`;
+    }
+
+    function renderDashboardCompanies(query = '') {
+      const term = query.trim().toLowerCase();
+      const companies = dashboardCompanies.filter(company =>
+        !term || [company.name, company.industry, company.location].some(value => value.toLowerCase().includes(term))
+      );
+      companyResults.innerHTML = companies.map(company => `
+        <article class="dashboard-company-card" data-company-name="${company.name}" tabindex="0" role="button" aria-label="View ${company.name}">
+          <div class="dashboard-company-cover" style="background-image: url('${company.cover}')">
+            ${company.logo
+              ? `<img class="dashboard-company-card-logo" src="${company.logo}" alt="${company.name} logo">`
+              : `<span class="dashboard-company-card-logo dashboard-company-card-logo-text" aria-label="${company.name} logo">${company.name.charAt(0)}</span>`}
+          </div>
+          <div class="dashboard-company-card-body">
+            <strong>${company.name}</strong>
+            <p class="dashboard-company-meta">${company.industry} · ${company.location}</p>
+            <p class="dashboard-company-description">${company.description}</p>
+            <div class="dashboard-company-card-actions">
+              <span class="dashboard-company-jobs">${company.openJobs} open jobs</span>
+              <span class="dashboard-company-view-link">View company →</span>
+            </div>
+          </div>
+        </article>`).join('') || '<p class="dashboard-jobs-empty">No companies match your search.</p>';
+      document.querySelectorAll('[data-company-name]').forEach(card => {
+        const openDetail = () => openCompanyDetail(card.dataset.companyName);
+        card.addEventListener('click', openDetail);
+        card.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            openDetail();
+          }
+        });
+      });
+    }
+
+    function openCompanyDetail(companyName) {
+      const company = dashboardCompanies.find(item => item.name === companyName);
+      if (!company) return;
+      companiesView.hidden = true;
+      document.getElementById('company-detail-view').hidden = false;
+      document.getElementById('dashboard-company-detail-content').innerHTML = `
+        <div class="dashboard-company-detail-cover" style="background-image: linear-gradient(180deg, rgba(15,23,42,.08), rgba(15,23,42,.72)), url('${company.cover}')">
+          ${company.logo
+            ? `<img class="dashboard-company-detail-logo" src="${company.logo}" alt="${company.name} logo">`
+            : `<span class="dashboard-company-detail-logo dashboard-company-detail-logo-text" aria-label="${company.name} logo">${company.name.charAt(0)}</span>`}
+          <div><p>${company.industry}</p><h1>${company.name}</h1></div>
+        </div>
+        <div class="dashboard-company-detail-body">
+          <section>
+            <h2>About ${company.name}</h2>
+            <p>${company.description}</p>
+            <h2>Company information</h2>
+            <div class="dashboard-company-facts">
+              <span><strong>Industry</strong>${company.industry}</span>
+              <span><strong>Location</strong>${company.location}</span>
+              <span><strong>Open jobs</strong>${company.openJobs}</span>
+            </div>
+          </section>
+          <aside>
+            <strong>${company.openJobs}</strong>
+            <span>open jobs</span>
+            <button id="dashboard-company-view-jobs" type="button">View open jobs</button>
+          </aside>
+        </div>`;
+      document.getElementById('dashboard-company-view-jobs').addEventListener('click', () => showDashboardSection('jobs'));
+    }
+
+    function renderSavedJobs(query = '') {
+      const term = query.trim().toLowerCase();
+      const jobs = savedJobs.filter(job =>
+        !term || [job.title, job.company, job.location].some(value => value.toLowerCase().includes(term))
+      );
+      document.getElementById('dashboard-saved-count').textContent =
+        `${jobs.length} saved ${jobs.length === 1 ? 'job' : 'jobs'}`;
+      savedResults.innerHTML = jobs.map(job => `
+        <article class="dashboard-saved-card" tabindex="0">
+          ${job.logo
+            ? `<img class="dashboard-saved-logo" src="${job.logo}" alt="${job.company} logo">`
+            : `<span class="dashboard-saved-logo dashboard-saved-logo-text" aria-label="${job.company} logo">${job.company.charAt(0)}</span>`}
+          <div class="dashboard-saved-main">
+            <strong>${job.title}</strong>
+            <p>${job.company}</p>
+            <p class="dashboard-saved-location">⌖ ${job.location}</p>
+            <div class="dashboard-saved-tags"><span>${job.arrangement}</span><span>${job.type}</span></div>
+          </div>
+          <div class="dashboard-saved-side">
+            <strong>${job.salary}</strong>
+            <small>/ month</small>
+            <span>${job.posted || 'Saved'}</span>
+          </div>
+        </article>`).join('') || '<p class="dashboard-jobs-empty">No saved jobs match your search.</p>';
+    }
+
+    function renderApplications(query = '') {
+      const term = query.trim().toLowerCase();
+      const items = applications.filter(application =>
+        (!applicationStatus || application.status === applicationStatus) &&
+        (!term || [application.title, application.company, application.location, application.status].some(value => value.toLowerCase().includes(term)))
+      );
+      document.getElementById('dashboard-application-count').textContent =
+        `${items.length} application${items.length === 1 ? '' : 's'}`;
+      applicationResults.innerHTML = items.map(application => `
+        <article class="dashboard-application-card" tabindex="0">
+          <span class="dashboard-application-logo" aria-hidden="true">${application.company.charAt(0)}</span>
+          <div class="dashboard-application-main">
+            <strong>${application.title}</strong>
+            <p>${application.company}</p>
+            <p class="dashboard-application-location">⌖ ${application.location}</p>
+          </div>
+          <div class="dashboard-application-side">
+            <span class="dashboard-application-status status-${application.status.toLowerCase()}">${application.status}</span>
+            <small>${application.date}</small>
+          </div>
+        </article>`).join('') || '<p class="dashboard-jobs-empty">No applications match your filters.</p>';
+    }
+
+    function showDashboardSection(section) {
+      dashboardView.hidden = section !== 'dashboard';
+      jobsView.hidden = section !== 'jobs';
+      companiesView.hidden = section !== 'companies';
+      savedView.hidden = section !== 'saved';
+      applicationsView.hidden = section !== 'applications';
+      settingsView.hidden = section !== 'settings';
+      skillsView.hidden = section !== 'skills';
+      document.getElementById('job-detail-view').hidden = true;
+      document.getElementById('company-detail-view').hidden = true;
+      document.querySelectorAll('[data-dashboard-view]').forEach(link => {
+        if (link.closest('.dashboard-sidebar')) {
+          link.classList.toggle('active', link.dataset.dashboardView === section);
+        }
+      });
+      if (section === 'jobs') {
+        renderDashboardJobs(jobQuery.value);
+        jobQuery.focus();
+      }
+      if (section === 'companies') {
+        renderDashboardCompanies(companyQuery.value);
+        companyQuery.focus();
+      }
+      if (section === 'saved') {
+        renderSavedJobs(savedQuery.value);
+        savedQuery.focus();
+      }
+      if (section === 'applications') {
+        renderApplications(applicationQuery.value);
+        applicationQuery.focus();
+      }
+      if (section === 'settings') {
+        document.querySelector('#dashboard-profile-form input')?.focus();
+      }
+    }
+
+    document.querySelectorAll('[data-dashboard-view]').forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        showDashboardSection(link.dataset.dashboardView);
+      });
+    });
+
+    document.getElementById('close-jobs-view').addEventListener('click', () => showDashboardSection('dashboard'));
+    document.getElementById('close-companies-view').addEventListener('click', () => showDashboardSection('dashboard'));
+    document.getElementById('close-saved-view').addEventListener('click', () => showDashboardSection('dashboard'));
+    document.getElementById('close-applications-view').addEventListener('click', () => showDashboardSection('dashboard'));
+    document.getElementById('close-settings-view').addEventListener('click', () => showDashboardSection('dashboard'));
+    document.getElementById('close-skills-view').addEventListener('click', () => showDashboardSection('dashboard'));
+    document.getElementById('dashboard-logout').addEventListener('click', () => {
+      sessionStorage.removeItem('jobhub-session');
+      localStorage.removeItem('jobhub-session');
+      location.href = 'pages/login.html';
+    });
+    document.getElementById('close-job-detail').addEventListener('click', () => {
+      document.getElementById('job-detail-view').hidden = true;
+      jobsView.hidden = false;
+    });
+    document.getElementById('close-company-detail').addEventListener('click', () => {
+      document.getElementById('company-detail-view').hidden = true;
+      companiesView.hidden = false;
+    });
+    document.getElementById('dashboard-profile-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const data = Object.fromEntries(new FormData(form).entries());
+      localStorage.setItem('jobhub-profile', JSON.stringify(data));
+      applyProfile(data);
+      const status = document.getElementById('dashboard-profile-status');
+      status.textContent = 'Profile saved.';
+      window.clearTimeout(status.hideTimer);
+      status.hideTimer = window.setTimeout(() => { status.textContent = ''; }, 3000);
+    });
+    document.getElementById('dashboard-job-search').addEventListener('submit', event => {
+      event.preventDefault();
+      renderDashboardJobs(jobQuery.value);
+    });
+    document.getElementById('dashboard-company-search').addEventListener('submit', event => {
+      event.preventDefault();
+      renderDashboardCompanies(companyQuery.value);
+    });
+    document.getElementById('dashboard-saved-search').addEventListener('submit', event => {
+      event.preventDefault();
+      renderSavedJobs(savedQuery.value);
+    });
+    document.getElementById('dashboard-application-search').addEventListener('submit', event => {
+      event.preventDefault();
+      renderApplications(applicationQuery.value);
+    });
+    document.querySelectorAll('[data-application-status]').forEach(button => {
+      button.addEventListener('click', () => {
+        applicationStatus = button.dataset.applicationStatus;
+        document.querySelectorAll('[data-application-status]').forEach(tab => tab.classList.toggle('active', tab === button));
+        renderApplications(applicationQuery.value);
+      });
+    });
+    document.querySelectorAll('[data-job-filter]').forEach(button => {
+      button.addEventListener('click', () => {
+        jobFilter = button.dataset.jobFilter;
+        document.querySelectorAll('[data-job-filter]').forEach(filter => filter.classList.toggle('active', filter === button));
+        renderDashboardJobs(jobQuery.value);
+      });
+    });
+
+    renderDashboardJobs();
+    renderDashboardCompanies();
+    renderSavedJobs();
+    renderApplications();
+
+    function sectionFromHash() {
+      if (location.hash === '#jobs') return 'jobs';
+      if (location.hash === '#companies') return 'companies';
+      if (location.hash === '#saved') return 'saved';
+      if (location.hash === '#applications') return 'applications';
+      if (location.hash === '#settings') return 'settings';
+      if (location.hash === '#skills') return 'skills';
+      return 'dashboard';
+    }
+
+    showDashboardSection(sectionFromHash());
+    window.addEventListener('hashchange', () => showDashboardSection(sectionFromHash()));
+  </script>
+</body>
+</html>

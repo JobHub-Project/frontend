@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JobHub – Find your next opportunity</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body id="top" class="min-h-screen bg-white text-[#0F172A]">
+  <header id="nav" class="border-b border-slate-200 bg-white"></header>
+
+  <section class="home-hero px-5 py-7 sm:py-9">
+    <div class="home-hero-inner mx-auto max-w-6xl">
+      <p class="home-hero-eyebrow">Career opportunities in Cambodia</p>
+      <h1 class="home-hero-title leading-tight tracking-tight">Find your next opportunity</h1>
+      <p class="home-hero-description text-sm leading-6 text-slate-600 sm:text-base">
+        Explore internships, entry-level roles, and professional opportunities from employers across Cambodia.
+      </p>
+      <div class="home-hero-art">
+        <img src="assets/home-hero.png" alt="Job seeker planning her next career move" loading="eager">
+      </div>
+      <form id="search" class="home-search grid grid-cols-1 gap-1 rounded-md bg-white p-2 shadow-sm sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto]">
+        <label class="sr-only" for="q">Job title or keywords</label>
+        <input id="q" name="q" class="h-10 min-w-0 rounded border-b border-slate-200 px-3 text-left text-sm text-slate-700 outline-none placeholder:text-slate-400 sm:border-b-0 sm:border-r" placeholder="Job title or company">
+        <label class="sr-only" for="location">Location</label>
+        <input id="location" name="location" class="h-10 min-w-0 rounded px-3 text-left text-sm text-slate-700 outline-none placeholder:text-slate-400" placeholder="Location">
+        <button class="h-10 rounded bg-[#2563EB] px-7 text-sm font-bold text-white" type="submit">Search</button>
+      </form>
+      <div class="home-hero-links">
+        <a href="pages/register-student.html">For Students</a>
+        <a href="pages/register-employer.html">Post a Role</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-stats" aria-label="JobHub at a glance">
+    <div><strong id="active-opportunities">—</strong><span>Featured opportunities</span></div>
+    <div><strong id="partner-count">—</strong><span>Company profiles</span></div>
+    <div><strong>2</strong><span>Languages: English &amp; Khmer</span></div>
+    <div><strong>2</strong><span>Career portals</span></div>
+  </section>
+
+  <main id="jobs" class="mx-auto max-w-6xl px-5 pb-12 pt-10">
+    <div class="mb-5 flex items-center justify-between gap-4">
+      <div>
+        <p class="home-section-eyebrow">Opportunities to explore</p>
+        <h2 class="text-xl font-extrabold tracking-tight text-slate-800">Featured Jobs Across Cambodia</h2>
+      </div>
+      <button id="view-all" class="shrink-0 text-sm font-semibold text-[#2563EB]" type="button">View all jobs →</button>
+    </div>
+    <p id="count" class="sr-only" aria-live="polite"></p>
+    <p id="home-data-status" class="mb-3 text-xs text-slate-500" role="status"></p>
+    <div id="jobs-list" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </main>
+
+  <section id="companies" class="border-t border-slate-200 bg-white">
+    <div class="mx-auto max-w-6xl px-5 py-10">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="home-section-eyebrow">Explore local employers</p>
+          <h2 class="text-lg font-extrabold">Companies &amp; Airports in Cambodia</h2>
+        </div>
+        <a class="text-sm font-semibold text-[#2563EB] no-underline" href="pages/companies.html">Explore Companies →</a>
+      </div>
+      <p id="company-data-status" class="mt-2 text-xs text-slate-500" role="status"></p>
+      <div id="company-list" class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </div>
+  </section>
+
+  <footer id="about" class="bg-slate-900 text-slate-300">
+    <div class="mx-auto max-w-5xl px-5 py-8 text-sm text-center">JobHub · Connecting talent with opportunity.</div>
+  </footer>
+
+  <script src="js/company-samples.js"></script>
+  <script src="js/job-samples.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
