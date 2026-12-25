@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Dashboard – JobHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body class="reference-page dashboard-page">
+  <header class="dashboard-topbar">
+    <a class="dashboard-brand" href="../index.html"><span aria-hidden="true">▰</span> JobHub.</a>
+    <div class="dashboard-top-actions">
+      <select class="language-toggle" data-language-toggle aria-label="Select language"><option value="en">English</option><option value="km">ខ្មែរ</option></select>
+      <a class="dashboard-account" href="profile.html" aria-label="Settings">♙</a>
+    </div>
+  </header>
+  <div class="dashboard-shell">
+    <aside class="dashboard-sidebar">
+      <nav aria-label="Student navigation">
+        <a class="active" href="student.html"><span aria-hidden="true">▦</span>Dashboard</a>
+        <a href="jobs.html"><span aria-hidden="true">⌕</span>Job Matches</a>
+        <a href="applications.html"><span aria-hidden="true">▤</span>Applications</a>
+        <a href="saved.html"><span aria-hidden="true">♡</span>Saved Jobs</a>
+        <a href="profile.html"><span aria-hidden="true">⚙</span>Settings</a>
+      </nav>
+      <button id="dashboard-logout" type="button"><span aria-hidden="true">↪</span>Log Out</button>
+    </aside>
+    <main class="dashboard-main">
+      <section class="dashboard-welcome">
+        <div>
+          <h1 id="welcome">Hello!</h1>
+          <p>Let’s find your next opportunity.</p>
+        </div>
+        <div class="dashboard-art" aria-hidden="true"><span>♙</span><small>Student Graphic</small></div>
+      </section>
+      <div id="feedback" class="dashboard-feedback"></div>
+      <section class="dashboard-metrics" aria-label="Application summary">
+        <a class="dashboard-metric" href="applications.html">
+          <span>Total Applications <span aria-hidden="true">▢</span></span><strong id="total-apps">0</strong>
+        </a>
+        <a class="dashboard-metric" href="applications.html?status=reviewed">
+          <span>Under Review <span aria-hidden="true">▣</span></span><strong id="reviewed-apps">0</strong>
+        </a>
+        <a class="dashboard-metric" href="applications.html?status=shortlisted">
+          <span>Shortlisted <span aria-hidden="true">▤</span></span><strong id="shortlisted-apps">0</strong>
+        </a>
+        <a class="dashboard-metric" href="applications.html?status=accepted">
+          <span>Accepted <span aria-hidden="true">✓</span></span><strong id="accepted-apps">0</strong>
+        </a>
+      </section>
+      <section class="dashboard-section">
+        <div class="dashboard-section-heading">
+          <h2>Recommended for You</h2>
+          <a href="jobs.html">View all →</a>
+        </div>
+        <div id="recommendations" class="dashboard-recommendations"></div>
+      </section>
+      <section class="dashboard-section">
+        <div class="dashboard-section-heading">
+          <h2>Saved Jobs</h2>
+          <a href="saved.html">View saved →</a>
+        </div>
+        <div id="recent-saved" class="dashboard-recommendations"></div>
+      </section>
+      <section class="dashboard-profile-prompt">
+        <div><h2>Complete your profile</h2><p id="profile-status">Add your CV and skills to apply faster.</p></div>
+        <a href="profile.html">Go to Settings</a>
+      </section>
+    </main>
+  </div>
+  <script src="../js/api.js"></script>
+  <script src="../js/student.js"></script>
+</body>
+</html>

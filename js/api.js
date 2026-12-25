@@ -1,0 +1,934 @@
+﻿const API = 'http://localhost:5000/api'; // change when deployed
+const frontendRoot = new URL('../', document.currentScript ? document.currentScript.src : location.href);
+
+function frontendAsset(path) {
+  return new URL(path, frontendRoot).href;
+}
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const UI_TRANSLATIONS = {
+  'Home': 'ទំព័រដើម',
+  'Find Jobs': 'ស្វែងរកការងារ',
+  'Companies': 'ក្រុមហ៊ុន',
+  'About Us': 'អំពីយើង',
+  'Post a Job': 'ប្រកាសការងារ',
+  'Post a job': 'ប្រកាសការងារ',
+  'Sign In': 'ចូលគណនី',
+  'Sign in': 'ចូលគណនី',
+  'Sign in securely': 'ចូលគណនីដោយសុវត្ថិភាព',
+  'Log out': 'ចេញពីគណនី',
+  'Menu': 'ម៉ឺនុយ',
+  'Close menu': 'បិទម៉ឺនុយ',
+  'Dashboard': 'ផ្ទាំងគ្រប់គ្រង',
+  'Banking & Finance': 'ធនាគារ និងហិរញ្ញវត្ថុ',
+  'Airports & Aviation': 'អាកាសយានដ្ឋាន និងអាកាសចរណ៍',
+  'Airport Operations': 'ប្រតិបត្តិការអាកាសយានដ្ឋាន',
+  'Retail & Telecom': 'លក់រាយ និងទូរគមនាគមន៍',
+  'Telecommunications': 'ទូរគមនាគមន៍',
+  'Food & Beverage': 'ម្ហូបអាហារ និងភេសជ្ជៈ',
+  'Airlines & Aviation': 'ក្រុមហ៊ុនអាកាសចរណ៍ និងអាកាសចរណ៍',
+  'Business Group': 'ក្រុមហ៊ុនអាជីវកម្ម',
+  'Phnom Penh': 'រាជធានីភ្នំពេញ',
+  'Kandal Province': 'ខេត្តកណ្តាល',
+  'Siem Reap Province': 'ខេត្តសៀមរាប',
+  'Preah Sihanouk Province': 'ខេត្តព្រះសីហនុ',
+  'Cambodia': 'កម្ពុជា',
+  'Example career areas': 'ឧទាហរណ៍ផ្នែកការងារ',
+  'These are examples, not live job postings.': 'ទាំងនេះជាឧទាហរណ៍ មិនមែនជាការប្រកាសជ្រើសរើសពិតប្រាកដទេ។',
+  'Reference profile; verify current details with the company.': 'ព័ត៌មានសម្រាប់យោង សូមបញ្ជាក់ព័ត៌មានបច្ចុប្បន្នជាមួយក្រុមហ៊ុនផ្ទាល់។',
+  'Job Matches': 'ការងារដែលត្រូវនឹងអ្នក',
+  'Settings': 'ការកំណត់',
+  'Log Out': 'ចេញពីគណនី',
+  'Saved Jobs': 'ការងារដែលបានរក្សាទុក',
+  'My Applications': 'ពាក្យដាក់ការងាររបស់ខ្ញុំ',
+  'Profile': 'ប្រវត្តិរូប',
+  'Applicants': 'បេក្ខជន',
+  'Company Profile': 'ព័ត៌មានក្រុមហ៊ុន',
+  'Overview': 'ទិដ្ឋភាពទូទៅ',
+  'Users': 'អ្នកប្រើប្រាស់',
+  'Jobs': 'ការងារ',
+  'Search': 'ស្វែងរក',
+  'Search jobs': 'ស្វែងរកការងារ',
+  'Search companies': 'ស្វែងរកក្រុមហ៊ុន',
+  'Search users': 'ស្វែងរកអ្នកប្រើប្រាស់',
+  'Search applications': 'ស្វែងរកពាក្យដាក់ការងារ',
+  'Search your jobs': 'ស្វែងរកការងាររបស់អ្នក',
+  'Clear all': 'សម្អាតទាំងអស់',
+  'Apply Filters': 'អនុវត្តតម្រង',
+  'Filters': 'តម្រង',
+  'Job type': 'ប្រភេទការងារ',
+  'Job category': 'ផ្នែកការងារ',
+  'Work arrangement': 'របៀបធ្វើការ',
+  'Experience level': 'កម្រិតបទពិសោធន៍',
+  'Monthly salary range (USD)': 'ជួរប្រាក់ខែប្រចាំខែ (ដុល្លារអាមេរិក)',
+  'month': 'ខែ',
+  'year': 'ឆ្នាំ',
+  'Minimum monthly salary (USD)': 'ប្រាក់ខែប្រចាំខែអប្បបរមា (ដុល្លារអាមេរិក)',
+  'Maximum monthly salary (USD)': 'ប្រាក់ខែប្រចាំខែអតិបរមា (ដុល្លារអាមេរិក)',
+  'Monthly salary from (USD)': 'ប្រាក់ខែប្រចាំខែចាប់ពី (ដុល្លារអាមេរិក)',
+  'Monthly salary to (USD)': 'ប្រាក់ខែប្រចាំខែដល់ (ដុល្លារអាមេរិក)',
+  'Minimum': 'អប្បបរមា',
+  'Maximum': 'អតិបរមា',
+  'Location': 'ទីតាំង',
+  'Location not listed': 'មិនបានបញ្ជាក់ទីតាំង',
+  'A web developer working at a computer': 'អ្នកអភិវឌ្ឍន៍វេបសាយកំពុងធ្វើការនៅកុំព្យូទ័រ',
+  'Sort by': 'តម្រៀបតាម',
+  'Most recent': 'ថ្មីបំផុត',
+  'Salary: high to low': 'ប្រាក់ខែ៖ ពីខ្ពស់ទៅទាប',
+  'Full-time': 'ពេញម៉ោង',
+  'Part-time': 'ក្រៅម៉ោង',
+  'Internship': 'កម្មសិក្សា',
+  'Contract': 'កិច្ចសន្យា',
+  'full time': 'ពេញម៉ោង',
+  'part time': 'ក្រៅម៉ោង',
+  'internship': 'កម្មសិក្សា',
+  'contract': 'កិច្ចសន្យា',
+  'Remote': 'ពីចម្ងាយ',
+  'On-site': 'នៅការិយាល័យ',
+  'Hybrid': 'កូនកាត់',
+  'remote': 'ពីចម្ងាយ',
+  'on-site': 'នៅការិយាល័យ',
+  'hybrid': 'កូនកាត់',
+  'Entry-level': 'កម្រិតចាប់ផ្តើម',
+  'Junior': 'កម្រិតដំបូង',
+  'Mid-level': 'កម្រិតមធ្យម',
+  'Senior': 'កម្រិតជាន់ខ្ពស់',
+  'View Details': 'មើលព័ត៌មានលម្អិត',
+  'View Company': 'មើលក្រុមហ៊ុន',
+  'View all jobs': 'មើលការងារទាំងអស់',
+  'Show recent jobs': 'បង្ហាញការងារថ្មីៗ',
+  'View My Jobs': 'មើលការងាររបស់ខ្ញុំ',
+  'Create Account': 'បង្កើតគណនី',
+  'Create an account': 'បង្កើតគណនី',
+  'Create your account': 'បង្កើតគណនីរបស់អ្នក',
+  'Choose an account type': 'ជ្រើសរើសប្រភេទគណនី',
+  'Choose how you will use JobHub.': 'ជ្រើសរើសរបៀបប្រើប្រាស់ JobHub។',
+  'Student / Job Seeker': 'សិស្ស / អ្នកស្វែងរកការងារ',
+  'Company / Employer': 'ក្រុមហ៊ុន / និយោជក',
+  'Selected': 'បានជ្រើសរើស',
+  'Select': 'ជ្រើសរើស',
+  'Join JobHub': 'ចូលរួម JobHub',
+  'Full name': 'ឈ្មោះពេញ',
+  'Company name': 'ឈ្មោះក្រុមហ៊ុន',
+  'Khmer company name': 'ឈ្មោះក្រុមហ៊ុនជាភាសាខ្មែរ',
+  'Company': 'ក្រុមហ៊ុន',
+  'Company email': 'អ៊ីមែលក្រុមហ៊ុន',
+  'Company phone': 'ទូរស័ព្ទក្រុមហ៊ុន',
+  'Company location': 'ទីតាំងក្រុមហ៊ុន',
+  'Phone number': 'លេខទូរស័ព្ទ',
+  'Email': 'អ៊ីមែល',
+  'Password': 'ពាក្យសម្ងាត់',
+  'Confirm password': 'បញ្ជាក់ពាក្យសម្ងាត់',
+  'Use 8+ characters with a number.': 'ប្រើយ៉ាងតិច ៨ តួអក្សរ និងមានលេខមួយ។',
+  'I agree to the Terms and Privacy Policy.': 'ខ្ញុំយល់ព្រមតាមលក្ខខណ្ឌ និងគោលការណ៍ឯកជនភាព។',
+  'Already have an account?': 'មានគណនីរួចហើយមែនទេ?',
+  'New to JobHub?': 'ទើបតែប្រើ JobHub មែនទេ?',
+  'Welcome back': 'សូមស្វាគមន៍មកវិញ',
+  'Sign in to continue to JobHub.': 'ចូលគណនីដើម្បីបន្តប្រើ JobHub។',
+  'Welcome back,': 'សូមស្វាគមន៍មកវិញ,',
+  'Find Your Dream Job Today': 'ស្វែងរកការងារក្នុងក្តីស្រមៃរបស់អ្នកថ្ងៃនេះ',
+  'Browse thousands of job listings from top companies around the world. Your next career move starts here.': 'ស្វែងរកការងាររាប់ពាន់ពីក្រុមហ៊ុនល្បីៗ។ ជំហានអាជីពបន្ទាប់របស់អ្នកចាប់ផ្តើមនៅទីនេះ។',
+  'Job title, keywords, or company': 'មុខតំណែង ពាក្យគន្លឹះ ឬក្រុមហ៊ុន',
+  'Recent Job Openings': 'ការងារថ្មីៗ',
+  'Featured Companies': 'ក្រុមហ៊ុនពិសេស',
+  'Explore Companies': 'ស្វែងរកក្រុមហ៊ុន',
+  'Meet teams hiring on JobHub and discover where your skills can take you.': 'ស្គាល់ក្រុមហ៊ុនដែលកំពុងជ្រើសរើសនៅ JobHub និងស្វែងរកឱកាសសម្រាប់ជំនាញរបស់អ្នក។',
+  'Search companies or industries': 'ស្វែងរកក្រុមហ៊ុន ឬវិស័យ',
+  'Connecting talent with opportunity.': 'ភ្ជាប់ទេពកោសល្យទៅកាន់ឱកាស។',
+  'About JobHub': 'អំពី JobHub',
+  'Connecting Cambodia’s talent with meaningful opportunities.': 'ភ្ជាប់ទេពកោសល្យនៅកម្ពុជាជាមួយឱកាសដែលមានអត្ថន័យ។',
+  'A job board built for Cambodia': 'វេទិកាការងារដែលបង្កើតឡើងសម្រាប់កម្ពុជា',
+  'JobHub is a bilingual job board for students, job seekers, and employers in Cambodia. Browse opportunities, learn about companies, save roles, and track applications in one place. Employers can present their organizations and manage candidates through a dedicated portal.': 'JobHub ជាវេទិកាការងារពីរភាសាសម្រាប់និស្សិត អ្នកស្វែងរកការងារ និងនិយោជកនៅកម្ពុជា។ ស្វែងរកឱកាស ស្វែងយល់អំពីក្រុមហ៊ុន រក្សាទុកមុខតំណែង និងតាមដានពាក្យដាក់ការងារនៅកន្លែងតែមួយ។ និយោជកអាចបង្ហាញព័ត៌មានក្រុមហ៊ុន និងគ្រប់គ្រងបេក្ខជនតាមរយៈផ្ទាំងគ្រប់គ្រងផ្ទាល់ខ្លួន។',
+  'Our Mission': 'បេសកកម្មរបស់យើង',
+  'Make job searching clearer and more accessible.': 'ធ្វើឱ្យការស្វែងរកការងារកាន់តែច្បាស់លាស់ និងងាយស្រួលសម្រាប់មនុស្សគ្រប់គ្នា។',
+  'Our Vision': 'ចក្ខុវិស័យរបស់យើង',
+  'Help people find meaningful work and employers discover local talent.': 'ជួយមនុស្សស្វែងរកការងារដែលមានអត្ថន័យ និងជួយនិយោជករកឃើញទេពកោសល្យក្នុងស្រុក។',
+  'Our Values': 'គុណតម្លៃរបស់យើង',
+  'Innovation, trust, equal opportunity, support, and growth.': 'នវានុវត្តន៍ ទំនុកចិត្ត ឱកាសស្មើគ្នា ការគាំទ្រ និងការរីកចម្រើន។',
+  'What guides us': 'គោលការណ៍ដែលណែនាំយើង',
+  'Innovation': 'នវានុវត្តន៍',
+  'Useful tools that make discovering work simpler.': 'ឧបករណ៍មានប្រយោជន៍ដែលធ្វើឱ្យការស្វែងរកការងារកាន់តែងាយស្រួល។',
+  'Trust': 'ទំនុកចិត្ត',
+  'Clear job information and respectful use of data.': 'ព័ត៌មានការងារច្បាស់លាស់ និងការប្រើប្រាស់ទិន្នន័យដោយការគោរព។',
+  'Equal Opportunities': 'ឱកាសស្មើគ្នា',
+  'Help more people access career opportunities.': 'ជួយមនុស្សកាន់តែច្រើនឱ្យទទួលបានឱកាសអាជីព។',
+  'Support': 'ការគាំទ្រ',
+  'Make each step easier for candidates and employers.': 'ធ្វើឱ្យគ្រប់ជំហានកាន់តែងាយស្រួលសម្រាប់បេក្ខជន និងនិយោជក។',
+  'Growth': 'ការរីកចម្រើន',
+  'Encourage skills and long-term career development.': 'លើកទឹកចិត្តការអភិវឌ្ឍជំនាញ និងអាជីពរយៈពេលវែង។',
+  'Get started with JobHub': 'ចាប់ផ្តើមជាមួយ JobHub',
+  'Based in Phnom Penh, Cambodia.': 'មានទីតាំងនៅរាជធានីភ្នំពេញ ប្រទេសកម្ពុជា។',
+  'Looking for work? Explore opportunities and create a student account.': 'កំពុងស្វែងរកការងារ? ស្វែងរកឱកាស និងបង្កើតគណនីនិស្សិត។',
+  'Hiring? Create an account to introduce your company and manage job postings.': 'កំពុងជ្រើសរើសបុគ្គលិក? បង្កើតគណនីដើម្បីបង្ហាញក្រុមហ៊ុន និងគ្រប់គ្រងការប្រកាសការងារ។',
+  'Browse jobs': 'ស្វែងរកការងារ',
+  'Community perspectives': 'ទស្សនៈពីសហគមន៍',
+  'Illustrative examples, not customer testimonials': 'ឧទាហរណ៍បង្ហាញ មិនមែនជាសក្ខីកម្មពីអតិថិជនពិតទេ',
+  'JobHub brings job discovery, saved roles, and application tracking together in one place.': 'JobHub ប្រមូលការស្វែងរកការងារ ការរក្សាទុកមុខតំណែង និងការតាមដានពាក្យសុំការងារនៅកន្លែងតែមួយ។',
+  'Student experience — example': 'បទពិសោធន៍និស្សិត — ឧទាហរណ៍',
+  'A clear company profile and applicant pipeline help employers stay organized as they hire.': 'ប្រវត្តិក្រុមហ៊ុនច្បាស់លាស់ និងដំណើរការគ្រប់គ្រងបេក្ខជនជួយនិយោជករៀបចំការជ្រើសរើសបានល្អ។',
+  'Employer experience — example': 'បទពិសោធន៍និយោជក — ឧទាហរណ៍',
+  'Career opportunities in Cambodia': 'ឱកាសអាជីពនៅកម្ពុជា',
+  'Find your next opportunity': 'ស្វែងរកឱកាសការងារបន្ទាប់របស់អ្នក',
+  'Explore internships, entry-level roles, and professional opportunities from employers across Cambodia.': 'ស្វែងរកកម្មសិក្សា មុខតំណែងកម្រិតចាប់ផ្តើម និងឱកាសវិជ្ជាជីវៈពីនិយោជកទូទាំងប្រទេសកម្ពុជា។',
+  'Job title or company': 'មុខតំណែង ឬក្រុមហ៊ុន',
+  'Featured opportunities': 'ឱកាសការងារពិសេស',
+  'Company profiles': 'ប្រវត្តិក្រុមហ៊ុន',
+  'Languages: English & Khmer': 'ភាសា៖ អង់គ្លេស និងខ្មែរ',
+  'Career portals': 'ផ្ទាំងការងារ',
+  'Opportunities to explore': 'ឱកាសដែលអាចស្វែងរកបាន',
+  'Featured Jobs Across Cambodia': 'ការងារពិសេសនៅទូទាំងកម្ពុជា',
+  'Explore local employers': 'ស្វែងយល់អំពីនិយោជកក្នុងស្រុក',
+  'Companies & Airports in Cambodia': 'ក្រុមហ៊ុន និងអាកាសយានដ្ឋាននៅកម្ពុជា',
+  'Learn about organizations across finance, aviation, telecom, and more.': 'ស្វែងយល់អំពីអង្គការក្នុងវិស័យហិរញ្ញវត្ថុ អាកាសចរណ៍ ទូរគមនាគមន៍ និងវិស័យផ្សេងៗទៀត។',
+  'Start your job search or connect your organization with Cambodia’s emerging talent.': 'ចាប់ផ្តើមស្វែងរកការងារ ឬភ្ជាប់អង្គការរបស់អ្នកជាមួយទេពកោសល្យជំនាន់ថ្មីនៅកម្ពុជា។',
+  'Preview': 'មើលជាមុន',
+  'Preview roles': 'មុខតំណែងសម្រាប់មើលជាមុន',
+  'Sample Job Options': 'ជម្រើសការងារគំរូ',
+  'Available Job Openings': 'មុខតំណែងដែលកំពុងជ្រើសរើស',
+  'Preview listing only; not a current vacancy.': 'ការបង្ហាញគំរូប៉ុណ្ណោះ មិនមែនជាមុខតំណែងទំនេរបច្ចុប្បន្នទេ។',
+  'Former airport': 'អាកាសយានដ្ឋានចាស់',
+  'Historical profile; no current job openings.': 'ព័ត៌មានប្រវត្តិសាស្ត្រ មិនមានមុខតំណែងកំពុងជ្រើសរើសទេ។',
+  'Preview listings cannot be applied to.': 'មិនអាចដាក់ពាក្យលើការបង្ហាញគំរូបានទេ។',
+  'Software Development': 'ការអភិវឌ្ឍកម្មវិធី',
+  'Data Science': 'វិទ្យាសាស្ត្រទិន្នន័យ',
+  'Connecting Talent with Opportunity.': 'ភ្ជាប់ទេពកោសល្យទៅកាន់ឱកាស។',
+  'JobHub brings students and job seekers together with companies and recruiters in one simple place.': 'JobHub ភ្ជាប់សិស្ស និងអ្នកស្វែងរកការងារជាមួយក្រុមហ៊ុន និងអ្នកជ្រើសរើសបុគ្គលិកនៅកន្លែងតែមួយ។',
+  'Our mission': 'បេសកកម្មរបស់យើង',
+  'What we offer': 'អ្វីដែលយើងផ្តល់ជូន',
+  'How JobHub works': 'របៀបប្រើ JobHub',
+  'Meet Our Team': 'ជួបជាមួយក្រុមការងាររបស់យើង',
+  'The people behind JobHub.': 'មនុស្សនៅពីក្រោយ JobHub។',
+  'Portrait of a JobHub team member': 'រូបថតសមាជិកក្រុម JobHub',
+  'Create an account': 'បង្កើតគណនី',
+  'Search or post': 'ស្វែងរក ឬប្រកាសការងារ',
+  'Apply and review': 'ដាក់ពាក្យ និងពិនិត្យ',
+  'Track progress': 'តាមដានវឌ្ឍនភាព',
+  'For job seekers': 'សម្រាប់អ្នកស្វែងរកការងារ',
+  'For employers': 'សម្រាប់និយោជក',
+  'About the job': 'អំពីការងារ',
+  'Responsibilities': 'ភារកិច្ច',
+  'Requirements': 'លក្ខខណ្ឌតម្រូវ',
+  'Required skills': 'ជំនាញដែលត្រូវការ',
+  'Salary not listed': 'មិនបានបញ្ជាក់ប្រាក់ខែ',
+  'Apply by': 'ផុតកំណត់ដាក់ពាក្យ',
+  'Send application': 'ដាក់ពាក្យ',
+  'Save job': 'រក្សាទុកការងារ',
+  'My Jobs': 'ការងាររបស់ខ្ញុំ',
+  'Active': 'សកម្ម',
+  'Draft': 'សេចក្តីព្រាង',
+  'Closed': 'បិទ',
+  'All': 'ទាំងអស់',
+  'Pending': 'កំពុងរង់ចាំ',
+  'Accepted': 'បានទទួល',
+  'Rejected': 'បានបដិសេធ',
+  'Under review': 'កំពុងពិនិត្យ',
+  'Shortlisted': 'ជាប់ក្នុងបញ្ជីជម្រើស',
+  'Hired': 'បានជ្រើសរើសចូលធ្វើការ',
+  'Open': 'បើក',
+  'Removed': 'បានដកចេញ',
+  'Applications': 'ពាក្យដាក់ការងារ',
+  'Total Applications': 'ពាក្យដាក់ការងារសរុប',
+  'Pending Applications': 'ពាក្យកំពុងរង់ចាំ',
+  'Total Job Posts': 'ការប្រកាសការងារសរុប',
+  'Open jobs': 'ការងារបើកជ្រើសរើស',
+  'Recent registrations': 'ការចុះឈ្មោះថ្មីៗ',
+  'Recent jobs': 'ការងារថ្មីៗ',
+  'Recent Job Posts': 'ការប្រកាសការងារថ្មីៗ',
+  'Recent Applications': 'ពាក្យដាក់ការងារថ្មីៗ',
+  'Post Job': 'ប្រកាសការងារ',
+  'Publish Job': 'ផ្សព្វផ្សាយការងារ',
+  'Update Job': 'កែប្រែការងារ',
+  'Save Draft': 'រក្សាទុកសេចក្តីព្រាង',
+  'Cancel': 'បោះបង់',
+  'Edit': 'កែប្រែ',
+  'Delete': 'លុប',
+  'Remove': 'ដកចេញ',
+  'Save Changes': 'រក្សាទុកការផ្លាស់ប្តូរ',
+  'Search job or company': 'ស្វែងរកការងារ ឬក្រុមហ៊ុន',
+  'Search company or email': 'ស្វែងរកក្រុមហ៊ុន ឬអ៊ីមែល',
+  'Search name or email': 'ស្វែងរកឈ្មោះ ឬអ៊ីមែល',
+  'All statuses': 'គ្រប់ស្ថានភាព',
+  'All verification states': 'គ្រប់ស្ថានភាពផ្ទៀងផ្ទាត់',
+  'All roles': 'គ្រប់តួនាទី',
+  'Filter by role': 'តម្រងតាមតួនាទី',
+  'Filter by status': 'តម្រងតាមស្ថានភាព',
+  'Filter by job status': 'តម្រងតាមស្ថានភាពការងារ',
+  'Filter by verification status': 'តម្រងតាមស្ថានភាពផ្ទៀងផ្ទាត់',
+  'Previous': 'មុន',
+  'Next': 'បន្ទាប់',
+  'Verify': 'ផ្ទៀងផ្ទាត់',
+  'Verified': 'បានផ្ទៀងផ្ទាត់',
+  'Verification': 'ការផ្ទៀងផ្ទាត់',
+  'Company email': 'អ៊ីមែលក្រុមហ៊ុន',
+  'Website': 'គេហទំព័រ',
+  'Industry': 'វិស័យ',
+  'Description': 'ការពិពណ៌នា',
+  'Job title': 'មុខតំណែង',
+  'Job details': 'ព័ត៌មានការងារ',
+  'Salary minimum': 'ប្រាក់ខែអប្បបរមា',
+  'Salary maximum': 'ប្រាក់ខែអតិបរមា',
+  'Application deadline': 'ថ្ងៃផុតកំណត់ដាក់ពាក្យ',
+  'Job description': 'ការពិពណ៌នាការងារ',
+  'Company description': 'ការពិពណ៌នាក្រុមហ៊ុន',
+  'Website': 'គេហទំព័រ',
+  'Dashboard Overview': 'ទិដ្ឋភាពទូទៅនៃផ្ទាំងគ្រប់គ្រង',
+  'Needs attention': 'ត្រូវការការយកចិត្តទុកដាក់',
+  'Total Students': 'សិស្សសរុប',
+  'Total Companies': 'ក្រុមហ៊ុនសរុប',
+  'Total Job Posts': 'ការប្រកាសការងារសរុប',
+  'Total Applicants': 'បេក្ខជនសរុប',
+  'No jobs found': 'រកមិនឃើញការងារ',
+  'No companies found': 'រកមិនឃើញក្រុមហ៊ុន',
+  'No jobs match your search. Try fewer filters or a different keyword.': 'រកមិនឃើញការងារដែលត្រូវនឹងការស្វែងរកទេ។ សូមបន្ថយតម្រង ឬសាកល្បងពាក្យគន្លឹះផ្សេង។',
+  'No jobs match your search. Try another keyword or location.': 'រកមិនឃើញការងារដែលត្រូវនឹងការស្វែងរកទេ។ សូមសាកល្បងពាក្យគន្លឹះ ឬទីតាំងផ្សេង។',
+  'No open positions right now. Check back soon or browse other jobs.': 'មិនមានមុខតំណែងបើកជ្រើសរើសទេ។ សូមពិនិត្យមើលម្ដងទៀត ឬស្វែងរកការងារផ្សេង។',
+  'No jobs are available right now.': 'មិនមានការងារទំនេរនៅពេលនេះទេ។',
+  'No companies match your search. Try another name.': 'រកមិនឃើញក្រុមហ៊ុនដែលត្រូវនឹងការស្វែងរកទេ។ សូមសាកល្បងឈ្មោះផ្សេង។',
+  'No companies match your search. Try another name or industry.': 'រកមិនឃើញក្រុមហ៊ុនដែលត្រូវនឹងការស្វែងរកទេ។ សូមសាកល្បងឈ្មោះ ឬវិស័យផ្សេង។',
+  'No applications yet. Applied jobs will appear here with their status.': 'មិនទាន់មានពាក្យដាក់ការងារទេ។ ការងារដែលអ្នកបានដាក់ពាក្យនឹងបង្ហាញនៅទីនេះ។',
+  'No saved jobs yet. Browse jobs and save roles for later.': 'មិនទាន់មានការងារដែលបានរក្សាទុកទេ។ សូមស្វែងរក និងរក្សាទុកការងារដែលអ្នកចាប់អារម្មណ៍។',
+  'No applicants yet. Share your job to attract candidates.': 'មិនទាន់មានបេក្ខជនទេ។ សូមចែករំលែកការប្រកាសការងាររបស់អ្នក។',
+  'Company name is missing.': 'ខ្វះឈ្មោះក្រុមហ៊ុន។',
+  'About the company': 'អំពីក្រុមហ៊ុន',
+  'Visit company website': 'ចូលមើលគេហទំព័រក្រុមហ៊ុន',
+  'Apply for this job': 'ដាក់ពាក្យសម្រាប់ការងារនេះ',
+  'Log in as a job seeker to apply.': 'សូមចូលគណនីអ្នកស្វែងរកការងារ ដើម្បីដាក់ពាក្យ។',
+  'Only job seeker accounts can apply.': 'មានតែគណនីអ្នកស្វែងរកការងារប៉ុណ្ណោះដែលអាចដាក់ពាក្យបាន។',
+  'Link to your CV': 'តំណភ្ជាប់ CV របស់អ្នក',
+  'Cover letter (optional)': 'លិខិតណែនាំខ្លួន (មិនបាច់ក៏បាន)',
+  'Application sent. You can track it from your account.': 'បានដាក់ពាក្យហើយ។ អ្នកអាចតាមដានស្ថានភាពក្នុងគណនីរបស់អ្នក។',
+  'Job saved.': 'បានរក្សាទុកការងារហើយ។',
+  'Job saved to your list.': 'បានរក្សាទុកការងារក្នុងបញ្ជីរបស់អ្នកហើយ។',
+  'Job removed from saved jobs.': 'បានដកការងារចេញពីបញ្ជីរក្សាទុកហើយ។',
+  'Manage the details candidates see on your company page.': 'គ្រប់គ្រងព័ត៌មានដែលបេក្ខជនមើលឃើញនៅលើទំព័រក្រុមហ៊ុនរបស់អ្នក។',
+  'Your CV is on file. Keep your profile details up to date.': 'CV របស់អ្នកត្រូវបានរក្សាទុកហើយ។ សូមធ្វើបច្ចុប្បន្នភាពព័ត៌មានប្រវត្តិរូប។',
+  'Add your CV and skills to apply faster.': 'បន្ថែម CV និងជំនាញរបស់អ្នក ដើម្បីដាក់ពាក្យបានលឿន។',
+  'Browse jobs and save roles for later.': 'ស្វែងរកការងារ ហើយរក្សាទុកមុខតំណែងសម្រាប់ពេលក្រោយ។',
+  'Could not load your saved CV:': 'មិនអាចផ្ទុក CV ដែលបានរក្សាទុករបស់អ្នកបានទេ៖',
+  'Application status': 'ស្ថានភាពពាក្យដាក់ការងារ',
+  'You have not posted a job yet. Use “Post a job” to start.': 'អ្នកមិនទាន់បានប្រកាសការងារទេ។ ចុច “ប្រកាសការងារ” ដើម្បីចាប់ផ្តើម។',
+  'Post a job': 'ប្រកាសការងារ',
+  'Your company must be verified before publishing jobs': 'ក្រុមហ៊ុនរបស់អ្នកត្រូវតែបានផ្ទៀងផ្ទាត់ មុនពេលផ្សព្វផ្សាយការងារ។',
+  'Account created. Redirecting to your dashboard…': 'បានបង្កើតគណនីហើយ។ កំពុងបញ្ជូនទៅផ្ទាំងគ្រប់គ្រង…',
+  'Passwords do not match.': 'ពាក្យសម្ងាត់មិនត្រូវគ្នាទេ។',
+  'This email is already registered. Sign in instead.': 'អ៊ីមែលនេះបានចុះឈ្មោះរួចហើយ។ សូមចូលគណនីជំនួស។',
+  'Student accounts are active immediately. Company accounts may be checked by an admin before posting.': 'គណនីសិស្សអាចប្រើបានភ្លាមៗ។ គណនីក្រុមហ៊ុនអាចត្រូវបានអ្នកគ្រប់គ្រងពិនិត្យមុនប្រកាសការងារ។',
+  'Manage the details candidates see on your company page.': 'គ្រប់គ្រងព័ត៌មានដែលបេក្ខជនមើលឃើញនៅលើទំព័រក្រុមហ៊ុនរបស់អ្នក។',
+  'Recent Job Openings': 'ការងារថ្មីៗ',
+  'Company name': 'ឈ្មោះក្រុមហ៊ុន',
+  'Search your jobs': 'ស្វែងរកការងាររបស់អ្នក',
+  'Company description': 'ការពិពណ៌នាក្រុមហ៊ុន',
+  'Company Profile': 'ព័ត៌មានក្រុមហ៊ុន',
+  'Company name': 'ឈ្មោះក្រុមហ៊ុន',
+  'All verification states': 'គ្រប់ស្ថានភាពផ្ទៀងផ្ទាត់',
+  'No users found': 'រកមិនឃើញអ្នកប្រើប្រាស់',
+  'Profile saved.': 'បានរក្សាទុកប្រវត្តិរូបហើយ។',
+  'Job published.': 'បានផ្សព្វផ្សាយការងារហើយ។',
+  'Job updated.': 'បានកែប្រែការងារហើយ។',
+  'Draft saved. Finish it later from My Jobs.': 'បានរក្សាទុកសេចក្តីព្រាងហើយ។ អ្នកអាចបន្តកែប្រែនៅផ្នែកការងាររបស់ខ្ញុំ។',
+  'Your company is pending verification.': 'ក្រុមហ៊ុនរបស់អ្នកកំពុងរង់ចាំការផ្ទៀងផ្ទាត់។',
+  'Could not load your saved CV:': 'មិនអាចផ្ទុក CV ដែលបានរក្សាទុករបស់អ្នកបានទេ៖',
+  'For job seekers': 'សម្រាប់អ្នកស្វែងរកការងារ',
+  'For employers': 'សម្រាប់និយោជក',
+  'Explore': 'ស្វែងយល់',
+  'Find jobs': 'ស្វែងរកការងារ',
+  'About JobHub': 'អំពី JobHub',
+  'Employer sign in': 'ចូលគណនីនិយោជក',
+  'Company verification': 'ការផ្ទៀងផ្ទាត់ក្រុមហ៊ុន',
+  'Save': 'រក្សាទុក',
+  'All': 'ទាំងអស់',
+  'Any salary': 'ប្រាក់ខែណាក៏បាន',
+  'Salary': 'ប្រាក់ខែ',
+  'Salary not listed': 'មិនបានបញ្ជាក់ប្រាក់ខែ',
+  'Apply': 'ដាក់ពាក្យ',
+  'View Profile': 'មើលប្រវត្តិរូប',
+  'View Applicants': 'មើលបេក្ខជន',
+  'View all jobs': 'មើលការងារទាំងអស់',
+  'Job Title': 'មុខតំណែង',
+  'Company': 'ក្រុមហ៊ុន',
+  'Industry': 'វិស័យ',
+  'Select category': 'ជ្រើសរើសផ្នែក',
+  'Technology': 'បច្ចេកវិទ្យា',
+  'Information Technology': 'បច្ចេកវិទ្យាព័ត៌មាន',
+  'Sales': 'ផ្នែកលក់',
+  'Marketing': 'ទីផ្សារ',
+  'Finance & Accounting': 'ហិរញ្ញវត្ថុ និងគណនេយ្យ',
+  'Human Resources': 'ធនធានមនុស្ស',
+  'Administration': 'រដ្ឋបាល',
+  'Design': 'ការរចនា',
+  'Customer Service': 'សេវាកម្មអតិថិជន',
+  'Translation': 'ការបកប្រែ',
+  'Warehouse & Logistics': 'ឃ្លាំង និងដឹកជញ្ជូន',
+  'Retail & Management': 'លក់រាយ និងគ្រប់គ្រង',
+  'IT Support': 'ជំនួយព័ត៌មានវិទ្យា',
+  'HTML / JavaScript': 'HTML / JavaScript',
+  'iOS / Android': 'iOS / Android',
+  'Networking': 'បណ្តាញកុំព្យូទ័រ',
+  'MySQL / SQL': 'MySQL / SQL',
+  'Cybersecurity': 'សន្តិសុខស៊ីប៊ឺ',
+  'UX / UI': 'UX / UI',
+  'Data Analysis': 'វិភាគទិន្នន័យ',
+  'QA Testing': 'តេស្តគុណភាពកម្មវិធី',
+  'Agile / Scrum': 'Agile / Scrum',
+  'Digital Marketing': 'ទីផ្សារឌីជីថល',
+  'Accounting': 'គណនេយ្យ',
+  'Graphic Design': 'រចនាក្រាហ្វិក',
+  'Inventory': 'ស្តុកទំនិញ',
+  'Retail Management': 'គ្រប់គ្រងការលក់រាយ',
+  'About JobHub': 'អំពី JobHub',
+  'Create an account': 'បង្កើតគណនី',
+  'Browse and search jobs without an account.': 'ស្វែងរកការងារដោយមិនចាំបាច់មានគណនី។',
+  'Save openings and apply with your CV.': 'រក្សាទុកមុខតំណែង និងដាក់ពាក្យជាមួយ CV របស់អ្នក។',
+  'Track your applications and their status.': 'តាមដានពាក្យដាក់ការងារ និងស្ថានភាពរបស់វា។',
+  'Publish job opportunities for free.': 'ផ្សព្វផ្សាយឱកាសការងារដោយឥតគិតថ្លៃ។',
+  'Review applications and CVs in one place.': 'ពិនិត្យពាក្យដាក់ការងារ និង CV នៅកន្លែងតែមួយ។',
+  'Manage applicants from your dashboard.': 'គ្រប់គ្រងបេក្ខជនតាមផ្ទាំងគ្រប់គ្រងរបស់អ្នក។',
+  'Employer dashboard': 'ផ្ទាំងគ្រប់គ្រងនិយោជក',
+  'Student dashboard': 'ផ្ទាំងគ្រប់គ្រងសិស្ស',
+  'Registering as:': 'ចុះឈ្មោះជា៖',
+  'State': 'ស្ថានភាព',
+  'All jobs': 'ការងារទាំងអស់',
+  'No applications match this filter': 'គ្មានពាក្យដាក់ការងារត្រូវនឹងតម្រងនេះទេ',
+  'No saved jobs yet': 'មិនទាន់មានការងារដែលបានរក្សាទុកទេ',
+  'No applicants yet': 'មិនទាន់មានបេក្ខជនទេ',
+  'No jobs are available right now.': 'មិនមានការងារទំនេរនៅពេលនេះទេ។',
+  'Loading…': 'កំពុងផ្ទុក…',
+  'Loading': 'កំពុងផ្ទុក',
+  'View public profile': 'មើលប្រវត្តិរូបសាធារណៈ',
+  'Verification status': 'ស្ថានភាពផ្ទៀងផ្ទាត់',
+  'Administrator access': 'សិទ្ធិចូលប្រើរបស់អ្នកគ្រប់គ្រង',
+  'Admin accounts are provisioned privately by the system owner.': 'គណនីអ្នកគ្រប់គ្រងត្រូវបានបង្កើតដោយម្ចាស់ប្រព័ន្ធតែប៉ុណ្ណោះ។',
+  'JobHub – Find your next opportunity': 'JobHub – ស្វែងរកឱកាសការងារបន្ទាប់របស់អ្នក',
+  'Find Jobs – JobHub': 'ស្វែងរកការងារ – JobHub',
+  'Companies – JobHub': 'ក្រុមហ៊ុន – JobHub',
+  'About JobHub': 'អំពី JobHub',
+  'Create Account – JobHub': 'បង្កើតគណនី – JobHub',
+  'Sign In – JobHub': 'ចូលគណនី – JobHub',
+  'Job details – JobHub': 'ព័ត៌មានការងារ – JobHub',
+  'My Applications – JobHub': 'ពាក្យដាក់ការងាររបស់ខ្ញុំ – JobHub',
+  'My Jobs – JobHub': 'ការងាររបស់ខ្ញុំ – JobHub',
+  'Company Profile – JobHub': 'ព័ត៌មានក្រុមហ៊ុន – JobHub',
+  'Saved Jobs – JobHub': 'ការងារដែលបានរក្សាទុក – JobHub',
+  'Manage Companies – JobHub': 'គ្រប់គ្រងក្រុមហ៊ុន – JobHub',
+  'Manage Jobs – JobHub': 'គ្រប់គ្រងការងារ – JobHub',
+  'Manage Users – JobHub': 'គ្រប់គ្រងអ្នកប្រើប្រាស់ – JobHub',
+  'Admin Overview – JobHub': 'ទិដ្ឋភាពទូទៅអ្នកគ្រប់គ្រង – JobHub',
+  'Admin sign in – JobHub': 'ចូលគណនីអ្នកគ្រប់គ្រង – JobHub',
+  'Change language': 'ប្ដូរភាសា',
+  'Select language': 'ជ្រើសរើសភាសា',
+  'Switch to English': 'ប្ដូរទៅភាសាអង់គ្លេស',
+  'Switch to Khmer': 'ប្ដូរទៅភាសាខ្មែរ',
+  'No applications yet': 'មិនទាន់មានពាក្យដាក់ការងារទេ',
+  'No saved jobs yet': 'មិនទាន់មានការងារដែលបានរក្សាទុកទេ',
+  'No applicants yet': 'មិនទាន់មានបេក្ខជនទេ',
+  'Loading': 'កំពុងផ្ទុក',
+  'Loading…': 'កំពុងផ្ទុក…',
+  'View public profile': 'មើលប្រវត្តិរូបសាធារណៈ',
+  'Verification status': 'ស្ថានភាពផ្ទៀងផ្ទាត់',
+  'Administrator access': 'សិទ្ធិចូលប្រើរបស់អ្នកគ្រប់គ្រង',
+};
+
+const LANGUAGE_KEY = 'jh_language';
+const originalTextNodes = new WeakMap();
+const translatedTextNodes = new WeakMap();
+const originalAttributes = new WeakMap();
+const translatedAttributes = new WeakMap();
+
+function currentLanguage() {
+  return localStorage.getItem(LANGUAGE_KEY) === 'km' ? 'km' : 'en';
+}
+
+function khmerDigits(value) {
+  const digits = '០១២៣៤៥៦៧៨៩';
+  return String(value).replace(/[0-9]/g, (digit) => digits[Number(digit)]);
+}
+
+function translatedUiText(value) {
+  const text = value.trim();
+  if (UI_TRANSLATIONS[text]) return UI_TRANSLATIONS[text];
+  let match = text.match(/^(\d+) open jobs?$/i);
+  if (match) return `${khmerDigits(match[1])} មុខតំណែងកំពុងជ្រើសរើស`;
+  match = text.match(/^(\d+) open positions?$/i);
+  if (match) return `${khmerDigits(match[1])} មុខតំណែងកំពុងជ្រើសរើស`;
+  match = text.match(/^(\d+) jobs? found$/i);
+  if (match) return `រកឃើញការងារ ${khmerDigits(match[1])} មុខតំណែង`;
+  match = text.match(/^(\d+) saved jobs?$/i);
+  if (match) return `ការងារដែលបានរក្សាទុក ${khmerDigits(match[1])}`;
+  match = text.match(/^(\d+) applications?$/i);
+  if (match) return `ពាក្យដាក់ការងារ ${khmerDigits(match[1])}`;
+  match = text.match(/^(\d+) companies$/i);
+  if (match) return `ក្រុមហ៊ុន ${khmerDigits(match[1])}`;
+  match = text.match(/^Page (\d+)$/);
+  if (match) return `ទំព័រ ${khmerDigits(match[1])}`;
+  match = text.match(/^Showing (\d+)–(\d+) of (\d+) companies$/);
+  if (match) return `បង្ហាញក្រុមហ៊ុន ${khmerDigits(match[1])}–${khmerDigits(match[2])} ក្នុងចំណោម ${khmerDigits(match[3])}`;
+  match = text.match(/^Welcome back, (.+)$/);
+  if (match) return `សូមស្វាគមន៍មកវិញ, ${match[1]}`;
+  match = text.match(/^Apply by (.+)$/);
+  if (match) return `ផុតកំណត់ដាក់ពាក្យ ${match[1]}`;
+  match = text.match(/^Page (\d+) · (\d+) companies$/);
+  if (match) return `ទំព័រ ${khmerDigits(match[1])} · ក្រុមហ៊ុន ${khmerDigits(match[2])}`;
+  match = text.match(/^(.+) logo$/);
+  if (match) return `${match[1]} ឡូហ្គោ`;
+  return text;
+}
+
+function translateTextNode(node) {
+  const current = node.nodeValue || '';
+  const lastTranslated = translatedTextNodes.get(node);
+  if (!originalTextNodes.has(node) || current !== lastTranslated) originalTextNodes.set(node, current);
+  const original = originalTextNodes.get(node);
+  const trimmed = original.trim();
+  const leading = original.match(/^\s*/)[0];
+  const trailing = original.match(/\s*$/)[0];
+  const translated = currentLanguage() === 'km'
+    ? `${leading}${translatedUiText(trimmed)}${trailing}`
+    : original;
+  if (current !== translated) node.nodeValue = translated;
+  translatedTextNodes.set(node, translated);
+}
+
+function translateElementAttributes(element) {
+  const names = ['placeholder', 'aria-label', 'title'];
+  let originals = originalAttributes.get(element);
+  let translated = translatedAttributes.get(element);
+  if (!originals) {
+    originals = new Map();
+    translated = new Map();
+    originalAttributes.set(element, originals);
+    translatedAttributes.set(element, translated);
+  }
+  names.forEach((name) => {
+    if (!element.hasAttribute(name)) return;
+    const current = element.getAttribute(name);
+    if (!originals.has(name) || current !== translated.get(name)) originals.set(name, current);
+    const original = originals.get(name);
+    const next = currentLanguage() === 'km' ? translatedUiText(original) : original;
+    if (current !== next) element.setAttribute(name, next);
+    translated.set(name, next);
+  });
+}
+
+function translateSubtree(root) {
+  if (root.nodeType === Node.TEXT_NODE) {
+    if (!root.parentElement || !['SCRIPT', 'STYLE'].includes(root.parentElement.tagName)) translateTextNode(root);
+    return;
+  }
+  if (root.nodeType !== Node.ELEMENT_NODE && root !== document.body) return;
+  if (root.nodeType === Node.ELEMENT_NODE) translateElementAttributes(root);
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      return node.parentElement && ['SCRIPT', 'STYLE'].includes(node.parentElement.tagName)
+        ? NodeFilter.FILTER_REJECT
+        : NodeFilter.FILTER_ACCEPT;
+    },
+  });
+  let node;
+  while ((node = walker.nextNode())) translateTextNode(node);
+  if (root.querySelectorAll) root.querySelectorAll('*').forEach(translateElementAttributes);
+}
+
+function applyTranslations() {
+  document.documentElement.lang = currentLanguage() === 'km' ? 'km' : 'en';
+  if (document.body) translateSubtree(document.body);
+}
+
+function setupLanguageToggle() {
+  const toggles = [...document.querySelectorAll('select[data-language-toggle]')];
+  toggles.forEach((select) => {
+    select.value = currentLanguage();
+    select.setAttribute('aria-label', 'Select language');
+    select.onchange = () => {
+      localStorage.setItem(LANGUAGE_KEY, select.value);
+      applyTranslations();
+      setupLanguageToggle();
+      document.dispatchEvent(new CustomEvent('jobhub:languagechange', {
+        detail: { language: currentLanguage() },
+      }));
+    };
+  });
+  applyTranslations();
+}
+
+function addFloatingLanguageToggle() {
+  if (document.querySelector('[data-language-toggle]')) return;
+  const select = document.createElement('select');
+  select.className = 'language-toggle language-toggle-floating';
+  select.setAttribute('data-language-toggle', '');
+  select.setAttribute('aria-label', 'Select language');
+  select.innerHTML = '<option value="en">English</option><option value="km">ខ្មែរ</option>';
+  document.body.appendChild(select);
+  setupLanguageToggle();
+}
+
+if (document.body) {
+  const languageObserver = new MutationObserver((changes) => {
+    changes.forEach((change) => {
+      if (change.type === 'characterData') translateTextNode(change.target);
+      change.addedNodes.forEach((node) => translateSubtree(node));
+    });
+  });
+  languageObserver.observe(document.body, { childList: true, characterData: true, subtree: true });
+  applyTranslations();
+  if (!document.getElementById('nav') && !document.getElementById('admin-nav')) addFloatingLanguageToggle();
+}
+
+function companyHash(name) {
+  return Array.from(String(name || 'Company')).reduce((value, char) =>
+    (value * 31 + char.charCodeAt(0)) | 0, 0);
+}
+
+function companyPalette(name) {
+  const palettes = [
+    { background: '#dbeafe', primary: '#1d4ed8', accent: '#60a5fa' },
+    { background: '#fef3c7', primary: '#b45309', accent: '#fbbf24' },
+    { background: '#ede9fe', primary: '#6d28d9', accent: '#a78bfa' },
+    { background: '#d1fae5', primary: '#047857', accent: '#34d399' },
+    { background: '#cffafe', primary: '#0e7490', accent: '#22d3ee' },
+    { background: '#ffe4e6', primary: '#be123c', accent: '#fb7185' },
+  ];
+  return palettes[Math.abs(companyHash(name)) % palettes.length];
+}
+
+function companyInitials(name) {
+  const brandedInitials = {
+    'chip mong group': 'CM',
+    'aba bank': 'ABA',
+    'acleda bank': 'ACL',
+    'wing bank': 'W',
+    'canadia bank': 'CB',
+    'techo international airport': 'TECHO',
+    'siem reap angkor international airport': 'SAI',
+    'sihanoukville international airport': 'SIA',
+    'cambodia airports': 'CA',
+    'sathapana bank': 'SB',
+    'prince bank': 'PB',
+    'phillip bank': 'PB',
+    'ftb bank': 'FTB',
+  };
+  const normalizedName = String(name || '').trim().toLowerCase();
+  if (brandedInitials[normalizedName]) return brandedInitials[normalizedName];
+  return String(name || 'Company').trim().split(/\s+/).filter(Boolean).slice(0, 2)
+    .map((word) => word[0]).join('').toUpperCase() || 'CO';
+}
+
+function companyLogo(name, size = 'h-12 w-12') {
+  const safeName = String(name || 'Company');
+  const logoFiles = {
+    'company name': 'sample-employer.svg',
+    'sample employer': 'sample-employer.svg',
+    'aba bank': 'ABA.png',
+    'acleda bank': 'AC.png',
+    'canadia bank': 'canadai.png',
+    'chip mong group': 'chip mong.png',
+    'wing bank': 'Wing .png',
+    'techo international airport': 'techo-airport-logo.png',
+    'siem reap angkor international airport': 'siem-reap-angkor-airport-logo.png',
+    'sihanoukville international airport': 'sihanoukville-airport-logo.png',
+    'phnom penh international airport': 'phnom-penh-international-airport-logo.png',
+  };
+  const logoFile = logoFiles[safeName.trim().toLowerCase()];
+  if (logoFile) {
+    return `<span class="inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white ${size}">
+      <img class="h-full w-full object-cover" src="${esc(frontendAsset(`img/${logoFile}`))}" alt="${esc(safeName)} logo" loading="lazy" decoding="async">
+    </span>`;
+  }
+  const colors = companyPalette(safeName);
+  return `<span class="inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl ${size}">
+    <svg class="h-full w-full" viewBox="0 0 64 64" role="img" aria-label="${esc(safeName)} logo">
+      <rect width="64" height="64" rx="16" fill="${colors.background}"/>
+      <circle cx="50" cy="14" r="13" fill="${colors.accent}" opacity=".72"/>
+      <path d="M0 48 24 24l16 16 11-11 13 13v22H0z" fill="${colors.primary}" opacity=".16"/>
+      <text x="32" y="40" text-anchor="middle" fill="${colors.primary}" font-family="Arial,sans-serif" font-size="21" font-weight="700">${esc(companyInitials(safeName))}</text>
+    </svg>
+  </span>`;
+}
+
+function companyArtwork(name, industry = '', size = 'h-28') {
+  const photos = [
+    'team-collaboration.jpg',
+    'creative-office.jpg',
+    'modern-workspace.jpg',
+    'desk-workspace.jpg',
+  ];
+  const companyCovers = {
+    'aba bank': 'aba-bank.png',
+    'acleda bank': 'acleda-bank.png',
+    'canadia bank': 'canadia-bank.png',
+    'chip mong group': 'chip-mong-group.png',
+    'wing bank': 'wing-bank.png',
+    'techo international airport': 'techo-international-airport.png',
+    'siem reap angkor international airport': 'siem-reap-angkor-airport.png',
+    'sihanoukville international airport': 'sihanoukville-airport.png',
+    'phnom penh international airport': 'phnom-penh-international-airport.png',
+  };
+  const photo = companyCovers[String(name || '').trim().toLowerCase()]
+    || photos[Math.abs(companyHash(name)) % photos.length];
+  return `<div class="company-artwork relative w-full overflow-hidden ${size}" aria-hidden="true">
+    <img class="h-full w-full object-cover" src="${esc(frontendAsset(`assets/company-photos/${photo}`))}" alt="" loading="lazy" decoding="async">
+    ${industry ? `<span class="absolute bottom-3 right-3 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-slate-800">${esc(localizedCategory(industry))}</span>` : ''}
+  </div>`;
+}
+
+function localizedJobTitle(title) {
+  const match = String(title || '').match(/^(.*?)\s+\(([^()]*)\)\s*$/);
+  if (!match) return String(title || '');
+  return currentLanguage() === 'km' ? match[1].trim() : match[2].trim();
+}
+
+function localizedJobDescription(job) {
+  return currentLanguage() === 'km'
+    ? job.description_km || job.description || ''
+    : job.description_en || job.description || '';
+}
+
+function localizedLabel(text) {
+  return currentLanguage() === 'km' ? translatedUiText(text) : text;
+}
+
+function localizedCompanyName(name, khmerName = '') {
+  if (currentLanguage() !== 'km') return name;
+  const names = {
+    'chip mong group': 'ក្រុមហ៊ុន ជីប ម៉ុង គ្រុប',
+    'aba bank': 'ធនាគារ ABA',
+    'acleda bank': 'ធនាគារ អេស៊ីលីដា',
+    'canadia bank': 'ធនាគារ កាណាឌីយ៉ា',
+    'wing bank': 'ធនាគារ វីង',
+    'techo international airport': 'អាកាសយានដ្ឋានអន្តរជាតិតេជោ',
+    'siem reap angkor international airport': 'អាកាសយានដ្ឋានអន្តរជាតិសៀមរាបអង្គរ',
+    'sihanoukville international airport': 'អាកាសយានដ្ឋានអន្តរជាតិក្រុងព្រះសីហនុ',
+    'phnom penh international airport': 'អាកាសយានដ្ឋានអន្តរជាតិភ្នំពេញ',
+    'sihanouk international airport': 'អាកាសយានដ្ឋានអន្តរជាតិក្រុងព្រះសីហនុ',
+    'cambodia airports': 'កម្ពុជា អ៊ែរផតស៍',
+    'sathapana bank': 'ធនាគារ ស្ថាបនា',
+    'prince bank': 'ធនាគារ ព្រីនស៍',
+    'phillip bank': 'ធនាគារ ហ្វីលីព',
+    'ftb bank': 'ធនាគារ ពាណិជ្ជកម្មក្រៅប្រទេសនៃកម្ពុជា',
+    'smart axiata': 'ស្មាត អាស្យាតា',
+    'cellcard': 'សែលកាត',
+    'metfone': 'មិត្តហ្វូន',
+    'khmer beverages': 'ភេសជ្ជៈខ្មែរ',
+    'royal group': 'រ៉ូយ៉ាល់ គ្រុប',
+    'cambodia angkor air': 'កម្ពុជា អង្គរ អ៊ែរ',
+    'vattanac brewery': 'វឌ្ឍនៈ ប្រ៊ូវើរី',
+  };
+  return khmerName || names[String(name || '').trim().toLowerCase()] || name;
+}
+
+function localizedCategory(category) {
+  return localizedLabel(category || '');
+}
+
+function localizedSalaryNote(job) {
+  return currentLanguage() === 'km'
+    ? job.salary_note || job.salary_note_en || ''
+    : job.salary_note_en || job.salary_note || '';
+}
+
+const session = {
+  get token() { return localStorage.getItem('jh_token'); },
+  get user() { try { return JSON.parse(localStorage.getItem('jh_user')); } catch { return null; } },
+  set(token, user) { localStorage.setItem('jh_token', token); localStorage.setItem('jh_user', JSON.stringify(user)); },
+  clear() { localStorage.removeItem('jh_token'); localStorage.removeItem('jh_user'); },
+};
+
+async function api(path, { method = 'GET', body } = {}) {
+  const res = await fetch(API + path, {
+    method,
+    headers: { 'Content-Type': 'application/json', ...(session.token ? { Authorization: 'Bearer ' + session.token } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || 'Something went wrong. Try again.');
+  return data;
+}
+
+function formatSalaryRange(values, formatter, openEnded) {
+  if (values.length === 2) {
+    return `${formatter(values[0])}–${formatter(values[1])}${openEnded ? '+' : ''}`;
+  }
+  return `${formatter(values[0])}${openEnded ? '+' : ''}`;
+}
+
+function salary(j) {
+  if (!j.salary_min && !j.salary_max) return localizedLabel('Salary not listed');
+  const formatUsd = (value) => `$${Number(value).toLocaleString('en-US')}`;
+  const values = [j.salary_min, j.salary_max].filter((value) => value !== null && value !== undefined && value !== '');
+  const usd = formatSalaryRange(values, formatUsd, j.salary_max_open_ended === true);
+  const period = localizedLabel(j.salary_period === 'year' ? 'year' : 'month');
+  return `${usd} USD / ${period}`;
+}
+
+function salaryUsdRange(job) {
+  const values = [job.salary_min, job.salary_max].filter((value) => value !== null && value !== undefined && value !== '');
+  if (!values.length) return localizedLabel('Salary not listed');
+  const formatUsd = (value) => `$${Number(value).toLocaleString('en-US')}`;
+  const usd = formatSalaryRange(values, formatUsd, job.salary_max_open_ended === true);
+  const period = localizedLabel(job.salary_period === 'year' ? 'year' : 'month');
+  return `${usd} USD / ${period}`;
+}
+
+function salaryCompact(job) {
+  if (!job.salary_min && !job.salary_max) return localizedLabel('Salary not listed');
+  const values = [job.salary_min, job.salary_max].filter((value) => value !== null && value !== undefined && value !== '');
+  const formatUsd = (value) => `$${Number(value).toLocaleString('en-US')}`;
+  const openEnded = job.salary_max_open_ended === true;
+  const usd = formatSalaryRange(values, formatUsd, openEnded);
+  const period = localizedLabel(job.salary_period === 'year' ? 'year' : 'month');
+  return `${usd} USD / ${period}`;
+}
+
+function notice(el, text, type = 'danger') {
+  el.innerHTML = text ? `<div class="alert alert-${type} py-2 mb-3" role="alert">${esc(text)}</div>` : '';
+}
+
+function requireRolePage(role, base = '../') {
+  const user = session.user;
+  if (!session.token || !user) {
+    const login = role === 'admin' ? 'admin-login.html' : 'login.html';
+    const next = encodeURIComponent(location.pathname + location.search);
+    location.href = `${base}pages/${login}?next=${next}`;
+    return false;
+  }
+  if (user.role !== role) {
+    const destination = user.role === 'employer' ? 'employer.html'
+      : user.role === 'admin' ? 'admin.html' : 'student.html';
+    location.href = `${base}pages/${destination}`;
+    return false;
+  }
+  return true;
+}
+
+function renderAdminShell(active = 'dashboard') {
+  const user = session.user;
+  document.getElementById('admin-nav').innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-5 py-3">
+      <a class="flex items-center gap-2 text-xl font-extrabold text-[#123B66] no-underline" href="admin.html"><img class="h-9 w-auto" src="${esc(frontendAsset('img/jobhub-logo.png'))}" alt="JobHub"><span class="text-xs font-semibold text-slate-500">ADMIN</span></a>
+      <button id="admin-menu-toggle" class="admin-menu-toggle" type="button" aria-expanded="false" aria-controls="admin-sidebar">Menu</button>
+      <div class="flex items-center gap-3 text-sm"><span>${esc(user?.name || 'Administrator')}</span><button id="admin-logout" class="rounded border border-slate-300 px-3 py-1.5 font-semibold">Log out</button><select class="language-toggle" data-language-toggle aria-label="Select language"><option value="en">English</option><option value="km">ខ្មែរ</option></select></div>
+    </div>`;
+  const items = [
+    ['dashboard', 'Overview', 'admin.html'],
+    ['users', 'Users', 'admin-users.html'],
+    ['companies', 'Companies', 'admin-companies.html'],
+    ['jobs', 'Jobs', 'admin-jobs.html'],
+  ];
+  document.getElementById('admin-sidebar').innerHTML = `
+    <nav class="flex flex-wrap gap-2 p-3 md:block md:space-y-1 md:p-4" aria-label="Admin navigation">
+      ${items.map(([id, label, href]) => `<a class="block rounded px-3 py-2 text-sm font-semibold no-underline ${id === active ? 'bg-[#123B66] text-white' : 'text-slate-700 hover:bg-slate-100'}" ${id === active ? 'aria-current="page"' : ''} href="${href}">${label}</a>`).join('')}
+    </nav>`;
+  const sidebar = document.getElementById('admin-sidebar');
+  const menuToggle = document.getElementById('admin-menu-toggle');
+  menuToggle.onclick = () => {
+    const isOpen = sidebar.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.textContent = isOpen ? 'Close menu' : 'Menu';
+  };
+  sidebar.addEventListener('click', (event) => {
+    if (!event.target.closest('a')) return;
+    sidebar.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.textContent = 'Menu';
+  });
+  document.getElementById('admin-logout').onclick = () => {
+    session.clear();
+    location.href = 'admin-login.html';
+  };
+  setupLanguageToggle();
+}
+
+// base is '' for index.html and '../' for files in /pages
+function renderNav(base = '') {
+  const u = session.user;
+  const currentPage = location.pathname.split('/').pop() || 'index.html';
+  const publicLinks = [
+    ['index.html', 'Home', 'index.html'],
+    ['jobs.html', 'Find Jobs', 'pages/jobs.html'],
+    ['companies.html', 'Companies', 'pages/companies.html'],
+    ['about.html', 'About Us', 'pages/about.html'],
+  ];
+  const roleLinks = u?.role === 'seeker'
+    ? [
+      ['student.html', 'Dashboard', 'pages/student.html'],
+      ['saved.html', 'Saved Jobs', 'pages/saved.html'],
+      ['applications.html', 'My Applications', 'pages/applications.html'],
+      ['profile.html', 'Profile', 'pages/profile.html'],
+    ]
+    : u?.role === 'employer'
+      ? [
+        ['employer.html', 'Dashboard', 'pages/employer.html'],
+        ['employer-jobs.html', 'My Jobs', 'pages/employer-jobs.html'],
+        ['employer-post.html', 'Post a Job', 'pages/employer-post.html'],
+        ['employer-applicants.html', 'Applicants', 'pages/employer-applicants.html'],
+        ['employer-analytics.html', 'Analytics', 'pages/employer-analytics.html'],
+        ['employer-profile.html', 'Company Profile', 'pages/employer-profile.html'],
+      ]
+      : [];
+  const sidebarPages = u?.role === 'seeker'
+    ? ['applications.html', 'saved.html', 'profile.html']
+    : u?.role === 'employer'
+      ? ['employer.html', 'employer-jobs.html', 'employer-post.html', 'employer-applicants.html', 'employer-analytics.html', 'employer-profile.html']
+      : [];
+  const hasRoleSidebar = sidebarPages.includes(currentPage);
+  const visibleLinks = hasRoleSidebar ? [] : [...publicLinks, ...roleLinks];
+  const sidebarLinks = u?.role === 'seeker'
+    ? [
+      ['student.html', 'Dashboard', 'pages/student.html'],
+      ['jobs.html', 'Job Matches', 'pages/jobs.html'],
+      ['applications.html', 'Applications', 'pages/applications.html'],
+      ['saved.html', 'Saved Jobs', 'pages/saved.html'],
+      ['profile.html', 'Settings', 'pages/profile.html'],
+    ]
+    : roleLinks;
+  const brandPath = u?.role === 'seeker' ? 'pages/student.html'
+    : u?.role === 'employer' ? 'pages/employer.html' : 'index.html';
+  const links = u
+    ? hasRoleSidebar
+      ? `<a class="nav-account" href="${base}pages/${u.role === 'employer' ? 'employer-profile.html' : 'profile.html'}" aria-label="Account settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg></a>`
+      : `<span class="nav-user">${esc(u.name)}</span><button id="logout" class="nav-sign-in">Log out</button>`
+    : `<a class="nav-account" href="${base}pages/login.html" aria-label="Sign in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg><span class="sr-only">Sign In</span></a>`;
+  const sidebar = hasRoleSidebar ? `
+    <aside id="account-sidebar" class="account-sidebar">
+      <nav aria-label="${u.role === 'employer' ? 'Employer' : 'Student'} navigation">
+        ${sidebarLinks.map(([page, label, href]) => `<a class="${currentPage === page ? 'active' : ''}" ${currentPage === page ? 'aria-current="page"' : ''} href="${base}${href}"><span aria-hidden="true">▦</span>${label}</a>`).join('')}
+      </nav>
+      <button id="sidebar-logout" type="button"><span aria-hidden="true">↪</span>Log Out</button>
+    </aside>` : '';
+  const renderedLinks = visibleLinks.map(([page, label, href]) =>
+    `<a class="site-nav-link ${currentPage === page || (currentPage === 'company.html' && page === 'companies.html') || (currentPage === 'job.html' && page === 'jobs.html') ? 'active' : ''}" href="${base}${href}">${label}</a>`
+  ).join('');
+  document.getElementById('nav').innerHTML = `
+    <nav class="site-nav"><div class="site-nav-inner">
+      <a class="site-brand" href="${base}${brandPath}"><img class="site-brand-logo" src="${esc(frontendAsset('img/jobhub-logo.png'))}" alt="JobHub"></a>
+      ${u ? `<span class="nav-role-marker">${u.role === 'seeker' ? 'Student' : 'Employer'}</span>` : ''}
+      <button class="site-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav-menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div id="site-nav-menu" class="site-nav-menu">
+        <div class="site-nav-links">${renderedLinks}</div>
+        <div class="site-nav-actions">${links}<select class="language-toggle" data-language-toggle aria-label="Select language"><option value="en">English</option><option value="km">ខ្មែរ</option></select></div>
+      </div>
+    </div></nav>`;
+  document.body.classList.toggle('role-sidebar-page', hasRoleSidebar);
+  if (sidebar) document.getElementById('nav').insertAdjacentHTML('afterend', sidebar);
+  const menu = document.getElementById('site-nav-menu');
+  const toggle = document.querySelector('.site-nav-toggle');
+  toggle.onclick = () => {
+    const isOpen = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+  };
+  menu.addEventListener('click', (event) => {
+    if (!event.target.closest('a')) return;
+    menu.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open menu');
+  });
+  const out = document.getElementById('logout');
+  if (out) out.onclick = () => { session.clear(); location.href = base + 'index.html'; };
+  const sidebarLogout = document.getElementById('sidebar-logout');
+  if (sidebarLogout) sidebarLogout.onclick = () => { session.clear(); location.href = base + 'index.html'; };
+  setupLanguageToggle();
+}

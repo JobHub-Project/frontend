@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saved Jobs – JobHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-[#F3F4F6] text-[#1F2937]">
+  <header id="nav" class="border-b border-slate-200 bg-white"></header>
+  <main class="mx-auto max-w-5xl px-5 py-8">
+    <div class="flex flex-wrap items-center justify-between gap-3"><h1 class="text-3xl font-extrabold">Saved Jobs</h1><p id="count" class="text-sm text-slate-500"></p></div>
+    <div id="feedback" class="mt-4"></div>
+    <div id="saved-list" class="mt-5 grid gap-3"></div>
+  </main>
+  <script src="../js/api.js"></script>
+  <script src="../js/saved.js"></script>
+</body>
+</html>

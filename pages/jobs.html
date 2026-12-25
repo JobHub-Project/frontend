@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find Jobs – JobHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body class="reference-page">
+  <header id="nav"></header>
+  <main>
+    <section class="page-intro jobs-intro">
+      <div class="page-intro-inner">
+        <div class="jobs-heading">
+          <h1>Jobs</h1>
+          <p>Find jobs that match your skills and interests.</p>
+        </div>
+        <div class="page-intro-icon" aria-hidden="true">▣</div>
+        <form id="search" class="jobs-search">
+          <label class="sr-only" for="q">Search jobs</label>
+          <span aria-hidden="true">⌕</span>
+          <input id="q" name="q" placeholder="Search jobs..." autocomplete="off">
+          <label class="sr-only" for="location">Filter by location</label>
+          <select id="location" name="location">
+            <option value="">All Locations</option>
+          </select>
+          <label class="sr-only" for="top-type">Filter by job type</label>
+          <select id="top-type" name="type">
+            <option value="">All Types</option>
+            <option value="full-time">Full-time</option>
+            <option value="part-time">Part-time</option>
+            <option value="internship">Internship</option>
+            <option value="contract">Contract</option>
+          </select>
+          <button type="submit">Search</button>
+        </form>
+      </div>
+    </section>
+    <div class="jobs-content">
+      <div class="jobs-layout">
+        <div id="filter-backdrop" class="filter-backdrop" hidden></div>
+        <aside id="filter-panel" class="jobs-filter-panel" aria-label="Job filters">
+          <div class="filter-heading">
+            <h2>Filters</h2>
+            <button id="clear" type="button">Clear all</button>
+            <button id="close-filter" class="mobile-filter-close" type="button">Done</button>
+          </div>
+          <fieldset>
+            <legend>Job Type</legend>
+            <label><input name="type" type="checkbox" value="full-time"> Full-time</label>
+            <label><input name="type" type="checkbox" value="part-time"> Part-time</label>
+            <label><input name="type" type="checkbox" value="internship"> Internship</label>
+            <label><input name="type" type="checkbox" value="contract"> Contract</label>
+          </fieldset>
+          <fieldset>
+            <legend>Work Arrangement</legend>
+            <label><input name="arrangement" type="checkbox" value="remote"> Remote</label>
+            <label><input name="arrangement" type="checkbox" value="on-site"> On-site</label>
+            <label><input name="arrangement" type="checkbox" value="hybrid"> Hybrid</label>
+          </fieldset>
+          <fieldset>
+            <legend>Experience Level</legend>
+            <label><input name="experience" type="checkbox" value="entry-level"> Entry-level</label>
+            <label><input name="experience" type="checkbox" value="junior"> Junior</label>
+            <label><input name="experience" type="checkbox" value="mid-level"> Mid-level</label>
+            <label><input name="experience" type="checkbox" value="senior"> Senior</label>
+          </fieldset>
+          <fieldset class="salary-filter">
+            <legend>Salary Range (USD)</legend>
+            <label for="salary-min-filter">Minimum
+              <input id="salary-min-filter" type="number" min="0" inputmode="numeric" placeholder="$0">
+            </label>
+            <label for="salary-max-filter">Maximum
+              <input id="salary-max-filter" type="number" min="0" inputmode="numeric" placeholder="No maximum">
+            </label>
+          </fieldset>
+          <button id="apply-filters" class="apply-filters" type="button">Apply Filters</button>
+        </aside>
+        <section class="jobs-results">
+          <div class="jobs-results-heading">
+            <div class="jobs-results-meta">
+              <button id="open-filter" class="mobile-filter-trigger" type="button" aria-controls="filter-panel" aria-expanded="false">Filters <span id="filter-count"></span></button>
+              <p id="count" aria-live="polite"></p>
+            </div>
+            <label for="sort">Sort by:
+              <select id="sort">
+                <option value="recent">Most Recent</option>
+                <option value="salary">Salary: high to low</option>
+              </select>
+            </label>
+          </div>
+          <div id="feedback" aria-live="polite"></div>
+          <div id="job-list" class="job-results-list"></div>
+          <nav id="pagination" class="reference-pagination" aria-label="Job pages"></nav>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="reference-footer">JobHub · Connecting talent with opportunity.</footer>
+  <script src="../js/job-samples.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/jobs.js"></script>
+</body>
+</html>

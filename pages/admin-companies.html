@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage Companies – JobHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-[#F3F4F6] text-[#1F2937]">
+  <header id="admin-nav"></header><div class="mx-auto max-w-7xl md:grid md:grid-cols-[210px_1fr]">
+    <aside id="admin-sidebar" class="border-b border-slate-200 bg-white md:min-h-[calc(100vh-60px)] md:border-b-0 md:border-r"></aside>
+    <main class="min-w-0 px-5 py-7">
+      <h1 class="text-3xl font-extrabold">Companies</h1>
+      <div class="mt-5 grid gap-3 sm:grid-cols-[1fr_200px_auto]">
+        <label class="sr-only" for="q">Search companies</label><input id="q" class="h-10 rounded border border-slate-300 px-3 text-sm" placeholder="Search company or email">
+        <label class="sr-only" for="status">Filter by verification status</label><select id="status" class="h-10 rounded border border-slate-300 bg-white px-3 text-sm"><option value="">All verification states</option><option value="pending">Pending</option><option value="verified">Verified</option><option value="rejected">Rejected</option></select>
+        <button id="search" class="rounded bg-[#2563EB] px-4 text-sm font-bold text-white">Search</button>
+      </div>
+      <div id="feedback" class="mt-4"></div><div id="company-list" class="mt-4 grid gap-3"></div>
+      <div class="mt-4 flex justify-between"><button id="previous" class="rounded border border-slate-300 bg-white px-4 py-2 text-sm font-semibold">Previous</button><span id="page" class="py-2 text-sm text-slate-500"></span><button id="next" class="rounded border border-slate-300 bg-white px-4 py-2 text-sm font-semibold">Next</button></div>
+    </main>
+  </div>
+  <script src="../js/api.js"></script><script src="../js/admin-companies.js"></script>
+</body>
+</html>
