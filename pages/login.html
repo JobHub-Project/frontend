@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign In – JobHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body class="reference-page auth-page-body">
+  <header id="nav"></header>
+  <main class="auth-main">
+    <section class="auth-card">
+      <aside class="auth-intro">
+        <a class="auth-brand" href="../home.html" aria-label="Go to public JobHub homepage"><span aria-hidden="true">▰</span> JobHub.</a>
+        <h1>Welcome Back!</h1>
+        <p>Sign in to continue your career journey.</p>
+        <div class="auth-illustration" aria-hidden="true">
+          <span>♙</span>
+          <small>Job seeker account</small>
+        </div>
+      </aside>
+      <div class="auth-form-panel">
+        <nav class="auth-tabs" aria-label="Account access">
+          <a class="active" href="login.html" aria-current="page">Sign In</a>
+          <a href="register.html">Sign Up</a>
+        </nav>
+        <div id="msg" aria-live="polite"></div>
+        <form id="form" class="auth-form">
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" autocomplete="username" placeholder="Email Address" required>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Password" required>
+          <button id="submit" type="submit">Sign In</button>
+        </form>
+        <p class="auth-signup-note">Don’t have an account? <a href="register.html">Sign Up</a></p>
+      </div>
+    </section>
+  </main>
+  <script src="../js/api.js"></script>
+  <script src="../js/login.js"></script>
+</body>
+</html>

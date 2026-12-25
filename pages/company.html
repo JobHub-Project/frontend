@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Company – JobHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-[#F3F4F6] text-[#1F2937]">
+  <header id="nav" class="border-b border-slate-200 bg-white"></header>
+  <main class="mx-auto max-w-5xl px-5 py-8">
+    <nav class="mb-5 text-sm text-slate-500" aria-label="Breadcrumb"><a class="hover:text-blue-700" href="../index.html">Home</a> / <a class="hover:text-blue-700" href="companies.html">Companies</a> / <span id="crumb">Company</span></nav>
+    <div id="company-profile"></div>
+    <section class="mt-8">
+      <div class="mb-4 flex items-center justify-between">
+        <h2 id="company-jobs-heading" class="text-xl font-extrabold">Available Job Openings</h2>
+        <p id="job-count" class="text-sm text-slate-500"></p>
+      </div>
+      <div id="company-jobs" class="grid gap-3 sm:grid-cols-2"></div>
+    </section>
+  </main>
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="mx-auto max-w-5xl px-5 py-5 text-sm text-slate-500">JobHub · Connecting talent with opportunity.</div>
+  </footer>
+  <script src="../js/company-samples.js"></script>
+  <script src="../js/job-samples.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/company.js"></script>
+</body>
+</html>
