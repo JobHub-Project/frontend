@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -10,65 +10,70 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
   <link href="../css/style.css" rel="stylesheet">
 </head>
-<body class="reference-page dashboard-page">
+<body class="reference-page dashboard-page student-dashboard-page">
   <header class="dashboard-topbar">
     <a class="dashboard-brand" href="../index.html"><span aria-hidden="true">▰</span> JobHub.</a>
+    <nav class="dashboard-topnav" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <a href="jobs.html">Jobs</a>
+      <a href="companies.html">Companies</a>
+      <a href="about.html">About</a>
+    </nav>
     <div class="dashboard-top-actions">
-      <select class="language-toggle" data-language-toggle aria-label="Select language"><option value="en">English</option><option value="km">ខ្មែរ</option></select>
-      <a class="dashboard-account" href="profile.html" aria-label="Settings">♙</a>
+      <a class="dashboard-notification" href="#" aria-label="Notifications">♧</a>
+      <a class="dashboard-account" href="profile.html" aria-label="Student profile">♙</a>
     </div>
   </header>
   <div class="dashboard-shell">
     <aside class="dashboard-sidebar">
-      <nav aria-label="Student navigation">
-        <a class="active" href="student.html"><span aria-hidden="true">▦</span>Dashboard</a>
-        <a href="jobs.html"><span aria-hidden="true">⌕</span>Job Matches</a>
-        <a href="applications.html"><span aria-hidden="true">▤</span>Applications</a>
-        <a href="saved.html"><span aria-hidden="true">♡</span>Saved Jobs</a>
-        <a href="profile.html"><span aria-hidden="true">⚙</span>Settings</a>
-      </nav>
+      <div>
+        <div class="dashboard-user">
+          <span class="dashboard-user-avatar" aria-hidden="true">♙</span>
+          <strong id="sidebar-name">Student</strong>
+        </div>
+        <nav aria-label="Student navigation">
+          <a class="active" href="student.html"><span aria-hidden="true">▦</span>Dashboard</a>
+          <a href="jobs.html"><span aria-hidden="true">⌕</span>Find Jobs</a>
+          <a href="saved.html"><span aria-hidden="true">♡</span>Saved Jobs</a>
+          <a href="applications.html"><span aria-hidden="true">▤</span>My Applications</a>
+          <a href="profile.html"><span aria-hidden="true">♙</span>My Profile</a>
+        </nav>
+      </div>
       <button id="dashboard-logout" type="button"><span aria-hidden="true">↪</span>Log Out</button>
     </aside>
     <main class="dashboard-main">
       <section class="dashboard-welcome">
         <div>
-          <h1 id="welcome">Hello!</h1>
-          <p>Let’s find your next opportunity.</p>
+          <h1 id="welcome">Welcome back!</h1>
+          <p>Let’s build your career together!</p>
+          <a class="dashboard-welcome-action" href="jobs.html">Explore Jobs</a>
         </div>
-        <div class="dashboard-art" aria-hidden="true"><span>♙</span><small>Student Graphic</small></div>
+        <div class="dashboard-art" aria-hidden="true"><span>[Hero Illustration]</span></div>
       </section>
       <div id="feedback" class="dashboard-feedback"></div>
-      <section class="dashboard-metrics" aria-label="Application summary">
-        <a class="dashboard-metric" href="applications.html">
-          <span>Total Applications <span aria-hidden="true">▢</span></span><strong id="total-apps">0</strong>
+      <section class="student-dashboard-cards" aria-label="Career tools">
+        <a class="student-dashboard-card" href="profile.html">
+          <span class="student-card-icon student-readiness-icon" aria-hidden="true"><strong id="readiness-ring">75%</strong></span>
+          <strong>Career Readiness Score</strong>
+          <small>View Details →</small>
         </a>
-        <a class="dashboard-metric" href="applications.html?status=reviewed">
-          <span>Under Review <span aria-hidden="true">▣</span></span><strong id="reviewed-apps">0</strong>
+        <a class="student-dashboard-card" href="profile.html">
+          <span class="student-card-icon" aria-hidden="true">▥</span>
+          <strong>Skill Gap Detector</strong>
+          <small>Check Skills →</small>
         </a>
-        <a class="dashboard-metric" href="applications.html?status=shortlisted">
-          <span>Shortlisted <span aria-hidden="true">▤</span></span><strong id="shortlisted-apps">0</strong>
-        </a>
-        <a class="dashboard-metric" href="applications.html?status=accepted">
-          <span>Accepted <span aria-hidden="true">✓</span></span><strong id="accepted-apps">0</strong>
+        <a class="student-dashboard-card" href="jobs.html">
+          <span class="student-card-icon" aria-hidden="true">✦</span>
+          <strong>Recommended Jobs for You</strong>
+          <small>View Jobs →</small>
         </a>
       </section>
-      <section class="dashboard-section">
+      <section class="dashboard-section student-top-picks">
         <div class="dashboard-section-heading">
-          <h2>Recommended for You</h2>
-          <a href="jobs.html">View all →</a>
+          <h2>Top Job Picks</h2>
+          <a href="jobs.html">See all →</a>
         </div>
         <div id="recommendations" class="dashboard-recommendations"></div>
-      </section>
-      <section class="dashboard-section">
-        <div class="dashboard-section-heading">
-          <h2>Saved Jobs</h2>
-          <a href="saved.html">View saved →</a>
-        </div>
-        <div id="recent-saved" class="dashboard-recommendations"></div>
-      </section>
-      <section class="dashboard-profile-prompt">
-        <div><h2>Complete your profile</h2><p id="profile-status">Add your CV and skills to apply faster.</p></div>
-        <a href="profile.html">Go to Settings</a>
       </section>
     </main>
   </div>

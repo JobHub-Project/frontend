@@ -1,4 +1,4 @@
-﻿if (requireRolePage('seeker')) {
+if (requireRolePage('student')) {
   renderNav('../');
 
   const list = document.getElementById('application-list');

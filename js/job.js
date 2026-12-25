@@ -1,4 +1,4 @@
-﻿renderNav('../');
+renderNav('../');
 const id = new URLSearchParams(location.search).get('id');
 const root = document.getElementById('job');
 let loadedJob = null;
@@ -26,7 +26,7 @@ function updateLoadedJobLanguage() {
 function applyBox() {
   const u = session.user;
   if (!u) return `<p>Log in as a job seeker to apply.</p><a class="btn btn-brand" href="login.html">Log in</a>`;
-  if (u.role !== 'seeker') return '<p class="meta">Only job seeker accounts can apply.</p>';
+  if (u.role !== 'student') return '<p class="meta">Only job seeker accounts can apply.</p>';
   return `<h2 class="h5">Apply for this job</h2><div id="msg"></div>
     <form id="apply">
       <label class="form-label" for="cv">Link to your CV</label>

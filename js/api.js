@@ -1,4 +1,4 @@
-﻿const API = 'http://localhost:5000/api'; // change when deployed
+const API = 'http://localhost:5000/api'; // change when deployed
 const frontendRoot = new URL('../', document.currentScript ? document.currentScript.src : location.href);
 
 function frontendAsset(path) {
@@ -437,7 +437,8 @@ const originalAttributes = new WeakMap();
 const translatedAttributes = new WeakMap();
 
 function currentLanguage() {
-  return localStorage.getItem(LANGUAGE_KEY) === 'km' ? 'km' : 'en';
+  localStorage.setItem(LANGUAGE_KEY, 'en');
+  return 'en';
 }
 
 function khmerDigits(value) {
@@ -536,30 +537,11 @@ function applyTranslations() {
 }
 
 function setupLanguageToggle() {
-  const toggles = [...document.querySelectorAll('select[data-language-toggle]')];
-  toggles.forEach((select) => {
-    select.value = currentLanguage();
-    select.setAttribute('aria-label', 'Select language');
-    select.onchange = () => {
-      localStorage.setItem(LANGUAGE_KEY, select.value);
-      applyTranslations();
-      setupLanguageToggle();
-      document.dispatchEvent(new CustomEvent('jobhub:languagechange', {
-        detail: { language: currentLanguage() },
-      }));
-    };
-  });
+  document.querySelectorAll('select[data-language-toggle]').forEach((select) => select.remove());
   applyTranslations();
 }
 
 function addFloatingLanguageToggle() {
-  if (document.querySelector('[data-language-toggle]')) return;
-  const select = document.createElement('select');
-  select.className = 'language-toggle language-toggle-floating';
-  select.setAttribute('data-language-toggle', '');
-  select.setAttribute('aria-label', 'Select language');
-  select.innerHTML = '<option value="en">English</option><option value="km">ខ្មែរ</option>';
-  document.body.appendChild(select);
   setupLanguageToggle();
 }
 
@@ -624,6 +606,15 @@ function companyLogo(name, size = 'h-12 w-12') {
     'canadia bank': 'canadai.png',
     'chip mong group': 'chip mong.png',
     'wing bank': 'Wing .png',
+    'sathapana bank': 'sathapana-bank.png',
+    'prince bank': 'prince-bank.png',
+    'phillip bank': 'phillip-bank.png',
+    'ftb bank': 'ftb-bank.png',
+    'smart axiata': 'smart-axiata.png',
+    'cellcard': 'cellcard.png',
+    'metfone': 'metfone.png',
+    'khmer beverages': 'khmer-beverages.png',
+    'royal group': 'royal-group.png',
     'techo international airport': 'techo-airport-logo.png',
     'siem reap angkor international airport': 'siem-reap-angkor-airport-logo.png',
     'sihanoukville international airport': 'sihanoukville-airport-logo.png',
@@ -631,8 +622,9 @@ function companyLogo(name, size = 'h-12 w-12') {
   };
   const logoFile = logoFiles[safeName.trim().toLowerCase()];
   if (logoFile) {
+    const imageFit = ['sathapana bank', 'prince bank', 'phillip bank', 'ftb bank', 'smart axiata', 'cellcard', 'metfone', 'khmer beverages', 'royal group'].includes(safeName.trim().toLowerCase()) ? 'object-contain p-1' : 'object-cover';
     return `<span class="inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white ${size}">
-      <img class="h-full w-full object-cover" src="${esc(frontendAsset(`img/${logoFile}`))}" alt="${esc(safeName)} logo" loading="lazy" decoding="async">
+      <img class="h-full w-full ${imageFit}" src="${esc(frontendAsset(`img/${logoFile}`))}" alt="${esc(safeName)} logo" loading="lazy" decoding="async">
     </span>`;
   }
   const colors = companyPalette(safeName);
@@ -659,6 +651,15 @@ function companyArtwork(name, industry = '', size = 'h-28') {
     'canadia bank': 'canadia-bank.png',
     'chip mong group': 'chip-mong-group.png',
     'wing bank': 'wing-bank.png',
+    'sathapana bank': 'sathapana-bank.png',
+    'prince bank': 'prince-bank.png',
+    'phillip bank': 'phillip-bank.png',
+    'ftb bank': 'ftb-bank.png',
+    'smart axiata': 'smart-axiata.png',
+    'cellcard': 'cellcard.png',
+    'metfone': 'metfone.png',
+    'khmer beverages': 'khmer-beverages.png',
+    'royal group': 'royal-group.png',
     'techo international airport': 'techo-international-airport.png',
     'siem reap angkor international airport': 'siem-reap-angkor-airport.png',
     'sihanoukville international airport': 'sihanoukville-airport.png',
@@ -712,7 +713,6 @@ function localizedCompanyName(name, khmerName = '') {
     'khmer beverages': 'ភេសជ្ជៈខ្មែរ',
     'royal group': 'រ៉ូយ៉ាល់ គ្រុប',
     'cambodia angkor air': 'កម្ពុជា អង្គរ អ៊ែរ',
-    'vattanac brewery': 'វឌ្ឍនៈ ប្រ៊ូវើរី',
   };
   return khmerName || names[String(name || '').trim().toLowerCase()] || name;
 }
@@ -734,11 +734,59 @@ const session = {
   clear() { localStorage.removeItem('jh_token'); localStorage.removeItem('jh_user'); },
 };
 
+const frontendAccountsKey = 'jh_frontend_demo_accounts';
+
+function getFrontendDemoAccounts() {
+  try { return JSON.parse(localStorage.getItem(frontendAccountsKey)) || []; }
+  catch { return []; }
+}
+
+function saveFrontendDemoAccounts(accounts) {
+  localStorage.setItem(frontendAccountsKey, JSON.stringify(accounts));
+}
+
+function frontendDemoRegister(body) {
+  const accounts = getFrontendDemoAccounts();
+  const email = String(body.email || '').trim().toLowerCase();
+  if (accounts.some((account) => account.email === email))
+    throw new Error('Email already registered');
+  const account = {
+    id: `frontend-${Date.now()}`,
+    name: String(body.name || '').trim(),
+    email,
+    password: String(body.password || ''),
+    role: body.role === 'employer' ? 'employer' : 'student',
+    phone: body.phone || '',
+  };
+  accounts.push(account);
+  saveFrontendDemoAccounts(accounts);
+  return {
+    token: `frontend-demo-${account.id}`,
+    user: { id: account.id, name: account.name, email: account.email, role: account.role },
+  };
+}
+
+function frontendDemoLogin(body) {
+  const email = String(body.email || '').trim().toLowerCase();
+  const account = getFrontendDemoAccounts().find((item) =>
+    item.email === email && item.password === String(body.password || '')
+  );
+  if (!account) throw new Error('Wrong email or password');
+  return {
+    token: `frontend-demo-${account.id}`,
+    user: { id: account.id, name: account.name, email: account.email, role: account.role },
+  };
+}
+
 async function api(path, { method = 'GET', body } = {}) {
+  const isFormData = body instanceof FormData;
   const res = await fetch(API + path, {
     method,
-    headers: { 'Content-Type': 'application/json', ...(session.token ? { Authorization: 'Bearer ' + session.token } : {}) },
-    body: body ? JSON.stringify(body) : undefined,
+    headers: {
+      ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
+      ...(session.token ? { Authorization: 'Bearer ' + session.token } : {}),
+    },
+    body: body ? (isFormData ? body : JSON.stringify(body)) : undefined,
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.message || 'Something went wrong. Try again.');
@@ -807,7 +855,7 @@ function renderAdminShell(active = 'dashboard') {
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-5 py-3">
       <a class="flex items-center gap-2 text-xl font-extrabold text-[#123B66] no-underline" href="admin.html"><img class="h-9 w-auto" src="${esc(frontendAsset('img/jobhub-logo.png'))}" alt="JobHub"><span class="text-xs font-semibold text-slate-500">ADMIN</span></a>
       <button id="admin-menu-toggle" class="admin-menu-toggle" type="button" aria-expanded="false" aria-controls="admin-sidebar">Menu</button>
-      <div class="flex items-center gap-3 text-sm"><span>${esc(user?.name || 'Administrator')}</span><button id="admin-logout" class="rounded border border-slate-300 px-3 py-1.5 font-semibold">Log out</button><select class="language-toggle" data-language-toggle aria-label="Select language"><option value="en">English</option><option value="km">ខ្មែរ</option></select></div>
+      <div class="flex items-center gap-3 text-sm"><span>${esc(user?.name || 'Administrator')}</span><button id="admin-logout" class="rounded border border-slate-300 px-3 py-1.5 font-semibold">Log out</button></div>
     </div>`;
   const items = [
     ['dashboard', 'Overview', 'admin.html'],
@@ -849,7 +897,7 @@ function renderNav(base = '') {
     ['companies.html', 'Companies', 'pages/companies.html'],
     ['about.html', 'About Us', 'pages/about.html'],
   ];
-  const roleLinks = u?.role === 'seeker'
+  const roleLinks = u?.role === 'student'
     ? [
       ['student.html', 'Dashboard', 'pages/student.html'],
       ['saved.html', 'Saved Jobs', 'pages/saved.html'],
@@ -866,29 +914,35 @@ function renderNav(base = '') {
         ['employer-profile.html', 'Company Profile', 'pages/employer-profile.html'],
       ]
       : [];
-  const sidebarPages = u?.role === 'seeker'
+  const sidebarPages = u?.role === 'student'
     ? ['applications.html', 'saved.html', 'profile.html']
     : u?.role === 'employer'
       ? ['employer.html', 'employer-jobs.html', 'employer-post.html', 'employer-applicants.html', 'employer-analytics.html', 'employer-profile.html']
       : [];
   const hasRoleSidebar = sidebarPages.includes(currentPage);
-  const visibleLinks = hasRoleSidebar ? [] : [...publicLinks, ...roleLinks];
-  const sidebarLinks = u?.role === 'seeker'
+  const publicPages = [...publicLinks.map(([page]) => page), 'company.html', 'job.html'];
+  const isPublicPage = publicPages.includes(currentPage);
+  const visibleLinks = isPublicPage ? publicLinks : hasRoleSidebar ? [] : [...publicLinks, ...roleLinks];
+  const sidebarLinks = u?.role === 'student'
     ? [
       ['student.html', 'Dashboard', 'pages/student.html'],
-      ['jobs.html', 'Job Matches', 'pages/jobs.html'],
-      ['applications.html', 'Applications', 'pages/applications.html'],
+      ['jobs.html', 'Job Matches', 'index.html#jobs'],
+      ['applications.html', 'Applications', 'index.html#applications'],
       ['saved.html', 'Saved Jobs', 'pages/saved.html'],
-      ['profile.html', 'Settings', 'pages/profile.html'],
+      ['profile.html', 'Settings', 'index.html#settings'],
     ]
     : roleLinks;
-  const brandPath = u?.role === 'seeker' ? 'pages/student.html'
-    : u?.role === 'employer' ? 'pages/employer.html' : 'index.html';
-  const links = u
-    ? hasRoleSidebar
-      ? `<a class="nav-account" href="${base}pages/${u.role === 'employer' ? 'employer-profile.html' : 'profile.html'}" aria-label="Account settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg></a>`
-      : `<span class="nav-user">${esc(u.name)}</span><button id="logout" class="nav-sign-in">Log out</button>`
-    : `<a class="nav-account" href="${base}pages/login.html" aria-label="Sign in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg><span class="sr-only">Sign In</span></a>`;
+  const brandPath = isPublicPage
+    ? (base ? '../home.html' : 'home.html')
+    : u?.role === 'student' ? 'pages/student.html'
+      : u?.role === 'employer' ? 'pages/employer.html' : 'index.html';
+  const links = isPublicPage
+    ? ''
+    : u
+      ? hasRoleSidebar
+        ? `<a class="nav-account" href="${base}pages/${u.role === 'employer' ? 'employer-profile.html' : 'profile.html'}" aria-label="Account settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg></a>`
+        : `<span class="nav-user">${esc(u.name)}</span><button id="logout" class="nav-sign-in">Log out</button>`
+      : `<a class="nav-account" href="${base}pages/login.html" aria-label="Sign in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg><span class="sr-only">Sign In</span></a>`;
   const sidebar = hasRoleSidebar ? `
     <aside id="account-sidebar" class="account-sidebar">
       <nav aria-label="${u.role === 'employer' ? 'Employer' : 'Student'} navigation">
@@ -902,13 +956,13 @@ function renderNav(base = '') {
   document.getElementById('nav').innerHTML = `
     <nav class="site-nav"><div class="site-nav-inner">
       <a class="site-brand" href="${base}${brandPath}"><img class="site-brand-logo" src="${esc(frontendAsset('img/jobhub-logo.png'))}" alt="JobHub"></a>
-      ${u ? `<span class="nav-role-marker">${u.role === 'seeker' ? 'Student' : 'Employer'}</span>` : ''}
+      ${u && !isPublicPage ? `<span class="nav-role-marker">${u.role === 'student' ? 'Student' : 'Employer'}</span>` : ''}
       <button class="site-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav-menu">
         <span></span><span></span><span></span>
       </button>
       <div id="site-nav-menu" class="site-nav-menu">
         <div class="site-nav-links">${renderedLinks}</div>
-        <div class="site-nav-actions">${links}<select class="language-toggle" data-language-toggle aria-label="Select language"><option value="en">English</option><option value="km">ខ្មែរ</option></select></div>
+        <div class="site-nav-actions">${links}</div>
       </div>
     </div></nav>`;
   document.body.classList.toggle('role-sidebar-page', hasRoleSidebar);
