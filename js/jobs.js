@@ -1,11 +1,11 @@
-﻿renderNav('../');
+renderNav('../');
 
 const form = document.getElementById('search');
 const list = document.getElementById('job-list');
 const count = document.getElementById('count');
 const pagination = document.getElementById('pagination');
 const feedback = document.getElementById('feedback');
-const perPage = 12;
+const perPage = 3;
 let allJobs = [];
 let currentPage = 1;
 
@@ -84,7 +84,7 @@ function render() {
   const first = jobs.length ? startIndex + 1 : 0;
   const visible = jobs.slice(startIndex, startIndex + perPage);
   const last = Math.min(startIndex + perPage, jobs.length);
-  count.textContent = `Showing ${first}â€“${last} of ${jobs.length} ${jobs.length === 1 ? 'job' : 'jobs'}`;
+  count.textContent = `Showing ${first}–${last} of ${jobs.length} ${jobs.length === 1 ? 'job' : 'jobs'}`;
   list.innerHTML = visible.length ? visible.map((job) => `
     <article class="job-result">
       <div class="job-result-main">
@@ -108,14 +108,14 @@ function render() {
     </article>`).join('')
     : '<div class="rounded-lg border border-slate-200 bg-white p-6 text-center text-sm text-slate-600">No jobs match your search. Try fewer filters or a different keyword.</div>';
 
-  pagination.innerHTML = Array.from({ length: pageCount }, (_, index) => {
+  pagination.innerHTML = pageCount > 1 ? Array.from({ length: pageCount }, (_, index) => {
     const page = index + 1;
     return `<button class="rounded border px-3 py-2 text-sm ${page === currentPage ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-300 bg-white text-slate-700'}" type="button" data-page="${page}" aria-label="Page ${page}" aria-current="${page === currentPage ? 'page' : 'false'}">${page}</button>`;
-  }).join('');
+  }).join('') : '';
 }
 
 async function load() {
-  list.innerHTML = '<p class="py-4 text-sm text-slate-500">Loading jobsâ€¦</p>';
+  list.innerHTML = '<p class="py-4 text-sm text-slate-500">Loading jobs…</p>';
   try {
     const data = await api('/jobs?limit=50');
     allJobs = data.jobs;
@@ -205,4 +205,3 @@ list.addEventListener('click', async (event) => {
 load();
 updateFilterCount();
 document.addEventListener('jobhub:languagechange', () => { currentPage = 1; render(); updateFilterCount(); });
-
