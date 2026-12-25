@@ -17,6 +17,8 @@ function companySector(company) {
   if (industry.includes('bank') || industry.includes('finance')) return 'banking';
   if (industry.includes('airport') || industry.includes('aviation')) return 'airports';
   if (industry.includes('retail') || industry.includes('telecom') || industry.includes('group') || name.includes('chip mong')) return 'retail';
+  if (industry.includes('food') || industry.includes('beverage') || industry.includes('cafe') || industry.includes('hospitality') || industry.includes('restaurant')) return 'food-hospitality';
+  if (industry.includes('healthcare') || industry.includes('education')) return 'healthcare-education';
   return 'other';
 }
 
@@ -49,8 +51,14 @@ function renderCompanies() {
 async function loadCompanies() {
   list.innerHTML = '<p class="text-sm text-slate-500">Loading companies…</p>';
   try {
-    companies = (await api('/companies?limit=50'))
+    const apiCompanies = (await api('/companies?limit=50'))
       .filter((company) => !removedCompanyNames.has(company.name.toLowerCase()));
+    const sampleCompanies = globalThis.JOBHUB_SAMPLE_COMPANIES || [];
+    const apiNames = new Set(apiCompanies.map((company) => String(company.name || '').trim().toLowerCase()));
+    companies = [
+      ...apiCompanies,
+      ...sampleCompanies.filter((company) => !apiNames.has(String(company.name || '').trim().toLowerCase())),
+    ];
     renderCompanies();
     document.getElementById('company-data-status').textContent = '';
   } catch (error) {

@@ -619,12 +619,22 @@ function companyLogo(name, size = 'h-12 w-12') {
     'siem reap angkor international airport': 'siem-reap-angkor-airport-logo.png',
     'sihanoukville international airport': 'sihanoukville-airport-logo.png',
     'phnom penh international airport': 'phnom-penh-international-airport-logo.png',
+    'brown coffee': 'brown-coffee-logo.png',
+    'royal phnom penh hospital': 'royal-phnom-penh-hospital-building.png',
+    'paragon': 'paragon-logo.png',
+    'kfc cambodia': 'kfc-cambodia-logo.png',
+    'guardian cambodia': 'guardian-cambodia-logo.png',
+    'sokha hotels & resorts': 'sokha-hotels-logo.png',
   };
   const logoFile = logoFiles[safeName.trim().toLowerCase()];
   if (logoFile) {
-    const imageFit = ['sathapana bank', 'prince bank', 'phillip bank', 'ftb bank', 'smart axiata', 'cellcard', 'metfone', 'khmer beverages', 'royal group'].includes(safeName.trim().toLowerCase()) ? 'object-contain p-1' : 'object-cover';
+    const imageFit = ['brown coffee', 'paragon', 'kfc cambodia', 'guardian cambodia', 'sokha hotels & resorts', 'sathapana bank', 'prince bank', 'phillip bank', 'ftb bank', 'smart axiata', 'cellcard', 'metfone', 'khmer beverages', 'royal group'].includes(safeName.trim().toLowerCase()) ? 'object-contain p-1' : 'object-cover';
+    const assetLogoFiles = ['brown-coffee-logo.png', 'royal-phnom-penh-hospital-building.png', 'paragon-logo.png', 'kfc-cambodia-logo.png', 'guardian-cambodia-logo.png', 'sokha-hotels-logo.png'];
+    const logoPath = assetLogoFiles.includes(logoFile)
+      ? `assets/company-photos/${logoFile}`
+      : `img/${logoFile}`;
     return `<span class="inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white ${size}">
-      <img class="h-full w-full ${imageFit}" src="${esc(frontendAsset(`img/${logoFile}`))}" alt="${esc(safeName)} logo" loading="lazy" decoding="async">
+      <img class="h-full w-full ${imageFit}" src="${esc(frontendAsset(logoPath))}" alt="${esc(safeName)} logo" loading="lazy" decoding="async">
     </span>`;
   }
   const colors = companyPalette(safeName);
@@ -664,6 +674,18 @@ function companyArtwork(name, industry = '', size = 'h-28') {
     'siem reap angkor international airport': 'siem-reap-angkor-airport.png',
     'sihanoukville international airport': 'sihanoukville-airport.png',
     'phnom penh international airport': 'phnom-penh-international-airport.png',
+    'brown coffee': 'brown-coffee-storefront.png',
+    'royal phnom penh hospital': 'royal-phnom-penh-hospital-front.png',
+    'paragon': 'paragon-cover.png',
+    'park cafe': 'creative-office.jpg',
+    'kfc cambodia': 'kfc-cambodia-storefront.png',
+    'luck supermarket': 'desk-workspace.jpg',
+    'guardian cambodia': 'guardian-cambodia-storefront.png',
+    'sokimex': 'modern-workspace.jpg',
+    'sokha hotels & resorts': 'sokha-hotels-resort.png',
+    'diana group': 'desk-workspace.jpg',
+    'amret microfinance institution': 'creative-office.jpg',
+    'cambuild': 'desk-workspace.jpg',
   };
   const photo = companyCovers[String(name || '').trim().toLowerCase()]
     || photos[Math.abs(companyHash(name)) % photos.length];
