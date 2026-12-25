@@ -84,7 +84,7 @@ function render() {
   const first = jobs.length ? startIndex + 1 : 0;
   const visible = jobs.slice(startIndex, startIndex + perPage);
   const last = Math.min(startIndex + perPage, jobs.length);
-  count.textContent = `Showing ${first}–${last} of ${jobs.length} ${jobs.length === 1 ? 'job' : 'jobs'}`;
+  count.textContent = `Showing ${first}â€“${last} of ${jobs.length} ${jobs.length === 1 ? 'job' : 'jobs'}`;
   list.innerHTML = visible.length ? visible.map((job) => `
     <article class="job-result">
       <div class="job-result-main">
@@ -115,7 +115,7 @@ function render() {
 }
 
 async function load() {
-  list.innerHTML = '<p class="py-4 text-sm text-slate-500">Loading jobs…</p>';
+  list.innerHTML = '<p class="py-4 text-sm text-slate-500">Loading jobsâ€¦</p>';
   try {
     const data = await api('/jobs?limit=50');
     allJobs = data.jobs;
@@ -188,7 +188,7 @@ pagination.addEventListener('click', (event) => {
 list.addEventListener('click', async (event) => {
   const button = event.target.closest('.save-job');
   if (!button) return;
-  if (!session.user || session.user.role !== 'seeker') {
+  if (!session.user || session.user.role !== 'student') {
     location.href = `login.html?next=${encodeURIComponent(location.pathname + location.search)}`;
     return;
   }
@@ -205,3 +205,4 @@ list.addEventListener('click', async (event) => {
 load();
 updateFilterCount();
 document.addEventListener('jobhub:languagechange', () => { currentPage = 1; render(); updateFilterCount(); });
+

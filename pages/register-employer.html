@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employer Registration – JobHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body class="registration-page">
+  <main class="registration-shell registration-form-shell">
+    <a class="registration-brand" href="../index.html">JobHub<span>.</span></a>
+    <section class="registration-card">
+      <aside class="registration-aside">
+        <p class="registration-kicker">COMPANY / EMPLOYER</p>
+        <h1>Find the right talent for your team.</h1>
+        <p>Create a company account to post job opportunities, manage listings, review applications, and find suitable candidates.</p>
+        <div class="registration-switch" aria-label="Registration type">
+          <a href="register-student.html">Student</a>
+          <a class="active" href="register-employer.html" aria-current="page">Employer</a>
+        </div>
+      </aside>
+      <div class="registration-form-panel">
+        <div class="registration-form-heading">
+          <h2>Create Employer Account</h2>
+          <p>Tell us about your company.</p>
+        </div>
+        <div id="feedback" aria-live="polite"></div>
+        <form id="employer-register-form" class="registration-form" novalidate>
+          <div class="registration-field">
+            <label for="companyName">Company Name</label>
+            <input id="companyName" name="companyName" autocomplete="organization" required>
+            <small id="companyName-error" hidden></small>
+          </div>
+          <div class="registration-field">
+            <label for="contactName">Contact Person's Full Name</label>
+            <input id="contactName" name="contactName" autocomplete="name" required>
+            <small id="contactName-error" hidden></small>
+          </div>
+          <div class="registration-field">
+            <label for="email">Company Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+            <small id="email-error" hidden></small>
+          </div>
+          <div class="registration-field">
+            <label for="phone">Phone Number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+            <small id="phone-error" hidden></small>
+          </div>
+          <div class="registration-field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="new-password" required>
+            <small id="password-error" hidden></small>
+          </div>
+          <div class="registration-field">
+            <label for="confirmPassword">Confirm Password</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required>
+            <small id="confirmPassword-error" hidden></small>
+          </div>
+          <div class="registration-field">
+            <label for="website">Company Website <span>(optional)</span></label>
+            <input id="website" name="website" type="url" placeholder="https://example.com">
+            <small id="website-error" hidden></small>
+          </div>
+          <div class="registration-field">
+            <label for="industry">Company Industry</label>
+            <input id="industry" name="industry" required>
+            <small id="industry-error" hidden></small>
+          </div>
+          <div class="registration-field registration-field-wide">
+            <label for="address">Company Address</label>
+            <input id="address" name="address" autocomplete="street-address" required>
+            <small id="address-error" hidden></small>
+          </div>
+          <div class="registration-field registration-field-wide">
+            <label for="description">Company Description</label>
+            <textarea id="description" name="description" rows="4" required></textarea>
+            <small id="description-error" hidden></small>
+          </div>
+          <div class="registration-field registration-field-wide">
+            <label for="logo">Company Logo <span>(optional)</span></label>
+            <input id="logo" name="logo" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+            <small class="registration-field-help">JPG, PNG, or WEBP up to 5 MB.</small>
+            <small id="logo-error" hidden></small>
+          </div>
+          <div class="registration-consents registration-field-wide">
+            <label><input id="terms" name="terms" type="checkbox"><span>I agree to the Terms of Service.</span></label>
+            <small id="terms-error" hidden></small>
+            <label><input id="privacy" name="privacy" type="checkbox"><span>I agree to the Privacy Policy.</span></label>
+            <small id="privacy-error" hidden></small>
+          </div>
+          <button id="submit" class="registration-submit registration-field-wide" type="submit">Create Employer Account</button>
+        </form>
+        <p class="registration-signin">Already have an account? <a href="login.html">Sign In</a></p>
+      </div>
+    </section>
+  </main>
+  <script src="../js/api.js"></script>
+  <script src="../js/register-employer.js"></script>
+</body>
+</html>
