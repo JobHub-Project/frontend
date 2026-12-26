@@ -10,79 +10,53 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
   <link href="../css/style.css" rel="stylesheet">
 </head>
-<body class="reference-page">
+<body class="reference-page about-reference-page">
   <header id="nav"></header>
   <main>
-    <section class="page-intro">
-      <div class="page-intro-inner">
-        <div>
-          <h1>About JobHub</h1>
-          <p>Connecting Cambodia’s talent with meaningful opportunities.</p>
-        </div>
-        <div class="page-intro-icon" aria-hidden="true">✦</div>
+    <section class="about-hero" aria-labelledby="about-hero-title">
+      <div class="about-hero-photo">
+        <img src="../assets/team/passerelles-numeriques-team.png" alt="Passerelles Numeriques team standing together" loading="eager">
+      </div>
+      <div class="about-hero-copy">
+        <h1 id="about-hero-title">Connecting Talent With Opportunities.</h1>
+        <p>Helping Cambodian students and job seekers discover opportunities, develop skills, and build successful careers.</p>
       </div>
     </section>
-    <div class="about-content">
-      <section class="about-overview">
-        <img class="about-photo" src="../assets/team/pnc-team.png" alt="PNC Team working together" loading="lazy">
-        <div>
-          <h2>A job board built for Cambodia</h2>
-          <p>JobHub is a job board for students, job seekers, and employers in Cambodia. Browse opportunities, learn about companies, save roles, and track applications in one place. Employers can present their organizations and manage candidates through a dedicated portal.</p>
-        </div>
-      </section>
-      <section class="about-team" aria-labelledby="about-team-heading">
-        <div class="about-team-heading">
-          <h2 id="about-team-heading">Meet Our Team</h2>
-          <p>The people behind JobHub.</p>
-        </div>
-      </section>
-      <section class="about-values" aria-label="Our values">
-        <article class="about-value-card">
-          <span class="about-value-icon" aria-hidden="true">↗</span>
-          <h2>Our Mission</h2>
-          <p>Make job searching clearer and more accessible.</p>
-        </article>
-        <article class="about-value-card">
-          <span class="about-value-icon" aria-hidden="true">◇</span>
-          <h2>Our Vision</h2>
-          <p>Help people find meaningful work and employers discover local talent.</p>
-        </article>
-        <article class="about-value-card">
-          <span class="about-value-icon" aria-hidden="true">♧</span>
-          <h2>Our Values</h2>
-          <p>Innovation, trust, equal opportunity, support, and growth.</p>
-        </article>
-      </section>
-      <section class="about-core-values">
-        <h2>What guides us</h2>
-        <ol>
-          <li><span>01</span><strong>Innovation</strong><small>Useful tools that make discovering work simpler.</small></li>
-          <li><span>02</span><strong>Trust</strong><small>Clear job information and respectful use of data.</small></li>
-          <li><span>03</span><strong>Equal Opportunities</strong><small>Help more people access career opportunities.</small></li>
-          <li><span>04</span><strong>Support</strong><small>Make each step easier for candidates and employers.</small></li>
-          <li><span>05</span><strong>Growth</strong><small>Encourage skills and long-term career development.</small></li>
-        </ol>
-      </section>
-      <section class="about-contact">
-        <div>
-          <h2>Get started with JobHub</h2>
-          <p>Based in Phnom Penh, Cambodia.</p>
-          <p>Looking for work? Explore opportunities and create a student account.</p>
-          <p>Hiring? Create an account to introduce your company and manage job postings.</p>
-          <div class="about-contact-actions">
-            <a href="jobs.html">Browse jobs</a>
-            <a href="register.html">Create an account</a>
-          </div>
-        </div>
-      </section>
-      <section class="about-testimonials">
-        <div class="section-title-row"><h2>Community perspectives</h2><span>Illustrative examples, not customer testimonials</span></div>
-        <div class="about-testimonial-grid">
-          <blockquote><p>“JobHub brings job discovery, saved roles, and application tracking together in one place.”</p><cite>Student experience — example</cite></blockquote>
-          <blockquote><p>“A clear company profile and applicant pipeline help employers stay organized as they hire.”</p><cite>Employer experience — example</cite></blockquote>
-        </div>
-      </section>
-    </div>
+
+    <section class="about-community" aria-labelledby="community-title">
+      <div class="about-community-scroll" aria-hidden="true">↓</div>
+      <h2 id="community-title">Our Growing Community</h2>
+      <div class="about-community-stats">
+        <div><strong>500+</strong><span>Job Seekers</span></div>
+        <div><strong>100+</strong><span>Companies</span></div>
+        <div><strong>1K+</strong><span>Opportunities</span></div>
+      </div>
+      <p class="about-community-note">Illustrative numbers only — replace with real platform statistics.</p>
+    </section>
+
+    <section class="about-overview-reference" aria-labelledby="about-jobhub-title">
+      <div class="about-overview-copy">
+        <h2 id="about-jobhub-title">About JobHub</h2>
+        <p>JobHub was created to make job searching easier for Cambodian students, job seekers, and employers.</p>
+        <p>Our platform connects talented people with companies and helps them discover new career opportunities.</p>
+      </div>
+      <div class="about-overview-photo">
+        <img src="../assets/company-photos/team-collaboration.jpg" alt="Team members collaborating in an office" loading="lazy">
+      </div>
+    </section>
+
+    <section class="about-purpose" aria-label="Our mission and vision">
+      <article class="about-purpose-card">
+        <span class="about-purpose-icon" aria-hidden="true">M</span>
+        <h2>Our Mission</h2>
+        <p>To make career and job opportunities clearer, easier to access, and more meaningful for Cambodian students and job seekers.</p>
+      </article>
+      <article class="about-purpose-card">
+        <span class="about-purpose-icon" aria-hidden="true">V</span>
+        <h2>Our Vision</h2>
+        <p>To become a trusted platform that connects talented people with opportunities and helps build stronger careers across Cambodia.</p>
+      </article>
+    </section>
   </main>
   <script src="../js/api.js"></script>
   <script>renderNav('../');</script>

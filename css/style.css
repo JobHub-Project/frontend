@@ -3232,6 +3232,319 @@ body:not(.role-sidebar-page) .site-nav-actions:empty {
   justify-content: flex-end;
 }
 
+/* About page reference layout */
+.about-reference-page {
+  background: #fff;
+}
+
+.about-reference-page .site-nav {
+  border-bottom: 0;
+  background: #fff;
+}
+
+.about-reference-page .site-nav-inner {
+  max-width: 1200px;
+  min-height: 72px;
+}
+
+.about-reference-page .site-nav-menu,
+.about-reference-page .site-nav-links {
+  justify-content: flex-end;
+}
+
+.about-reference-page .site-nav-links {
+  gap: 1.35rem;
+}
+
+.about-reference-page .site-nav-link,
+.about-reference-page .site-nav-link:hover,
+.about-reference-page .site-nav-link.active {
+  color: #334155;
+}
+
+.about-reference-page .site-nav-link.active {
+  border-bottom-color: #3327d8;
+}
+
+.about-reference-page .site-nav-actions {
+  margin-left: .25rem;
+}
+
+.about-reference-page .nav-account {
+  border-color: #dbe2ea;
+  color: #334155;
+  background: #fff;
+}
+
+.about-hero {
+  display: grid;
+  width: min(1200px, calc(100% - 40px));
+  min-height: 440px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  overflow: hidden;
+  margin: 0 auto 10px;
+  border-radius: 24px;
+  background: #3327d8;
+  color: #fff;
+}
+
+.about-hero-photo {
+  min-height: 440px;
+  margin: 0;
+  padding: 20px 34px;
+}
+
+.about-hero-photo img {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 24px;
+  object-fit: cover;
+  object-position: center 48%;
+  image-rendering: auto;
+  filter: none;
+  opacity: 1;
+}
+
+.about-hero-copy {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+  padding: 56px 48px 56px 56px;
+}
+
+.about-hero-copy h1 {
+  max-width: 520px;
+  margin: 0 0 14px;
+  color: #fff;
+  font-size: clamp(2.1rem, 4vw, 3.35rem);
+  line-height: 1.12;
+}
+
+.about-hero-copy p {
+  max-width: 520px;
+  margin: 0;
+  color: #fff;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.about-community {
+  width: min(1200px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 26px 0 18px;
+  text-align: center;
+}
+
+.about-community-scroll {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  margin: -32px auto 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 50%;
+  color: #0f172a;
+  background: #fff;
+  box-shadow: 0 6px 14px rgb(15 23 42 / 8%);
+  font-size: 1.35rem;
+}
+
+.about-community h2 {
+  margin: 0 0 28px;
+  color: #1f2937;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 500;
+}
+
+.about-community-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  max-width: 940px;
+  margin: 0 auto;
+}
+
+.about-community-stats div {
+  display: grid;
+  gap: 12px;
+}
+
+.about-community-stats strong {
+  color: #3127f1;
+  font-family: Poppins, Inter, system-ui, sans-serif;
+  font-size: 2.35rem;
+  line-height: 1;
+}
+
+.about-community-stats span,
+.about-community-note {
+  color: #64748b;
+}
+
+.about-community-stats span {
+  font-size: 1rem;
+}
+
+.about-community-note {
+  margin: 22px 0 0;
+  font-size: .95rem;
+}
+
+.about-overview-reference {
+  display: grid;
+  width: min(1200px, calc(100% - 40px));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 70px;
+  margin: 46px auto 70px;
+}
+
+.about-overview-copy h2 {
+  margin: 0 0 22px;
+  color: #0f172a;
+  font-size: 2rem;
+}
+
+.about-overview-copy p {
+  margin: 0 0 12px;
+  color: #334155;
+  font-size: 1.12rem;
+  line-height: 1.55;
+}
+
+.about-overview-photo {
+  overflow: hidden;
+  height: 430px;
+  border-radius: 24px;
+  background: #e2e8f0;
+}
+
+.about-overview-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.about-purpose {
+  display: grid;
+  width: min(1200px, calc(100% - 40px));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0 auto 70px;
+}
+
+.about-purpose-card {
+  min-height: 220px;
+  padding: 34px;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgb(15 23 42 / 6%);
+}
+
+.about-purpose-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  color: #fff;
+  background: #3327d8;
+  font-family: Poppins, Inter, system-ui, sans-serif;
+  font-weight: 700;
+}
+
+.about-purpose-card h2 {
+  margin: 0 0 12px;
+  color: #0f172a;
+  font-size: 1.5rem;
+}
+
+.about-purpose-card p {
+  margin: 0;
+  color: #475569;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 760px) {
+  .about-reference-page .site-nav-inner {
+    min-height: 64px;
+  }
+
+  .about-reference-page .site-nav-link {
+    color: #334155;
+  }
+
+  .about-reference-page .site-nav-link.active {
+    color: #3327d8;
+  }
+
+  .about-hero {
+    min-height: 0;
+    grid-template-columns: 1fr;
+  }
+
+  .about-hero-photo {
+    min-height: 340px;
+    padding: 20px 20px 0;
+  }
+
+  .about-hero-copy {
+    padding: 30px 28px 38px;
+  }
+
+  .about-community-stats {
+    gap: 12px;
+  }
+
+  .about-community-stats strong {
+    font-size: 1.8rem;
+  }
+
+  .about-overview-reference {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .about-purpose {
+    grid-template-columns: 1fr;
+  }
+
+  .about-overview-photo {
+    height: 340px;
+  }
+}
+
+@media (max-width: 560px) {
+  .about-hero,
+  .about-community,
+  .about-overview-reference,
+  .about-purpose {
+    width: calc(100% - 28px);
+  }
+
+  .about-community-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .about-community-stats div {
+    gap: 6px;
+  }
+
+  .about-overview-copy h2 {
+    font-size: 1.65rem;
+  }
+
+  .about-overview-copy p {
+    font-size: 1rem;
+  }
+}
+
 /* JobHub student dashboard palette */
 .student-dashboard-page.dashboard-page {
   background: #f8fafc;
