@@ -158,13 +158,6 @@ const jobhubSampleCompanies = [
     example_roles_km: ['ប្រតិបត្តិការទំនិញ', 'បុគ្គលិកសេវាអតិថិជន', 'បុគ្គលិកគិតប្រាក់', 'គ្រប់គ្រងទំនិញ'],
   },
   {
-    name: 'Amazon Cafe', industry: 'Food & Beverage', location: 'Phnom Penh',
-    description: 'A café and beverage brand offering drinks, desserts, and a casual dining experience.',
-    open_jobs: 0, is_sample: true,
-    example_roles_en: ['Barista', 'Customer Service', 'Store Operations', 'Marketing Officer'],
-    example_roles_km: ['បុគ្គលិកធ្វើកាហ្វេ', 'បុគ្គលិកសេវាអតិថិជន', 'ប្រតិបត្តិការទីតាំង', 'មន្ត្រីទីផ្សារ'],
-  },
-  {
     name: 'KFC', industry: 'Food & Beverage', location: 'Phnom Penh',
     description: 'A quick-service restaurant brand serving fried chicken and other menu items in Cambodia.',
     open_jobs: 0, is_sample: true,
