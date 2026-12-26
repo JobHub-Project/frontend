@@ -437,8 +437,17 @@ const originalAttributes = new WeakMap();
 const translatedAttributes = new WeakMap();
 
 function currentLanguage() {
-  localStorage.setItem(LANGUAGE_KEY, 'en');
-  return 'en';
+  const language = localStorage.getItem(LANGUAGE_KEY);
+  return language === 'km' ? 'km' : 'en';
+}
+
+function setLanguage(language) {
+  const nextLanguage = language === 'km' ? 'km' : 'en';
+  localStorage.setItem(LANGUAGE_KEY, nextLanguage);
+  applyTranslations();
+  document.dispatchEvent(new CustomEvent('jobhub:languagechange', {
+    detail: { language: nextLanguage },
+  }));
 }
 
 function khmerDigits(value) {
@@ -538,6 +547,21 @@ function applyTranslations() {
 
 function setupLanguageToggle() {
   document.querySelectorAll('select[data-language-toggle]').forEach((select) => select.remove());
+  const select = document.createElement('select');
+  select.dataset.languageToggle = '';
+  select.className = 'language-toggle';
+  select.setAttribute('aria-label', 'Select language');
+  select.innerHTML = '<option value="en">English</option><option value="km">Khmer</option>';
+  select.value = currentLanguage();
+  select.addEventListener('change', () => setLanguage(select.value));
+  const container = document.querySelector('.site-nav-actions')
+    || document.querySelector('#admin-nav .flex.items-center.gap-3');
+  if (container) {
+    container.prepend(select);
+  } else {
+    select.classList.add('language-toggle-floating');
+    document.body.append(select);
+  }
   applyTranslations();
 }
 
@@ -615,6 +639,10 @@ function companyLogo(name, size = 'h-12 w-12') {
     'metfone': 'metfone.png',
     'khmer beverages': 'khmer-beverages.png',
     'royal group': 'royal-group.png',
+    'amret': 'amret.png',
+    'lucky supermarket': 'lucky-supermarket.png',
+    'amazon cafe': 'amazon-cafe.png',
+    'kfc': 'kfc.png',
     'techo international airport': 'techo-airport-logo.png',
     'siem reap angkor international airport': 'siem-reap-angkor-airport-logo.png',
     'sihanoukville international airport': 'sihanoukville-airport-logo.png',
@@ -622,7 +650,7 @@ function companyLogo(name, size = 'h-12 w-12') {
   };
   const logoFile = logoFiles[safeName.trim().toLowerCase()];
   if (logoFile) {
-    const imageFit = ['sathapana bank', 'prince bank', 'phillip bank', 'ftb bank', 'smart axiata', 'cellcard', 'metfone', 'khmer beverages', 'royal group'].includes(safeName.trim().toLowerCase()) ? 'object-contain p-1' : 'object-cover';
+    const imageFit = ['sathapana bank', 'prince bank', 'phillip bank', 'ftb bank', 'smart axiata', 'cellcard', 'metfone', 'khmer beverages', 'royal group', 'amret', 'lucky supermarket', 'amazon cafe', 'kfc'].includes(safeName.trim().toLowerCase()) ? 'object-contain p-1' : 'object-cover';
     return `<span class="inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white ${size}">
       <img class="h-full w-full ${imageFit}" src="${esc(frontendAsset(`img/${logoFile}`))}" alt="${esc(safeName)} logo" loading="lazy" decoding="async">
     </span>`;
@@ -660,6 +688,10 @@ function companyArtwork(name, industry = '', size = 'h-28') {
     'metfone': 'metfone.png',
     'khmer beverages': 'khmer-beverages.png',
     'royal group': 'royal-group.png',
+    'amret': 'amret.png',
+    'lucky supermarket': 'lucky-supermarket.png',
+    'amazon cafe': 'amazon-cafe.png',
+    'kfc': 'kfc.png',
     'techo international airport': 'techo-international-airport.png',
     'siem reap angkor international airport': 'siem-reap-angkor-airport.png',
     'sihanoukville international airport': 'sihanoukville-airport.png',
@@ -735,6 +767,7 @@ const session = {
 };
 
 const frontendAccountsKey = 'jh_frontend_demo_accounts';
+const previewApplicationsKey = 'jh_preview_applications';
 
 function getFrontendDemoAccounts() {
   try { return JSON.parse(localStorage.getItem(frontendAccountsKey)) || []; }
@@ -743,6 +776,52 @@ function getFrontendDemoAccounts() {
 
 function saveFrontendDemoAccounts(accounts) {
   localStorage.setItem(frontendAccountsKey, JSON.stringify(accounts));
+}
+
+function previewApplicationUserKey() {
+  const user = session.user;
+  return user ? String(user.id || user.email || '') : '';
+}
+
+function getPreviewApplications() {
+  try {
+    const applications = JSON.parse(localStorage.getItem(previewApplicationsKey)) || [];
+    const userKey = previewApplicationUserKey();
+    return Array.isArray(applications)
+      ? applications.filter((application) => application.user_key === userKey)
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function savePreviewApplication(application) {
+  const stored = (() => {
+    try {
+      const applications = JSON.parse(localStorage.getItem(previewApplicationsKey)) || [];
+      return Array.isArray(applications) ? applications : [];
+    } catch {
+      return [];
+    }
+  })();
+  stored.push({ ...application, user_key: previewApplicationUserKey() });
+  localStorage.setItem(previewApplicationsKey, JSON.stringify(stored));
+}
+
+function withdrawPreviewApplication(applicationId) {
+  const stored = (() => {
+    try {
+      const applications = JSON.parse(localStorage.getItem(previewApplicationsKey)) || [];
+      return Array.isArray(applications) ? applications : [];
+    } catch {
+      return [];
+    }
+  })();
+  const application = stored.find((item) => String(item.id) === String(applicationId));
+  if (!application) return false;
+  application.status = 'withdrawn';
+  localStorage.setItem(previewApplicationsKey, JSON.stringify(stored));
+  return true;
 }
 
 function frontendDemoRegister(body) {

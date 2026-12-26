@@ -23,7 +23,7 @@ function updateLoadedJobLanguage() {
   document.getElementById('job-description').textContent = localizedJobDescription(loadedJob);
 }
 
-function applyBox() {
+function applyBox(buttonLabel = 'Send application') {
   const u = session.user;
   if (!u) return `<p>Log in as a job seeker to apply.</p><a class="btn btn-brand" href="login.html">Log in</a>`;
   if (u.role !== 'student') return '<p class="meta">Only job seeker accounts can apply.</p>';
@@ -33,9 +33,13 @@ function applyBox() {
       <input id="cv" name="cv_url" type="url" class="form-control mb-3" placeholder="https://drive.google.com/…" required>
       <label class="form-label" for="cl">Cover letter (optional)</label>
       <textarea id="cl" name="cover_letter" rows="4" class="form-control mb-3"></textarea>
-      <div class="d-grid gap-2"><button class="btn btn-brand">Send application</button>
+      <div class="d-grid gap-2"><button class="btn btn-brand">${esc(buttonLabel)}</button>
       <button type="button" id="save" class="btn btn-outline-brand">Save job</button></div>
     </form>`;
+}
+
+function previewApplyBox() {
+  return applyBox('Apply Job');
 }
 
 function renderJob(j) {
@@ -58,7 +62,7 @@ function renderJob(j) {
       ${j.requirements ? `<h2 class="h5 mt-4">Requirements</h2><p style="white-space:pre-line">${esc(j.requirements)}</p>` : ''}
       ${j.required_skills ? `<h2 class="h5 mt-4">Required skills</h2><p style="white-space:pre-line">${esc(j.required_skills)}</p>` : ''}
     </div></div>
-    <div class="col-lg-4"><div class="panel">${j.is_sample ? `<p>${esc(localizedLabel('Preview listings cannot be applied to.'))}</p>` : j.status === 'open' ? applyBox() : '<p>This job is closed.</p>'}</div></div>`;
+    <div class="col-lg-4"><div class="panel">${j.is_sample ? previewApplyBox() : j.status === 'open' ? applyBox() : '<p>This job is closed.</p>'}</div></div>`;
   updateLoadedJobLanguage();
 
   const msg = document.getElementById('msg');
@@ -71,7 +75,23 @@ function renderJob(j) {
   form.onsubmit = async (e) => {
     e.preventDefault();
     try {
-      await api('/applications/job/' + encodeURIComponent(id), { method: 'POST', body: Object.fromEntries(new FormData(form)) });
+      const formData = Object.fromEntries(new FormData(form));
+      if (loadedJob.is_sample) {
+        savePreviewApplication({
+          id: `preview-${String(id)}-${Date.now()}`,
+          job_id: String(id),
+          title: loadedJob.title,
+          company: loadedJob.company,
+          company_khmer_name: loadedJob.company_khmer_name,
+          status: 'pending',
+          created_at: new Date().toISOString(),
+          cv_url: formData.cv_url,
+          cover_letter: formData.cover_letter,
+          is_preview: true,
+        });
+      } else {
+        await api('/applications/job/' + encodeURIComponent(id), { method: 'POST', body: formData });
+      }
       notice(msg, 'Application sent. You can track it from your account.', 'success');
       form.reset();
     } catch (err) { notice(msg, err.message); }

@@ -61,6 +61,14 @@ const jobhubSampleJobs = [
   },
 ];
 
+function previewSalaryForRole(role) {
+  const normalizedRole = role.toLowerCase();
+  if (/developer|engineer|it |software|network|data/.test(normalizedRole)) return [500, 900];
+  if (/account|finance|credit|loan|quality|management/.test(normalizedRole)) return [400, 700];
+  if (/marketing|sales|digital|property|supply/.test(normalizedRole)) return [350, 650];
+  return [300, 550];
+}
+
 const jobhubCompanyPreviewJobs = (globalThis.JOBHUB_SAMPLE_COMPANIES || [])
   .filter((company) => !company.is_former && company.example_roles_en?.length)
   .flatMap((company, companyIndex) => {
@@ -68,6 +76,7 @@ const jobhubCompanyPreviewJobs = (globalThis.JOBHUB_SAMPLE_COMPANIES || [])
     const companySlug = company.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     return company.example_roles_en.slice(0, roleCount).map((role, roleIndex) => {
       const roleKhmer = company.example_roles_km?.[roleIndex] || role;
+      const [salaryMin, salaryMax] = previewSalaryForRole(role);
       return {
         id: `sample-${companySlug}-${roleIndex + 1}`,
         title: `${roleKhmer} (${role})`,
@@ -79,8 +88,14 @@ const jobhubCompanyPreviewJobs = (globalThis.JOBHUB_SAMPLE_COMPANIES || [])
         category: company.industry,
         work_arrangement: 'On-site',
         experience_level: 'Entry-level',
+        salary_min: salaryMin,
+        salary_max: salaryMax,
+        salary_period: 'month',
         description_en: `${role} is an example career option at ${company.name}. This preview is not a live vacancy.`,
         description_km: `${roleKhmer} ជាឧទាហរណ៍ផ្នែកការងារនៅ ${company.khmer_name || company.name}។ ការបង្ហាញនេះមិនមែនជាការជ្រើសរើសពិតប្រាកដទេ។`,
+        responsibilities: `Support daily ${role.toLowerCase()} activities, work with the team, maintain accurate records, and provide reliable service to customers or internal departments.`,
+        requirements: `Entry-level experience or relevant studies, good communication skills, willingness to learn, and the ability to work in a team.`,
+        required_skills: `${role}, Communication, Teamwork, Time Management`,
         is_sample: true,
       };
     });

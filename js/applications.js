@@ -28,7 +28,7 @@ if (requireRolePage('student')) {
         </div>
         <div class="flex flex-wrap gap-2">
           <a class="rounded border border-slate-300 px-3 py-2 text-center text-sm font-semibold text-slate-700 no-underline hover:border-blue-400 hover:text-blue-700" href="job.html?id=${encodeURIComponent(app.job_id)}">View Job</a>
-          ${app.status !== 'withdrawn' && app.status !== 'rejected' ? `<a class="rounded border border-slate-300 px-3 py-2 text-center text-sm font-semibold text-slate-700 no-underline hover:border-blue-400 hover:text-blue-700" href="messages.html?application_id=${encodeURIComponent(app.id)}">Message employer</a>` : ''}
+          ${!app.is_preview && app.status !== 'withdrawn' && app.status !== 'rejected' ? `<a class="rounded border border-slate-300 px-3 py-2 text-center text-sm font-semibold text-slate-700 no-underline hover:border-blue-400 hover:text-blue-700" href="messages.html?application_id=${encodeURIComponent(app.id)}">Message employer</a>` : ''}
           ${['pending','reviewed','shortlisted','interview'].includes(app.status) ? `<button class="withdraw-application rounded border border-red-200 px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-50" data-id="${esc(app.id)}" type="button">Withdraw</button>` : ''}
         </div>
       </article>`).join('')
@@ -44,11 +44,17 @@ if (requireRolePage('student')) {
   }
 
   async function loadApplications() {
+    const previewApplications = getPreviewApplications();
     try {
-      applications = await api('/applications/me');
+      const backendApplications = await api('/applications/me');
+      applications = [...previewApplications, ...backendApplications];
       render();
     } catch (error) {
-      feedback.innerHTML = `<div class="rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700">${esc(error.message)}. Please try again.</div>`;
+      applications = previewApplications;
+      render();
+      if (!previewApplications.length) {
+        feedback.innerHTML = `<div class="rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700">${esc(error.message)}. Please try again.</div>`;
+      }
     }
   }
 
@@ -64,8 +70,12 @@ if (requireRolePage('student')) {
     if (!button || !window.confirm('Withdraw this application? This cannot be undone.')) return;
     button.disabled = true;
     try {
-      await api(`/applications/${encodeURIComponent(button.dataset.id)}/withdraw`, { method: 'POST' });
       const application = applications.find((item) => String(item.id) === button.dataset.id);
+      if (application?.is_preview) {
+        if (!withdrawPreviewApplication(button.dataset.id)) throw new Error('Could not withdraw this preview application.');
+      } else {
+        await api(`/applications/${encodeURIComponent(button.dataset.id)}/withdraw`, { method: 'POST' });
+      }
       if (application) application.status = 'withdrawn';
       feedback.innerHTML = '<p class="rounded border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800" role="status">Application withdrawn.</p>';
       render();

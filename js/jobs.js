@@ -124,7 +124,10 @@ async function load() {
     feedback.innerHTML = '';
     render();
   } catch (error) {
-    allJobs = globalThis.JOBHUB_SAMPLE_JOBS || [];
+    allJobs = [
+      ...(globalThis.JOBHUB_SAMPLE_JOBS || []),
+      ...(globalThis.JOBHUB_COMPANY_PREVIEW_JOBS || []),
+    ];
     if (allJobs.length) {
       populateLocations();
       currentPage = 1;
