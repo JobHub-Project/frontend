@@ -4,13 +4,17 @@ if (requireRolePage('student')) {
   const form = document.getElementById('profile-form');
   const feedback = document.getElementById('feedback');
   const cvState = document.getElementById('cv-state');
+  let cvFileAvailable = false;
   const profileFields = [
     'name', 'phone', 'location', 'school', 'major', 'graduation_year', 'bio',
     'portfolio_url', 'cv_url', 'education', 'skills', 'experience',
   ];
 
   function updateCompletion() {
-    const completed = profileFields.filter((name) => String(form.elements[name].value || '').trim()).length;
+    const completed = profileFields.filter((name) =>
+      name === 'cv_url' ? (cvFileAvailable || String(form.elements[name].value || '').trim()) :
+        String(form.elements[name].value || '').trim()
+    ).length;
     const percent = Math.round(completed / profileFields.length * 100);
     const bar = document.getElementById('completion-bar');
     bar.style.width = `${percent}%`;
@@ -22,15 +26,24 @@ if (requireRolePage('student')) {
   function updateReadiness() {
     const value = (name) => String(form.elements[name]?.value || '').trim();
     const checks = [
-      { key: 'education', weight: 15, label: 'Add your education details' },
-      { key: 'skills', weight: 20, label: 'Add relevant skills' },
-      { key: 'experience', weight: 15, label: 'Describe your experience' },
-      { key: 'cv_url', weight: 20, label: 'Add a CV or resume link' },
-      { key: 'school', weight: 10, label: 'Add your school or university' },
-      { key: 'major', weight: 10, label: 'Add your major or field of study' },
-      { key: 'bio', weight: 10, label: 'Write a short professional bio' },
+      { key: 'education', label: 'Add your education details' },
+      { key: 'skills', label: 'Add relevant skills' },
+      { key: 'experience', label: 'Describe your experience' },
+      { key: 'cv_url', label: 'Add a CV or resume link' },
+      { key: 'school', label: 'Add your school or university' },
+      { key: 'major', label: 'Add your major or field of study' },
+      { key: 'bio', label: 'Write a short professional bio' },
     ];
-    const score = checks.reduce((total, check) => total + (value(check.key) ? check.weight : 0), 0);
+    const score = careerReadinessScore({
+      education: value('education'),
+      skills: value('skills'),
+      experience: value('experience'),
+      cv_url: value('cv_url'),
+      cv_file_available: cvFileAvailable,
+      school: value('school'),
+      major: value('major'),
+      bio: value('bio'),
+    });
     const scoreElement = document.getElementById('readiness-score');
     scoreElement.textContent = String(score);
     scoreElement.style.borderColor = score >= 80 ? '#86EFAC' : score >= 50 ? '#93C5FD' : '#CBD5E1';
@@ -47,7 +60,10 @@ if (requireRolePage('student')) {
       for (const field of ['email', ...profileFields]) {
         form.elements[field].value = profile[field] ?? '';
       }
-      cvState.textContent = profile.cv_url ? 'CV link saved to your profile.' : 'No CV link saved yet.';
+      cvFileAvailable = Boolean(profile.cv_file_available);
+      cvState.textContent = profile.cv_url
+        ? 'CV link saved to your profile.'
+        : cvFileAvailable ? 'CV file uploaded to your profile.' : 'No CV link or file saved yet.';
       session.set(session.token, { ...session.user, name: profile.name, email: profile.email });
       updateCompletion();
     } catch (error) {
@@ -63,7 +79,9 @@ if (requireRolePage('student')) {
     try {
       await api('/profile', { method: 'PUT', body: values });
       session.set(session.token, { ...session.user, name: values.name });
-      cvState.textContent = values.cv_url ? 'CV link saved to your profile.' : 'No CV link saved yet.';
+      cvState.textContent = values.cv_url
+        ? 'CV link saved to your profile.'
+        : cvFileAvailable ? 'CV file uploaded to your profile.' : 'No CV link or file saved yet.';
       updateReadiness();
       feedback.innerHTML = '<p class="rounded border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800" role="status">Profile updated.</p>';
       renderNav('../');

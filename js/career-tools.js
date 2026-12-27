@@ -2,11 +2,6 @@
   if (!requireRolePage('student')) return;
   renderNav('../');
 
-  if ((localStorage.getItem('jh_student_plan') || 'free') !== 'premium') {
-    document.getElementById('career-feedback').innerHTML =
-      '<p class="rounded border border-blue-200 bg-blue-50 p-3 text-sm text-blue-800">You are using the Free plan. <a class="font-bold underline" href="plans.html">Activate Premium</a> for the complete Career Tools experience.</p>';
-  }
-
   const roleSkills = {
     'Junior Web Developer': ['html', 'css', 'javascript', 'git', 'react'],
     'Digital Marketing Assistant': ['communication', 'social media', 'analytics', 'content', 'seo'],
@@ -29,23 +24,11 @@
   ];
   let questionIndex = 0;
 
-  function profileSkills() {
-    try {
-      return String(JSON.parse(localStorage.getItem('jh_profile_skills') || '[]').join(',')).split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
-    } catch (_) {
-      return [];
-    }
-  }
+  let currentSkills = [];
 
   async function loadProfileSkills() {
-    try {
-      const profile = await api('/profile');
-      const skills = String(profile.skills || '').split(/[,;\n]/).map((skill) => skill.trim().toLower()).filter(Boolean);
-      if (skills.length) localStorage.setItem('jh_profile_skills', JSON.stringify(skills));
-      return skills;
-    } catch (_) {
-      return profileSkills();
-    }
+    const profile = await api('/profile');
+    return String(profile.skills || '').split(/[,;\n]/).map((skill) => skill.trim().toLowerCase()).filter(Boolean);
   }
 
   function renderSkillGap(skills) {
@@ -76,7 +59,7 @@
   }
 
   document.getElementById('target-job').innerHTML = Object.keys(roleSkills).map((role) => `<option>${esc(role)}</option>`).join('');
-  document.getElementById('target-job').addEventListener('change', () => renderSkillGap(profileSkills()));
+  document.getElementById('target-job').addEventListener('change', () => renderSkillGap(currentSkills));
   document.getElementById('next-question').addEventListener('click', () => { questionIndex = (questionIndex + 1) % questions.length; showQuestion(); });
   document.getElementById('review-answer').addEventListener('click', () => {
     const answer = document.getElementById('interview-answer').value.trim();
@@ -86,6 +69,13 @@
       : '<p class="rounded border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">Write an answer before requesting a review.</p>';
   });
 
-  loadProfileSkills().then((skills) => renderSkillGap(skills));
+  loadProfileSkills().then((skills) => {
+    currentSkills = skills;
+    renderSkillGap(currentSkills);
+  }).catch((error) => {
+    document.getElementById('career-feedback').innerHTML =
+      `<p class="rounded border border-red-200 bg-red-50 p-3 text-sm text-red-800" role="alert">${esc(error.message)}. Update your profile and try again.</p>`;
+    renderSkillGap([]);
+  });
   showQuestion();
 })();

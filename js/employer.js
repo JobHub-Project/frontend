@@ -44,7 +44,7 @@ async function loadApps(jobId, title) {
   document.getElementById('apps').innerHTML = apps.length ? apps.map((a) => `
     <div class="border-bottom py-2">
       <strong>${esc(a.name)}</strong> <span class="meta">${esc(a.email)}</span>
-      <div class="my-1">${safeCvUrl(a.cv_url) ? `<a href="${esc(safeCvUrl(a.cv_url))}" target="_blank" rel="noopener noreferrer">View CV</a>` : ''}
+      <div class="my-1">${a.cv_file_available ? `<button type="button" class="btn btn-sm btn-outline-secondary" data-cv="${esc(a.id)}" data-cv-name="${esc(String(a.cv_file_name || 'resume').split(/[\\/]/).pop().replace(/[^a-zA-Z0-9._-]/g, '_'))}">Download CV</button>` : safeCvUrl(a.cv_url) ? `<a href="${esc(safeCvUrl(a.cv_url))}" target="_blank" rel="noopener noreferrer">View CV</a>` : ''}
         <span class="status-${a.status} ms-2">${esc(a.status)}</span></div>
       ${a.cover_letter ? `<div class="meta mb-1">${esc(a.cover_letter)}</div>` : ''}
       <a href="messages.html?application_id=${encodeURIComponent(a.id)}">Message candidate</a>
@@ -58,6 +58,18 @@ async function loadApps(jobId, title) {
 
 document.addEventListener('click', async (e) => {
   try {
+    if (e.target.dataset.cv) {
+      const blob = await apiBlob(`/applications/${encodeURIComponent(e.target.dataset.cv)}/cv`);
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = e.target.dataset.cvName || 'resume';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      return;
+    }
     if (e.target.dataset.view) await loadApps(e.target.dataset.view, e.target.dataset.title);
     if (e.target.dataset.toggle) {
       const nextStatus = e.target.dataset.status === 'open' ? 'closed' : 'open';
@@ -97,7 +109,7 @@ document.getElementById('load-starters').addEventListener('click', async (event)
   button.disabled = true;
   try {
     const result = await api('/jobs/starter', { method: 'POST' });
-    notice(msg, `${result.created} starter job(s) added${result.status === 'draft' ? ' as drafts until your company is verified' : ''}.`, 'success');
+    notice(msg, `${result.created} starter job(s) added as drafts. Review and publish them when ready.`, 'success');
     await Promise.all([loadJobs(), loadStats()]);
   } catch (err) {
     notice(msg, err.message);

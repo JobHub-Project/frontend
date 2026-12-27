@@ -1,6 +1,6 @@
 if (requireRolePage('student')) {
-  document.getElementById('dashboard-logout').addEventListener('click', () => {
-    session.clear();
+  document.getElementById('dashboard-logout').addEventListener('click', async () => {
+    await logoutSession();
     location.href = '../index.html';
   });
 
@@ -8,11 +8,6 @@ if (requireRolePage('student')) {
   const firstName = String(user.name || 'Student').trim().split(/\s+/)[0] || 'Student';
   document.getElementById('welcome').textContent = `Welcome back, ${firstName}!`;
   document.getElementById('sidebar-name').textContent = user.name || 'Student';
-
-  const fallbackJobs = [
-    { id: 'junior-web-developer', title: 'Junior Web Developer', company: 'Google', location: 'Phnom Penh', work_arrangement: 'Hybrid', job_type: 'full-time', salary_min: 800, salary_max: 1200 },
-    { id: 'digital-marketing-assistant', title: 'Digital Marketing Assistant', company: 'Smart Axiata', location: 'Phnom Penh', work_arrangement: 'On-site', job_type: 'full-time', salary_min: 500, salary_max: 800 },
-  ];
 
   function jobCard(job) {
     const salaryText = job.salary_min || job.salary_max
@@ -36,18 +31,25 @@ if (requireRolePage('student')) {
   }
 
   async function loadRecommendations() {
-    let jobs = fallbackJobs;
+    const feedback = document.getElementById('feedback');
+    let jobs;
     try {
       const result = await api('/jobs?limit=50');
-      if (result?.jobs?.length) jobs = result.jobs.slice(0, 4);
-    } catch (_) {}
-    let skills = [];
+      jobs = result.jobs.slice(0, 50);
+    } catch (error) {
+      feedback.innerHTML = `<p role="alert">${esc(error.message)}. Job recommendations are unavailable until the service reconnects.</p>`;
+      document.getElementById('recommendations').replaceChildren();
+      return;
+    }
+    let skills;
     try {
       const profile = await api('/profile');
       skills = String(profile.skills || '').split(/[,;\n]/).map((skill) => skill.trim().toLowerCase()).filter(Boolean);
-      if (skills.length) localStorage.setItem('jh_profile_skills', JSON.stringify(skills));
-    } catch (_) {
-      try { skills = JSON.parse(localStorage.getItem('jh_profile_skills') || '[]'); } catch (_) {}
+      document.getElementById('readiness-ring').textContent = `${careerReadinessScore(profile)}%`;
+    } catch (error) {
+      feedback.innerHTML = `<p role="alert">${esc(error.message)}. Recommendations are shown without skill matching.</p>`;
+      skills = [];
+      document.getElementById('readiness-ring').textContent = '—';
     }
     const ranked = [...jobs].sort((a, b) => {
       const score = (job) => skills.filter((skill) =>
@@ -55,7 +57,9 @@ if (requireRolePage('student')) {
       ).length;
       return score(b) - score(a);
     });
-    document.getElementById('recommendations').innerHTML = ranked.slice(0, 2).map(jobCard).join('');
+    document.getElementById('recommendations').innerHTML = ranked.length
+      ? ranked.slice(0, 2).map(jobCard).join('')
+      : '<p class="text-sm text-slate-500">No live jobs are available right now.</p>';
   }
 
   loadRecommendations();

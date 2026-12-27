@@ -1,1 +1,32 @@
-# project-frontend-
+# JobHub Frontend
+
+JobHub's responsive, bilingual English/Khmer web interface. It uses HTML, CSS, vanilla JavaScript, Bootstrap 5.3.3 on the legacy Bootstrap pages, and the existing Tailwind CDN styling on the newer dashboard pages.
+
+## Run locally
+
+1. Start PostgreSQL and the backend using the setup instructions in the [backend repository README](https://github.com/JobHub-Project/backend#readme).
+2. Confirm the backend responds at `http://localhost:5000/api/health`.
+3. From this directory, serve the static files from a local web server. For example:
+
+   ```powershell
+   python -m http.server 5500
+   ```
+
+4. Open `http://localhost:5500/`.
+
+The API base URL is configured at the top of `js/api.js`. Change it to the deployed API origin only when preparing a deployment. The backend CORS `CORS_ORIGINS` value must include the frontend's browser origin.
+
+## Main pages
+
+- Public home, company listing/details, job search/details.
+- Student registration/login, dashboard, profile, saved jobs, application history and career tools.
+- Employer registration/login, company profile, job management, applicant review, interviews and analytics.
+- Admin dashboard, user/company/job moderation and job reports.
+
+The frontend keeps public sample job/company previews clearly labeled. Authenticated workflows use backend API data; backend/network failures display errors instead of saving fake applications, jobs, messages, or reports in the browser. Subscription cards are informational only and do not activate a plan.
+
+## Language and checks
+
+The language control preserves the selected English/Khmer language in the browser. JavaScript files are plain scripts except `js/firebase-config.example.js`, which is an ES module example and contains no deployment credentials.
+
+There is no frontend package manifest or automated browser test suite currently. To syntax-check classic scripts, parse each file with Node.js; parse `firebase-config.example.js` in module mode. Use the backend tests for API behavior and test complete browser workflows against a configured PostgreSQL database before deployment.

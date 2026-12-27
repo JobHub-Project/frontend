@@ -43,13 +43,7 @@ if (requireRolePage('employer')) {
       jobs = await api('/jobs/mine');
       render();
     } catch (error) {
-      if (!/failed to fetch|load failed|network/i.test(error.message)) {
-        list.innerHTML = `<div class="rounded border border-red-200 bg-red-50 p-4 text-sm text-red-700">${esc(error.message)}. Please try again.</div>`;
-        return;
-      }
-      try { jobs = JSON.parse(localStorage.getItem('jh_frontend_demo_jobs')) || []; }
-      catch { jobs = []; }
-      render();
+      list.innerHTML = `<div class="rounded border border-red-200 bg-red-50 p-4 text-sm text-red-700">${esc(error.message)}. Please try again.</div>`;
     }
   }
 

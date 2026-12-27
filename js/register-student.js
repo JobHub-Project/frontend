@@ -62,29 +62,9 @@ form.addEventListener('submit', async (event) => {
   data.set('role', 'student');
   data.set('termsAccepted', document.getElementById('terms').checked ? 'true' : 'false');
   data.set('privacyAccepted', document.getElementById('privacy').checked ? 'true' : 'false');
-  const body = {
-    name: data.get('name'),
-    email: data.get('email'),
-    phone: data.get('phone'),
-    password: data.get('password'),
-    confirmPassword: data.get('confirmPassword'),
-    educationLevel: data.get('educationLevel'),
-    school: data.get('school'),
-    major: data.get('major'),
-    role: 'student',
-    termsAccepted: true,
-    privacyAccepted: true,
-  };
   submit.disabled = true;
   try {
-    let result;
-    try {
-      result = await api('/auth/register', { method: 'POST', body: data });
-    } catch (error) {
-      if (!/failed to fetch|load failed|network/i.test(error.message)) throw error;
-      result = frontendDemoRegister(body);
-      feedback.innerHTML = '<p class="registration-feedback registration-feedback-warning">Frontend demo account created. This account is stored only in this browser.</p>';
-    }
+    const result = await api('/auth/register', { method: 'POST', body: data });
     session.set(result.token, result.user);
     if (!feedback.innerHTML) feedback.innerHTML = '<p class="registration-feedback registration-feedback-success">Account created. Redirecting to your dashboard…</p>';
     window.setTimeout(() => location.replace('student.html'), 650);

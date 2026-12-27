@@ -764,96 +764,8 @@ const session = {
   clear() { localStorage.removeItem('jh_token'); localStorage.removeItem('jh_user'); },
 };
 
-const frontendAccountsKey = 'jh_frontend_demo_accounts';
-const previewApplicationsKey = 'jh_preview_applications';
-
-function getFrontendDemoAccounts() {
-  try { return JSON.parse(localStorage.getItem(frontendAccountsKey)) || []; }
-  catch { return []; }
-}
-
-function saveFrontendDemoAccounts(accounts) {
-  localStorage.setItem(frontendAccountsKey, JSON.stringify(accounts));
-}
-
-function previewApplicationUserKey() {
-  const user = session.user;
-  return user ? String(user.id || user.email || '') : '';
-}
-
-function getPreviewApplications() {
-  try {
-    const applications = JSON.parse(localStorage.getItem(previewApplicationsKey)) || [];
-    const userKey = previewApplicationUserKey();
-    return Array.isArray(applications)
-      ? applications.filter((application) => application.user_key === userKey)
-      : [];
-  } catch {
-    return [];
-  }
-}
-
-function savePreviewApplication(application) {
-  const stored = (() => {
-    try {
-      const applications = JSON.parse(localStorage.getItem(previewApplicationsKey)) || [];
-      return Array.isArray(applications) ? applications : [];
-    } catch {
-      return [];
-    }
-  })();
-  stored.push({ ...application, user_key: previewApplicationUserKey() });
-  localStorage.setItem(previewApplicationsKey, JSON.stringify(stored));
-}
-
-function withdrawPreviewApplication(applicationId) {
-  const stored = (() => {
-    try {
-      const applications = JSON.parse(localStorage.getItem(previewApplicationsKey)) || [];
-      return Array.isArray(applications) ? applications : [];
-    } catch {
-      return [];
-    }
-  })();
-  const application = stored.find((item) => String(item.id) === String(applicationId));
-  if (!application) return false;
-  application.status = 'withdrawn';
-  localStorage.setItem(previewApplicationsKey, JSON.stringify(stored));
-  return true;
-}
-
-function frontendDemoRegister(body) {
-  const accounts = getFrontendDemoAccounts();
-  const email = String(body.email || '').trim().toLowerCase();
-  if (accounts.some((account) => account.email === email))
-    throw new Error('Email already registered');
-  const account = {
-    id: `frontend-${Date.now()}`,
-    name: String(body.name || '').trim(),
-    email,
-    password: String(body.password || ''),
-    role: body.role === 'employer' ? 'employer' : 'student',
-    phone: body.phone || '',
-  };
-  accounts.push(account);
-  saveFrontendDemoAccounts(accounts);
-  return {
-    token: `frontend-demo-${account.id}`,
-    user: { id: account.id, name: account.name, email: account.email, role: account.role },
-  };
-}
-
-function frontendDemoLogin(body) {
-  const email = String(body.email || '').trim().toLowerCase();
-  const account = getFrontendDemoAccounts().find((item) =>
-    item.email === email && item.password === String(body.password || '')
-  );
-  if (!account) throw new Error('Wrong email or password');
-  return {
-    token: `frontend-demo-${account.id}`,
-    user: { id: account.id, name: account.name, email: account.email, role: account.role },
-  };
-}
+localStorage.removeItem('jh_frontend_demo_accounts');
+if ((session.token || '').startsWith('frontend-demo-')) session.clear();
 
 async function api(path, { method = 'GET', body } = {}) {
   const isFormData = body instanceof FormData;
@@ -866,8 +778,32 @@ async function api(path, { method = 'GET', body } = {}) {
     body: body ? (isFormData ? body : JSON.stringify(body)) : undefined,
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.message || 'Something went wrong. Try again.');
+  if (!res.ok) throw new Error(data.error?.message || data.message || 'Something went wrong. Try again.');
   return data;
+}
+
+async function apiBlob(path) {
+  const res = await fetch(API + path, {
+    headers: session.token ? { Authorization: 'Bearer ' + session.token } : {},
+  });
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error(data.error?.message || data.message || 'Could not download this file.');
+  }
+  return res.blob();
+}
+
+async function logoutSession() {
+  const token = session.token;
+  try {
+    if (token && !token.startsWith('frontend-demo-')) {
+      await api('/auth/logout', { method: 'POST' });
+    }
+  } catch (error) {
+    console.error('Server-side logout failed; the local session was still cleared:', error.message);
+  } finally {
+    session.clear();
+  }
 }
 
 function formatSalaryRange(values, formatter, openEnded) {
@@ -875,6 +811,23 @@ function formatSalaryRange(values, formatter, openEnded) {
     return `${formatter(values[0])}–${formatter(values[1])}${openEnded ? '+' : ''}`;
   }
   return `${formatter(values[0])}${openEnded ? '+' : ''}`;
+}
+
+function careerReadinessScore(profile = {}) {
+  const checks = [
+    ['education', 15],
+    ['skills', 20],
+    ['experience', 15],
+    ['cv', 20],
+    ['school', 10],
+    ['major', 10],
+    ['bio', 10],
+  ];
+  return checks.reduce((score, [key, weight]) => {
+    const hasCv = key === 'cv' && profile.cv_file_available;
+    const field = key === 'cv' ? profile.cv_url : profile[key];
+    return score + ((hasCv || String(field || '').trim()) ? weight : 0);
+  }, 0);
 }
 
 function salary(j) {
@@ -957,8 +910,8 @@ function renderAdminShell(active = 'dashboard') {
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.textContent = 'Menu';
   });
-  document.getElementById('admin-logout').onclick = () => {
-    session.clear();
+  document.getElementById('admin-logout').onclick = async () => {
+    await logoutSession();
     location.href = 'admin-login.html';
   };
   setupLanguageToggle();
@@ -1060,8 +1013,8 @@ function renderNav(base = '') {
     toggle.setAttribute('aria-label', 'Open menu');
   });
   const out = document.getElementById('logout');
-  if (out) out.onclick = () => { session.clear(); location.href = base + 'index.html'; };
+  if (out) out.onclick = async () => { await logoutSession(); location.href = base + 'index.html'; };
   const sidebarLogout = document.getElementById('sidebar-logout');
-  if (sidebarLogout) sidebarLogout.onclick = () => { session.clear(); location.href = base + 'index.html'; };
+  if (sidebarLogout) sidebarLogout.onclick = async () => { await logoutSession(); location.href = base + 'index.html'; };
   setupLanguageToggle();
 }
