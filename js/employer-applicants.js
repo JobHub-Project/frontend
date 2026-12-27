@@ -12,6 +12,11 @@ if (requireRolePage('employer')) {
   let jobs = [];
   let applicants = [];
 
+  if ((localStorage.getItem('jh_employer_plan') || 'basic') !== 'business') {
+    matchSort.disabled = true;
+    matchSort.title = 'Smart Candidate Matching is included with the Business plan';
+  }
+
   function normalizeSkill(value) {
     return String(value || '').toLowerCase().replace(/[^a-z0-9+#.]/g, '').trim();
   }
@@ -112,11 +117,67 @@ if (requireRolePage('employer')) {
         }));
       }));
       applicants = groups.flat();
+      renderSchedules();
+      renderScheduleOptions();
       render();
     } catch (error) {
       list.innerHTML = `<div class="rounded border border-red-200 bg-red-50 p-4 text-sm text-red-700">${esc(error.message)}. Please try again.</div>`;
     }
   }
+
+  function scheduleKey(applicationId) {
+    return `jh_interview_${applicationId}`;
+  }
+
+  function getSchedules() {
+    return Object.keys(localStorage).filter((key) => key.startsWith('jh_interview_')).map((key) => {
+      try { return JSON.parse(localStorage.getItem(key)); } catch (_) { return null; }
+    }).filter(Boolean);
+  }
+
+  function renderScheduleOptions() {
+    document.getElementById('schedule-applicant').innerHTML = '<option value="">Select applicant</option>' +
+      applicants.filter((app) => app.status !== 'withdrawn' && app.status !== 'rejected').map((app) =>
+        `<option value="${esc(app.id)}">${esc(app.name)} — ${esc(localizedJobTitle(app.job_title))}</option>`
+      ).join('');
+  }
+
+  function renderSchedules() {
+    const schedules = getSchedules();
+    document.getElementById('schedule-list').innerHTML = schedules.length ? `
+      <div class="grid gap-2">${schedules.map((schedule) => {
+        const applicant = applicants.find((app) => String(app.id) === String(schedule.applicationId));
+        return `<article class="flex flex-wrap items-center justify-between gap-3 rounded border border-slate-200 p-3">
+          <div><strong>${esc(applicant?.name || schedule.applicantName)}</strong><p class="text-sm text-slate-500">${esc(new Date(schedule.date).toLocaleString())} · ${esc(schedule.type)}</p></div>
+          <button class="cancel-schedule rounded border border-red-200 px-3 py-2 text-sm font-semibold text-red-700" type="button" data-id="${esc(schedule.applicationId)}">Cancel</button>
+        </article>`;
+      }).join('')}</div>` : '<p class="text-sm text-slate-500">No interviews scheduled yet.</p>';
+  }
+
+  document.getElementById('schedule-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const applicationId = document.getElementById('schedule-applicant').value;
+    const date = document.getElementById('schedule-date').value;
+    const type = document.getElementById('schedule-type').value;
+    if (!applicationId || !date) return;
+    const applicant = applicants.find((app) => String(app.id) === applicationId);
+    localStorage.setItem(scheduleKey(applicationId), JSON.stringify({
+      applicationId,
+      applicantName: applicant?.name || 'Applicant',
+      date,
+      type,
+    }));
+    feedback.innerHTML = '<p class="rounded border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800" role="status">Interview scheduled.</p>';
+    renderSchedules();
+  });
+
+  document.getElementById('schedule-list').addEventListener('click', (event) => {
+    const button = event.target.closest('.cancel-schedule');
+    if (!button) return;
+    localStorage.removeItem(scheduleKey(button.dataset.id));
+    feedback.innerHTML = '<p class="rounded border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800" role="status">Interview cancelled.</p>';
+    renderSchedules();
+  });
 
   jobSelect.addEventListener('change', render);
   statusSelect.addEventListener('change', render);

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Career Tools – JobHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-[#F3F4F6] text-[#1F2937]">
+  <header id="nav" class="border-b border-slate-200 bg-white"></header>
+  <main class="mx-auto max-w-6xl px-5 py-8">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div><h1 class="text-3xl font-extrabold">Career Tools</h1><p class="mt-1 text-sm text-slate-500">Skill-gap analysis, learning recommendations, and interview practice.</p></div>
+      <a class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 no-underline" href="profile.html">Edit profile</a>
+    </div>
+    <div id="career-feedback" class="mt-4"></div>
+    <div class="mt-6 grid gap-5 lg:grid-cols-2">
+      <section class="rounded-xl border border-slate-200 bg-white p-5">
+        <h2 class="text-lg font-extrabold">Skill Gap Detector</h2>
+        <label class="mt-4 block text-sm font-semibold" for="target-job">Target role</label>
+        <select id="target-job" class="mt-1 h-10 w-full rounded border border-slate-300 px-3"></select>
+        <div id="skill-gap" class="mt-4"></div>
+      </section>
+      <section class="rounded-xl border border-slate-200 bg-white p-5">
+        <h2 class="text-lg font-extrabold">Personalized Learning</h2>
+        <p class="mt-1 text-sm text-slate-500">Recommended resources based on your missing skills.</p>
+        <div id="learning-list" class="mt-4 grid gap-3"></div>
+      </section>
+    </div>
+    <section class="mt-5 rounded-xl border border-slate-200 bg-white p-5">
+      <h2 class="text-lg font-extrabold">Interview Practice</h2>
+      <div class="mt-4 grid gap-4 md:grid-cols-[1fr_180px]">
+        <div>
+          <p id="interview-category" class="text-xs font-bold uppercase tracking-wide text-slate-500"></p>
+          <h3 id="interview-question" class="mt-2 text-lg font-bold"></h3>
+          <label class="mt-4 block text-sm font-semibold" for="interview-answer">Your answer</label>
+          <textarea id="interview-answer" rows="5" class="mt-1 w-full rounded border border-slate-300 p-3" placeholder="Write or say your answer, then review the practice guide."></textarea>
+        </div>
+        <div class="grid content-start gap-2">
+          <button id="review-answer" class="rounded bg-[#2563EB] px-4 py-2 text-sm font-bold text-white" type="button">Review answer</button>
+          <button id="next-question" class="rounded border border-slate-300 px-4 py-2 text-sm font-bold" type="button">Next question</button>
+        </div>
+      </div>
+      <div id="interview-feedback" class="mt-4"></div>
+    </section>
+  </main>
+  <script src="../js/api.js"></script>
+  <script src="../js/career-tools.js"></script>
+</body>
+</html>
