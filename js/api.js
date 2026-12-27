@@ -979,6 +979,7 @@ function renderNav(base = '') {
       ['student.html', 'Dashboard', 'pages/student.html'],
       ['saved.html', 'Saved Jobs', 'pages/saved.html'],
       ['applications.html', 'My Applications', 'pages/applications.html'],
+      ['career-tools.html', 'Career Tools', 'pages/career-tools.html'],
       ['profile.html', 'Profile', 'pages/profile.html'],
     ]
     : u?.role === 'employer'
@@ -988,13 +989,14 @@ function renderNav(base = '') {
         ['employer-post.html', 'Post a Job', 'pages/employer-post.html'],
         ['employer-applicants.html', 'Applicants', 'pages/employer-applicants.html'],
         ['employer-analytics.html', 'Analytics', 'pages/employer-analytics.html'],
+        ['plans.html', 'Plans', 'pages/plans.html'],
         ['employer-profile.html', 'Company Profile', 'pages/employer-profile.html'],
       ]
       : [];
   const sidebarPages = u?.role === 'student'
-    ? ['applications.html', 'saved.html', 'profile.html']
+    ? ['applications.html', 'saved.html', 'career-tools.html', 'profile.html']
     : u?.role === 'employer'
-      ? ['employer.html', 'employer-jobs.html', 'employer-post.html', 'employer-applicants.html', 'employer-analytics.html', 'employer-profile.html']
+      ? ['employer.html', 'employer-jobs.html', 'employer-post.html', 'employer-applicants.html', 'employer-analytics.html', 'plans.html', 'employer-profile.html']
       : [];
   const hasRoleSidebar = sidebarPages.includes(currentPage);
   const publicPages = [...publicLinks.map(([page]) => page), 'company.html', 'job.html'];

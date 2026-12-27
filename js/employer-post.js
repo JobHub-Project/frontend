@@ -53,6 +53,25 @@ if (requireRolePage('employer')) {
       feedback.innerHTML = '<p class="rounded border border-red-200 bg-red-50 p-3 text-sm text-red-800" role="alert">Maximum salary must be higher than minimum salary.</p>';
       return;
     }
+    if (!id && status === 'open') {
+      let activeJobs = [];
+      try {
+        const mine = await api('/jobs/mine');
+        activeJobs = mine.filter((job) => job.status === 'open');
+      } catch (_) {
+        try {
+          activeJobs = (JSON.parse(localStorage.getItem('jh_frontend_demo_jobs')) || []).filter((job) => job.status === 'open');
+        } catch (_) {
+          activeJobs = [];
+        }
+      }
+      const plan = localStorage.getItem('jh_employer_plan') || 'basic';
+      const limit = plan === 'business' ? 10 : 2;
+      if (activeJobs.length >= limit) {
+        feedback.innerHTML = `<p class="rounded border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800" role="alert">Your ${plan === 'business' ? 'Business' : 'Basic'} plan allows ${limit} active jobs. Close a job or <a class="font-bold underline" href="plans.html">upgrade your plan</a>.</p>`;
+        return;
+      }
+    }
     try {
       let result;
       try {

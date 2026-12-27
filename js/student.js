@@ -41,7 +41,21 @@ if (requireRolePage('student')) {
       const result = await api('/jobs?limit=50');
       if (result?.jobs?.length) jobs = result.jobs.slice(0, 4);
     } catch (_) {}
-    document.getElementById('recommendations').innerHTML = jobs.slice(0, 2).map(jobCard).join('');
+    let skills = [];
+    try {
+      const profile = await api('/profile');
+      skills = String(profile.skills || '').split(/[,;\n]/).map((skill) => skill.trim().toLowerCase()).filter(Boolean);
+      if (skills.length) localStorage.setItem('jh_profile_skills', JSON.stringify(skills));
+    } catch (_) {
+      try { skills = JSON.parse(localStorage.getItem('jh_profile_skills') || '[]'); } catch (_) {}
+    }
+    const ranked = [...jobs].sort((a, b) => {
+      const score = (job) => skills.filter((skill) =>
+        `${job.title || ''} ${job.required_skills || ''} ${job.category || ''}`.toLowerCase().includes(skill)
+      ).length;
+      return score(b) - score(a);
+    });
+    document.getElementById('recommendations').innerHTML = ranked.slice(0, 2).map(jobCard).join('');
   }
 
   loadRecommendations();
