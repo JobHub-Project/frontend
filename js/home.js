@@ -67,11 +67,17 @@ function renderJobs() {
       </article>`;
   }).join('') : '<div class="col-span-full rounded-lg border border-slate-200 bg-white p-6 text-center text-sm text-slate-600">No jobs match your search. Try another keyword or location.</div>';
 
-  document.getElementById('active-opportunities').textContent = loadedJobs.length.toLocaleString();
+  const activeOpportunities = document.getElementById('active-opportunities');
+  if (activeOpportunities) {
+    activeOpportunities.textContent = loadedJobs.length.toLocaleString();
+  }
 }
 
 function renderPartnerCompanies() {
-  document.getElementById('partner-count').textContent = featuredCompanies.length.toLocaleString();
+  const partnerCount = document.getElementById('partner-count');
+  if (partnerCount) {
+    partnerCount.textContent = featuredCompanies.length.toLocaleString();
+  }
   companyList.innerHTML = featuredCompanies.slice(0, 6).map((company) => `
     <a class="partner-company-card" href="pages/company.html?name=${encodeURIComponent(company.name)}">
       ${companyArtwork(company.name, company.industry, 'partner-company-cover')}

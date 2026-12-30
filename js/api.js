@@ -1370,7 +1370,7 @@ function renderNav(base = '') {
     ? publicLinks
     : hasRoleSidebar
       ? []
-      : isStudentDashboard ? roleLinks : [...publicLinks, ...roleLinks];
+      : isStudentDashboard ? publicLinks : [...publicLinks, ...roleLinks];
   const sidebarLinks = u?.role === 'student'
     ? [
       ['student.html', 'Dashboard', 'pages/student.html'],
@@ -1387,12 +1387,15 @@ function renderNav(base = '') {
   const links = u
     ? hasRoleSidebar
       ? `<a class="nav-account" href="${base}pages/${u.role === 'employer' ? 'employer-profile.html' : 'profile.html'}" aria-label="Account settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg></a>`
-      : `<span class="nav-user">${esc(u.name)}</span><button id="logout" class="nav-sign-in">Log out</button>`
+      : `${isStudentDashboard ? '' : `<span class="nav-user">${esc(u.name)}</span>`}<button id="logout" class="nav-sign-in">Log out</button>`
     : `<a class="nav-sign-in" href="${base}pages/login.html">Sign in</a><a class="nav-post-job" href="${base}pages/register.html">Create account</a>`;
   const studentNotifications = hasStudentNotifications ? `
     <div class="student-notifications">
       <button id="notification-toggle" class="dashboard-notification" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notification-panel">
-        <span aria-hidden="true">♧</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/>
+          <path d="M10 21h4"/>
+        </svg>
         <span id="notification-count" class="notification-count" hidden></span>
       </button>
       <section id="notification-panel" class="student-notifications-panel" aria-label="Notifications" hidden>
