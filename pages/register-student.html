@@ -10,8 +10,8 @@
   <link href="../css/style.css" rel="stylesheet">
 </head>
 <body class="registration-page">
+  <header id="nav"></header>
   <main class="registration-shell registration-form-shell">
-    <a class="registration-brand" href="../index.html">JobHub<span>.</span></a>
     <section class="registration-card">
       <aside class="registration-aside">
         <p class="registration-kicker">STUDENT / JOB SEEKER</p>
@@ -43,6 +43,13 @@
             <label for="phone">Phone Number</label>
             <input id="phone" name="phone" type="tel" autocomplete="tel" required>
             <small id="phone-error" hidden></small>
+          </div>
+          <div class="registration-field registration-field-wide">
+            <label for="profilePicture">Profile Photo <span>(optional)</span></label>
+            <input id="profilePicture" name="profilePicture" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+            <small class="registration-field-help">JPG, PNG, or WEBP up to 5 MB.</small>
+            <img id="profile-photo-preview" class="registration-photo-preview" alt="Profile photo preview" hidden>
+            <small id="profilePicture-error" hidden></small>
           </div>
           <div class="registration-field">
             <label for="password">Password</label>

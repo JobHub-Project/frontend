@@ -72,6 +72,7 @@ if (requireRolePage('employer')) {
           jobs.unshift(result);
         }
         localStorage.setItem(key, JSON.stringify(jobs));
+        if (!id && status === 'open') createFrontendDemoJobNotifications(result);
       }
       const message = status === 'draft'
         ? 'Draft saved in this browser. Finish it later from My Jobs.'

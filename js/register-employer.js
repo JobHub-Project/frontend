@@ -2,6 +2,19 @@ const form = document.getElementById('employer-register-form');
 const feedback = document.getElementById('feedback');
 const submit = document.getElementById('submit');
 const requiredIds = ['companyName', 'contactName', 'email', 'phone', 'password', 'confirmPassword', 'industry', 'address', 'description', 'terms', 'privacy'];
+renderNav('../');
+
+form.addEventListener('click', (event) => {
+  const toggle = event.target.closest('.registration-password-toggle');
+  if (!toggle) return;
+
+  const input = document.getElementById(toggle.getAttribute('aria-controls'));
+  const isVisible = input.type === 'text';
+  input.type = isVisible ? 'password' : 'text';
+  toggle.setAttribute('aria-label', `${isVisible ? 'Show' : 'Hide'} ${input.id === 'confirmPassword' ? 'confirm password' : 'password'}`);
+  toggle.setAttribute('aria-pressed', String(!isVisible));
+  toggle.classList.toggle('is-visible', !isVisible);
+});
 
 function showError(id, message) {
   const field = document.getElementById(id);
@@ -12,7 +25,7 @@ function showError(id, message) {
 }
 
 function clearErrors() {
-  requiredIds.concat('website', 'logo').forEach((id) => showError(id, ''));
+  requiredIds.concat('website', 'logo', 'profilePicture').forEach((id) => showError(id, ''));
   feedback.innerHTML = '';
 }
 
@@ -56,11 +69,38 @@ function validate() {
     showError('logo', 'Upload a JPG, PNG, or WEBP file no larger than 5 MB.');
     valid = false;
   }
+  const profilePicture = form.elements.profilePicture.files[0];
+  if (profilePicture && (profilePicture.size > 5 * 1024 * 1024 || !/\.(jpg|jpeg|png|webp)$/i.test(profilePicture.name))) {
+    showError('profilePicture', 'Upload a JPG, PNG, or WEBP image no larger than 5 MB.');
+    valid = false;
+  }
   return valid;
 }
 
 form.addEventListener('input', (event) => {
-  if (requiredIds.includes(event.target.id) || event.target.id === 'website' || event.target.id === 'logo') showError(event.target.id, '');
+  if (requiredIds.includes(event.target.id) || event.target.id === 'website' || event.target.id === 'logo' || event.target.id === 'profilePicture') showError(event.target.id, '');
+});
+
+form.elements.profilePicture.addEventListener('change', async () => {
+  const file = form.elements.profilePicture.files[0];
+  const preview = document.getElementById('profile-photo-preview');
+  showError('profilePicture', '');
+  if (!file) {
+    preview.hidden = true;
+    preview.removeAttribute('src');
+    return;
+  }
+  if (file.size > 5 * 1024 * 1024 || !/\.(jpg|jpeg|png|webp)$/i.test(file.name)) {
+    showError('profilePicture', 'Upload a JPG, PNG, or WEBP image no larger than 5 MB.');
+    preview.hidden = true;
+    return;
+  }
+  try {
+    preview.src = await fileToDataUrl(file);
+    preview.hidden = false;
+  } catch (error) {
+    showError('profilePicture', error.message);
+  }
 });
 
 form.addEventListener('submit', async (event) => {
@@ -93,7 +133,11 @@ form.addEventListener('submit', async (event) => {
       result = await api('/auth/register', { method: 'POST', body: data });
     } catch (error) {
       if (!/failed to fetch|load failed|network/i.test(error.message)) throw error;
-      result = frontendDemoRegister(body);
+      const profilePicture = form.elements.profilePicture.files[0];
+      result = frontendDemoRegister({
+        ...body,
+        profile_photo_url: profilePicture ? await fileToDataUrl(profilePicture) : '',
+      });
       feedback.innerHTML = '<p class="registration-feedback registration-feedback-warning">Frontend demo account created. This account is stored only in this browser.</p>';
     }
     session.set(result.token, result.user);

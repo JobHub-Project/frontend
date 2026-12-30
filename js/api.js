@@ -44,6 +44,17 @@ const UI_TRANSLATIONS = {
   'Saved Jobs': 'ការងារដែលបានរក្សាទុក',
   'My Applications': 'ពាក្យដាក់ការងាររបស់ខ្ញុំ',
   'Profile': 'ប្រវត្តិរូប',
+  'Notifications': 'ការជូនដំណឹង',
+  'New job posted by': 'ការងារថ្មីបានប្រកាសដោយ',
+  'No new job alerts yet.': 'មិនទាន់មានការជូនដំណឹងការងារថ្មីទេ។',
+  'Profile photo': 'រូបថតប្រវត្តិរូប',
+  'Profile Photo': 'រូបថតប្រវត្តិរូប',
+  'Choose photo': 'ជ្រើសរើសរូបថត',
+  'Upload photo': 'បង្ហោះរូបថត',
+  'Uploading photo…': 'កំពុងបង្ហោះរូបថត…',
+  'Profile photo updated.': 'បានធ្វើបច្ចុប្បន្នភាពរូបថតប្រវត្តិរូប។',
+  'JPG, PNG, or WEBP up to 5 MB.': 'JPG, PNG ឬ WEBP ទំហំមិនលើស ៥ MB។',
+  'Choose a JPG, PNG, or WEBP image no larger than 5 MB.': 'ជ្រើសរើសរូបភាព JPG, PNG ឬ WEBP ដែលមានទំហំមិនលើស ៥ MB។',
   'Applicants': 'បេក្ខជន',
   'Company Profile': 'ព័ត៌មានក្រុមហ៊ុន',
   'Overview': 'ទិដ្ឋភាពទូទៅ',
@@ -428,8 +439,199 @@ const UI_TRANSLATIONS = {
   'View public profile': 'មើលប្រវត្តិរូបសាធារណៈ',
   'Verification status': 'ស្ថានភាពផ្ទៀងផ្ទាត់',
   'Administrator access': 'សិទ្ធិចូលប្រើរបស់អ្នកគ្រប់គ្រង',
+  'Account access': 'ការចូលប្រើគណនី',
+  'Admin': 'អ្នកគ្រប់គ្រង',
+  'All Locations': 'ទីតាំងទាំងអស់',
+  'All Types': 'ប្រភេទទាំងអស់',
+  'Application conversation': 'ការសន្ទនាអំពីពាក្យដាក់ការងារ',
+  'Application pipeline': 'ដំណើរការពាក្យដាក់ការងារ',
+  'Applications over the last six months': 'ពាក្យដាក់ការងារក្នុងរយៈពេលប្រាំមួយខែចុងក្រោយ',
+  'A profile guide, not a guarantee of employment.': 'ជាគោលការណ៍ណែនាំប្រវត្តិរូប មិនមែនជាការធានាការងារទេ។',
+  'Add a shareable PDF or DOCX link. You can update it at any time.': 'បន្ថែមតំណ PDF ឬ DOCX ដែលអាចចែករំលែកបាន។ អ្នកអាចធ្វើបច្ចុប្បន្នភាពបានគ្រប់ពេល។',
+  'Applicants – JobHub': 'បេក្ខជន – JobHub',
+  'Bachelor\'s Degree': 'បរិញ្ញាបត្រ',
+  'Back to Dashboard': 'ត្រឡប់ទៅផ្ទាំងគ្រប់គ្រង',
+  'Back to dashboard': 'ត្រឡប់ទៅផ្ទាំងគ្រប់គ្រង',
+  'Beginner': 'កម្រិតដំបូង',
+  'Bio': 'ប្រវត្តិរូបសង្ខេប',
+  'Breadcrumb': 'ផ្លូវរុករក',
+  'Build component-based applications.': 'បង្កើតកម្មវិធីដោយប្រើសមាសភាគ។',
+  'Build your career with JobHub.': 'កសាងអាជីពរបស់អ្នកជាមួយ JobHub។',
+  'CV / Resume': 'CV / ប្រវត្តិរូបការងារ',
+  'CV link': 'តំណភ្ជាប់ CV',
+  'Career Readiness': 'ការត្រៀមខ្លួនសម្រាប់អាជីព',
+  'Career Readiness Score': 'ពិន្ទុត្រៀមខ្លួនសម្រាប់អាជីព',
+  'Career growth': 'ការរីកចម្រើនក្នុងអាជីព',
+  'Career opportunities': 'ឱកាសអាជីព',
+  'Career tools': 'ឧបករណ៍អាជីព',
+  'Category': 'ប្រភេទ',
+  'Check Skills': 'ពិនិត្យជំនាញ',
+  'Choose a job to see who applied.': 'ជ្រើសរើសការងារដើម្បីមើលអ្នកដាក់ពាក្យ។',
+  'Choose how you want to use JobHub': 'ជ្រើសរើសរបៀបប្រើប្រាស់ JobHub',
+  'Company Address': 'អាសយដ្ឋានក្រុមហ៊ុន',
+  'Company – JobHub': 'ក្រុមហ៊ុន – JobHub',
+  'Company Industry': 'វិស័យក្រុមហ៊ុន',
+  'Company Logo': 'ឡូហ្គោក្រុមហ៊ុន',
+  'Company Website': 'គេហទំព័រក្រុមហ៊ុន',
+  'Compare your skills with the roles you want and find the gaps to close.': 'ប្រៀបធៀបជំនាញរបស់អ្នកនឹងមុខតំណែងដែលអ្នកចង់បាន ដើម្បីស្វែងរកជំនាញដែលត្រូវបន្ថែម។',
+  'Complete the details so candidates can find the right opportunity.': 'បំពេញព័ត៌មាន ដើម្បីឱ្យបេក្ខជនអាចស្វែងរកឱកាសដែលសមស្រប។',
+  'Complete your profile to improve your readiness.': 'បំពេញប្រវត្តិរូបរបស់អ្នក ដើម្បីបង្កើនការត្រៀមខ្លួន។',
+  'Contact Person\'s Full Name': 'ឈ្មោះពេញរបស់អ្នកទំនាក់ទំនង',
+  'Create Employer Account': 'បង្កើតគណនីនិយោជក',
+  'Create Student Account': 'បង្កើតគណនីនិស្សិត',
+  'Create an account to explore job opportunities, apply for jobs, save jobs, and track your applications.': 'បង្កើតគណនីដើម្បីស្វែងរកឱកាសការងារ ដាក់ពាក្យ រក្សាទុកការងារ និងតាមដានពាក្យសុំរបស់អ្នក។',
+  'Create employer account': 'បង្កើតគណនីនិយោជក',
+  'Create student account': 'បង្កើតគណនីនិស្សិត',
+  'Current status across all your job postings.': 'ស្ថានភាពបច្ចុប្បន្ននៃការប្រកាសការងាររបស់អ្នកទាំងអស់។',
+  'Deadline': 'ថ្ងៃផុតកំណត់',
+  'Default order': 'លំដាប់លំនាំដើម',
+  'Degree, institution, and years': 'សញ្ញាបត្រ ស្ថាប័នសិក្សា និងឆ្នាំសិក្សា',
+  'Diploma': 'សញ្ញាបត្របច្ចេកទេស',
+  'Done': 'រួចរាល់',
+  'Don’t have an account?': 'មិនទាន់មានគណនីមែនទេ?',
+  'Each account type has a dedicated registration experience.': 'ប្រភេទគណនីនីមួយៗមានដំណើរការចុះឈ្មោះផ្ទាល់ខ្លួន។',
+  'Education': 'ការអប់រំ',
+  'Education Level': 'កម្រិតការអប់រំ',
+  'Email Address': 'អាសយដ្ឋានអ៊ីមែល',
+  'Employer': 'និយោជក',
+  'Employer Registration – JobHub': 'ការចុះឈ្មោះនិយោជក – JobHub',
+  'Employer dashboard – JobHub': 'ផ្ទាំងគ្រប់គ្រងនិយោជក – JobHub',
+  'Employer portal': 'ផ្ទាំងគ្រប់គ្រងនិយោជក',
+  'Experience': 'បទពិសោធន៍',
+  'Explore Jobs': 'ស្វែងរកការងារ',
+  'Explore jobs, apply for roles, save opportunities, and track applications.': 'ស្វែងរកការងារ ដាក់ពាក្យ រក្សាទុកឱកាស និងតាមដានពាក្យសុំការងារ។',
+  'Explore matching jobs': 'ស្វែងរកការងារដែលត្រូវនឹងអ្នក',
+  'Explore organizations across Cambodia.': 'ស្វែងយល់អំពីអង្គការនានានៅទូទាំងកម្ពុជា។',
+  'Explore the latest roles matched to your interests and skills.': 'ស្វែងរកមុខតំណែងថ្មីៗដែលត្រូវនឹងចំណាប់អារម្មណ៍ និងជំនាញរបស់អ្នក។',
+  'Explore top companies and find your dream workplace.': 'ស្វែងរកក្រុមហ៊ុនឈានមុខ និងកន្លែងធ្វើការក្នុងក្តីស្រមៃរបស់អ្នក។',
+  'Fill in your details to get started.': 'បំពេញព័ត៌មានរបស់អ្នកដើម្បីចាប់ផ្តើម។',
+  'Filter applications': 'ត្រងពាក្យដាក់ការងារ',
+  'Filter applications by status': 'ត្រងពាក្យដាក់ការងារតាមស្ថានភាព',
+  'Filter by job': 'ត្រងតាមការងារ',
+  'Filter by job type': 'ត្រងតាមប្រភេទការងារ',
+  'Filter by location': 'ត្រងតាមទីតាំង',
+  'Filter companies by sector': 'ត្រងក្រុមហ៊ុនតាមវិស័យ',
+  'Filter jobs by status': 'ត្រងការងារតាមស្ថានភាព',
+  'Find jobs that match your skills and interests.': 'ស្វែងរកការងារដែលត្រូវនឹងជំនាញ និងចំណាប់អារម្មណ៍របស់អ្នក។',
+  'Find the right talent for your team.': 'ស្វែងរកអ្នកមានទេពកោសល្យសមស្របសម្រាប់ក្រុមរបស់អ្នក។',
+  'Find your next job': 'ស្វែងរកការងារបន្ទាប់របស់អ្នក',
+  'For Students': 'សម្រាប់និស្សិត',
+  'Graduation year': 'ឆ្នាំបញ្ចប់ការសិក្សា',
+  'High School': 'វិទ្យាល័យ',
+  'High priority': 'អាទិភាពខ្ពស់',
+  'Highest match': 'ត្រូវគ្នាច្រើនបំផុត',
+  'Hiring Analytics': 'វិភាគការជ្រើសរើសបុគ្គលិក',
+  'Hiring analytics': 'វិភាគការជ្រើសរើសបុគ្គលិក',
+  'Hiring Analytics | JobHub': 'វិភាគការជ្រើសរើសបុគ្គលិក | JobHub',
+  'I agree to the Privacy Policy.': 'ខ្ញុំយល់ព្រមតាមគោលការណ៍ឯកជនភាព។',
+  'I agree to the Terms of Service.': 'ខ្ញុំយល់ព្រមតាមលក្ខខណ្ឌសេវាកម្ម។',
+  'Inactive': 'អសកម្ម',
+  'Intermediate': 'កម្រិតមធ្យម',
+  'Interview': 'សម្ភាសន៍',
+  'Job filters': 'តម្រងការងារ',
+  'Job pages': 'ទំព័រការងារ',
+  'Job seeker account': 'គណនីអ្នកស្វែងរកការងារ',
+  'Job title or keywords': 'មុខតំណែង ឬពាក្យគន្លឹះ',
+  'Job title, company or keyword': 'មុខតំណែង ក្រុមហ៊ុន ឬពាក្យគន្លឹះ',
+  'JobHub at a glance': 'ទិដ្ឋភាពទូទៅរបស់ JobHub',
+  'JobHub · Connecting talent with opportunity.': 'JobHub · ភ្ជាប់ទេពកោសល្យទៅកាន់ឱកាស។',
+  'Jobs you have saved for later.': 'ការងារដែលអ្នកបានរក្សាទុកសម្រាប់ពេលក្រោយ។',
+  'Join top companies and build your career with JobHub.': 'ចូលរួមជាមួយក្រុមហ៊ុនឈានមុខ និងកសាងអាជីពរបស់អ្នកជាមួយ JobHub។',
+  'Keep your information and CV up to date.': 'ធ្វើបច្ចុប្បន្នភាពព័ត៌មាន និង CV របស់អ្នក។',
+  'Keep your personal and career information up to date.': 'ធ្វើបច្ចុប្បន្នភាពព័ត៌មានផ្ទាល់ខ្លួន និងអាជីពរបស់អ្នក។',
+  'Learn unit and integration testing.': 'រៀនតេស្តឯកតា និងតេស្តរួមបញ្ចូល។',
+  'Let’s build your career together!': 'តោះកសាងអាជីពរបស់អ្នកជាមួយគ្នា!',
+  'Load starter jobs': 'ផ្ទុកការងារគំរូ',
+  'Looking good': 'ល្អណាស់',
+  'Major': 'មុខជំនាញ',
+  'Major / Study Field': 'មុខជំនាញ / វិស័យសិក្សា',
+  'Master\'s Degree': 'បរិញ្ញាបត្រជាន់ខ្ពស់',
+  'Messages | JobHub': 'សារ | JobHub',
+  'Monthly application counts': 'ចំនួនពាក្យដាក់ការងារប្រចាំខែ',
+  'Monthly applications across your job postings.': 'ពាក្យដាក់ការងារប្រចាំខែលើការប្រកាសការងាររបស់អ្នក។',
+  'My Profile': 'ប្រវត្តិរូបរបស់ខ្ញុំ',
+  'Needs improvement': 'ត្រូវការកែលម្អ',
+  'No maximum': 'គ្មានកម្រិតអតិបរមា',
+  'Only the student and employer for this application can read this conversation.': 'មានតែនិស្សិត និងនិយោជកដែលពាក់ព័ន្ធនឹងពាក្យនេះប៉ុណ្ណោះដែលអាចអានការសន្ទនានេះបាន។',
+  'Other': 'ផ្សេងៗ',
+  'Our values': 'គុណតម្លៃរបស់យើង',
+  'PDF, DOC, or DOCX up to 5 MB.': 'PDF, DOC ឬ DOCX ទំហំមិនលើស 5 MB។',
+  'Personal Information': 'ព័ត៌មានផ្ទាល់ខ្លួន',
+  'Personal information': 'ព័ត៌មានផ្ទាល់ខ្លួន',
+  'Portfolio link': 'តំណភ្ជាប់ស្នាដៃ',
+  'Post a Role': 'ប្រកាសការងារ',
+  'Post a Job – JobHub': 'ប្រកាសការងារ – JobHub',
+  'Post jobs, manage listings, review applications, and find suitable candidates.': 'ប្រកាសការងារ គ្រប់គ្រងបញ្ជី ពិនិត្យពាក្យសុំ និងស្វែងរកបេក្ខជនសមស្រប។',
+  'Problem solving': 'ការដោះស្រាយបញ្ហា',
+  'Profile completion': 'ការបំពេញប្រវត្តិរូប',
+  'Profile photo preview': 'មើលជាមុនរូបថតប្រវត្តិរូប',
+  'Recommended Jobs for You': 'ការងារដែលបានណែនាំសម្រាប់អ្នក',
+  'Recommended next steps': 'ជំហានបន្ទាប់ដែលបានណែនាំ',
+  'Refresh': 'ធ្វើឱ្យស្រស់',
+  'Registration type': 'ប្រភេទការចុះឈ្មោះ',
+  'Review applicants': 'ពិនិត្យបេក្ខជន',
+  'Roles, companies, and relevant experience': 'តួនាទី ក្រុមហ៊ុន និងបទពិសោធន៍ពាក់ព័ន្ធ',
+  'Salary Range (USD)': 'ជួរប្រាក់ខែ (ដុល្លារអាមេរិក)',
+  'Save Profile': 'រក្សាទុកប្រវត្តិរូប',
+  'School / University': 'សាលា / សាកលវិទ្យាល័យ',
+  'Search applicant': 'ស្វែងរកបេក្ខជន',
+  'Search applicant name or email': 'ស្វែងរកឈ្មោះ ឬអ៊ីមែលបេក្ខជន',
+  'Search by job or company': 'ស្វែងរកតាមការងារ ឬក្រុមហ៊ុន',
+  'Search companies...': 'ស្វែងរកក្រុមហ៊ុន...',
+  'Search jobs...': 'ស្វែងរកការងារ...',
+  'Search saved jobs': 'ស្វែងរកការងារដែលបានរក្សាទុក',
+  'Search your saved jobs': 'ស្វែងរកការងារដែលអ្នកបានរក្សាទុក',
+  'Select education level': 'ជ្រើសរើសកម្រិតការអប់រំ',
+  'Send message': 'ផ្ញើសារ',
+  'Separate skills with commas': 'បំបែកជំនាញដោយសញ្ញាក្បៀស',
+  'Sign Up': 'ចុះឈ្មោះ',
+  'Sign Up – JobHub': 'ចុះឈ្មោះ – JobHub',
+  'Select language': 'ជ្រើសរើសភាសា',
+  'Sign in to continue your career journey.': 'ចូលគណនីដើម្បីបន្តដំណើរអាជីពរបស់អ្នក។',
+  'Skill Gap Detector': 'ឧបករណ៍រកឃើញគម្លាតជំនាញ',
+  'Skill match': 'ការត្រូវគ្នានៃជំនាញ',
+  'Skills': 'ជំនាញ',
+  'Skills and experience': 'ជំនាញ និងបទពិសោធន៍',
+  'Skills to improve': 'ជំនាញដែលគួរកែលម្អ',
+  'Small learning goals that will improve your match for this role.': 'គោលដៅសិក្សាតូចៗដែលនឹងជួយឱ្យជំនាញរបស់អ្នកត្រូវនឹងមុខតំណែងនេះកាន់តែប្រសើរ។',
+  'Sort by:': 'តម្រៀបតាម៖',
+  'Strong': 'ខ្លាំង',
+  'Student': 'និស្សិត',
+  'Student Dashboard – JobHub': 'ផ្ទាំងគ្រប់គ្រងនិស្សិត – JobHub',
+  'Student Profile': 'ប្រវត្តិរូបនិស្សិត',
+  'Student Profile – JobHub': 'ប្រវត្តិរូបនិស្សិត – JobHub',
+  'Student Registration – JobHub': 'ការចុះឈ្មោះនិស្សិត – JobHub',
+  'Student navigation': 'ការរុករករបស់និស្សិត',
+  'Tell employers about yourself': 'ប្រាប់និយោជកអំពីខ្លួនអ្នក',
+  'Tell us about your company.': 'ប្រាប់យើងអំពីក្រុមហ៊ុនរបស់អ្នក។',
+  'Testing': 'ការធ្វើតេស្ត',
+  'Top Job Picks': 'ការងារដែលបានជ្រើសរើស',
+  'Track the jobs you have applied for.': 'តាមដានការងារដែលអ្នកបានដាក់ពាក្យ។',
+  'Type': 'ប្រភេទ',
+  'University / School': 'សាកលវិទ្យាល័យ / សាលា',
+  'Upload CV / Resume': 'បង្ហោះ CV / ប្រវត្តិរូបការងារ',
+  'View Jobs': 'មើលការងារ',
+  'View all companies': 'មើលក្រុមហ៊ុនទាំងអស់',
+  'View all jobs': 'មើលការងារទាំងអស់',
+  'Welcome Back!': 'សូមស្វាគមន៍មកវិញ!',
+  'Welcome back!': 'សូមស្វាគមន៍មកវិញ!',
+  'Withdrawn': 'បានដកពាក្យ',
+  'Write a message': 'សរសេរសារ',
+  'Write a message…': 'សរសេរសារ…',
+  'Your jobs': 'ការងាររបស់អ្នក',
+  'Your profile photo': 'រូបថតប្រវត្តិរូបរបស់អ្នក',
+  'Your skills': 'ជំនាញរបស់អ្នក',
+  '[Hero Illustration]': '[រូបភាពបង្ហាញ]',
+  'e.g. Computer Science, University, 2022–2026': 'ឧ. វិទ្យាសាស្ត្រកុំព្យូទ័រ សាកលវិទ្យាល័យ 2022–2026',
+  '← Back': '← ត្រឡប់ក្រោយ',
+  '← Back to companies': '← ត្រឡប់ទៅក្រុមហ៊ុន',
+  '← Back to jobs': '← ត្រឡប់ទៅការងារ',
 };
 
+const NORMALIZED_UI_TRANSLATIONS = new Map(
+  Object.entries(UI_TRANSLATIONS).map(([source, translated]) => [source.toLocaleLowerCase(), translated]),
+);
+const ORIGINAL_DOCUMENT_TITLE = document.title;
 const LANGUAGE_KEY = 'jh_language';
 const originalTextNodes = new WeakMap();
 const translatedTextNodes = new WeakMap();
@@ -457,31 +659,41 @@ function khmerDigits(value) {
 
 function translatedUiText(value) {
   const text = value.trim();
-  if (UI_TRANSLATIONS[text]) return UI_TRANSLATIONS[text];
-  let match = text.match(/^(\d+) open jobs?$/i);
+  const exactTranslation = UI_TRANSLATIONS[text] || NORMALIZED_UI_TRANSLATIONS.get(text.toLocaleLowerCase());
+  if (exactTranslation) return exactTranslation;
+  const suffixMatch = text.match(/(\s*(?:[→←]|[.!?…]+))$/u);
+  const core = suffixMatch ? text.slice(0, -suffixMatch[1].length).trimEnd() : text;
+  const coreTranslation = UI_TRANSLATIONS[core]
+    || NORMALIZED_UI_TRANSLATIONS.get(core.toLocaleLowerCase());
+  if (coreTranslation) return `${coreTranslation}${suffixMatch ? suffixMatch[1] : ''}`;
+  let match = core.match(/^(\d+) open jobs?$/i);
   if (match) return `${khmerDigits(match[1])} មុខតំណែងកំពុងជ្រើសរើស`;
-  match = text.match(/^(\d+) open positions?$/i);
+  match = core.match(/^(\d+) open positions?$/i);
   if (match) return `${khmerDigits(match[1])} មុខតំណែងកំពុងជ្រើសរើស`;
-  match = text.match(/^(\d+) jobs? found$/i);
+  match = core.match(/^(\d+) jobs? found$/i);
   if (match) return `រកឃើញការងារ ${khmerDigits(match[1])} មុខតំណែង`;
-  match = text.match(/^(\d+) saved jobs?$/i);
+  match = core.match(/^(\d+) saved jobs?$/i);
   if (match) return `ការងារដែលបានរក្សាទុក ${khmerDigits(match[1])}`;
-  match = text.match(/^(\d+) applications?$/i);
+  match = core.match(/^(\d+) applications?$/i);
   if (match) return `ពាក្យដាក់ការងារ ${khmerDigits(match[1])}`;
-  match = text.match(/^(\d+) companies$/i);
+  match = core.match(/^(\d+) companies$/i);
   if (match) return `ក្រុមហ៊ុន ${khmerDigits(match[1])}`;
-  match = text.match(/^Page (\d+)$/);
+  match = core.match(/^Page (\d+)$/i);
   if (match) return `ទំព័រ ${khmerDigits(match[1])}`;
-  match = text.match(/^Showing (\d+)–(\d+) of (\d+) companies$/);
+  match = core.match(/^Showing (\d+)–(\d+) of (\d+) companies$/i);
   if (match) return `បង្ហាញក្រុមហ៊ុន ${khmerDigits(match[1])}–${khmerDigits(match[2])} ក្នុងចំណោម ${khmerDigits(match[3])}`;
-  match = text.match(/^Welcome back, (.+)$/);
-  if (match) return `សូមស្វាគមន៍មកវិញ, ${match[1]}`;
-  match = text.match(/^Apply by (.+)$/);
-  if (match) return `ផុតកំណត់ដាក់ពាក្យ ${match[1]}`;
-  match = text.match(/^Page (\d+) · (\d+) companies$/);
+  match = core.match(/^Welcome back, (.+)$/i);
+  if (match) return `សូមស្វាគមន៍មកវិញ, ${match[1]}${suffixMatch ? suffixMatch[1] : ''}`;
+  match = core.match(/^Apply by (.+)$/i);
+  if (match) return `ផុតកំណត់ដាក់ពាក្យ ${match[1]}${suffixMatch ? suffixMatch[1] : ''}`;
+  match = core.match(/^Page (\d+) · (\d+) companies$/i);
   if (match) return `ទំព័រ ${khmerDigits(match[1])} · ក្រុមហ៊ុន ${khmerDigits(match[2])}`;
-  match = text.match(/^(.+) logo$/);
+  match = core.match(/^(.+) logo$/i);
   if (match) return `${match[1]} ឡូហ្គោ`;
+  match = core.match(/^(\d+) priorities$/i);
+  if (match) return `${khmerDigits(match[1])} អាទិភាព`;
+  match = core.match(/^(\d+) skills$/i);
+  if (match) return `${khmerDigits(match[1])} ជំនាញ`;
   return text;
 }
 
@@ -501,7 +713,10 @@ function translateTextNode(node) {
 }
 
 function translateElementAttributes(element) {
-  const names = ['placeholder', 'aria-label', 'title'];
+  const names = ['placeholder', 'aria-label', 'title', 'alt'];
+  if (element.tagName === 'INPUT' && ['button', 'submit', 'reset'].includes(element.type)) {
+    names.push('value');
+  }
   let originals = originalAttributes.get(element);
   let translated = translatedAttributes.get(element);
   if (!originals) {
@@ -542,6 +757,9 @@ function translateSubtree(root) {
 
 function applyTranslations() {
   document.documentElement.lang = currentLanguage() === 'km' ? 'km' : 'en';
+  document.title = currentLanguage() === 'km'
+    ? translatedUiText(ORIGINAL_DOCUMENT_TITLE)
+    : ORIGINAL_DOCUMENT_TITLE;
   if (document.body) translateSubtree(document.body);
 }
 
@@ -555,7 +773,8 @@ function setupLanguageToggle() {
   select.value = currentLanguage();
   select.addEventListener('change', () => setLanguage(select.value));
   const container = document.querySelector('.site-nav-actions')
-    || document.querySelector('#admin-nav .flex.items-center.gap-3');
+    || document.querySelector('#admin-nav .flex.items-center.gap-3')
+    || document.querySelector('.registration-topbar');
   if (container) {
     container.prepend(select);
   } else {
@@ -766,6 +985,7 @@ const session = {
 
 const frontendAccountsKey = 'jh_frontend_demo_accounts';
 const previewApplicationsKey = 'jh_preview_applications';
+const frontendDemoNotificationsKey = 'jh_frontend_demo_notifications';
 
 function getFrontendDemoAccounts() {
   try { return JSON.parse(localStorage.getItem(frontendAccountsKey)) || []; }
@@ -774,6 +994,96 @@ function getFrontendDemoAccounts() {
 
 function saveFrontendDemoAccounts(accounts) {
   localStorage.setItem(frontendAccountsKey, JSON.stringify(accounts));
+}
+
+function fileToDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(new Error('Could not read the selected image.'));
+    reader.readAsDataURL(file);
+  });
+}
+
+function isValidProfilePhoto(file) {
+  return Boolean(file && file.size <= 5 * 1024 * 1024 && /\.(jpg|jpeg|png|webp)$/i.test(file.name));
+}
+
+function updateFrontendDemoProfilePhoto(userId, profilePhotoUrl) {
+  const accounts = getFrontendDemoAccounts();
+  const account = accounts.find((item) => String(item.id) === String(userId));
+  if (!account) throw new Error('Demo account not found. Please sign in again.');
+  account.profile_photo_url = profilePhotoUrl;
+  saveFrontendDemoAccounts(accounts);
+  return account;
+}
+
+function getFrontendDemoNotifications(userId) {
+  try {
+    const notifications = JSON.parse(localStorage.getItem(frontendDemoNotificationsKey)) || [];
+    return Array.isArray(notifications)
+      ? notifications.filter((notification) => String(notification.user_id) === String(userId))
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function createFrontendDemoJobNotifications(job) {
+  const students = getFrontendDemoAccounts().filter((account) => account.role === 'student');
+  const notifications = (() => {
+    try {
+      const stored = JSON.parse(localStorage.getItem(frontendDemoNotificationsKey)) || [];
+      return Array.isArray(stored) ? stored : [];
+    }
+    catch { return []; }
+  })();
+  const createdAt = new Date().toISOString();
+  students.forEach((student) => notifications.unshift({
+    id: `frontend-notification-${Date.now()}-${student.id}`,
+    user_id: student.id,
+    job_id: job.id,
+    title: job.title,
+    company: job.company || 'Employer',
+    created_at: createdAt,
+    read_at: null,
+  }));
+  localStorage.setItem(frontendDemoNotificationsKey, JSON.stringify(notifications.slice(0, 1000)));
+}
+
+function markFrontendDemoNotificationsRead(userId) {
+  const notifications = (() => {
+    try {
+      const stored = JSON.parse(localStorage.getItem(frontendDemoNotificationsKey)) || [];
+      return Array.isArray(stored) ? stored : [];
+    }
+    catch { return []; }
+  })();
+  notifications.forEach((notification) => {
+    if (String(notification.user_id) === String(userId) && !notification.read_at) {
+      notification.read_at = new Date().toISOString();
+    }
+  });
+  localStorage.setItem(frontendDemoNotificationsKey, JSON.stringify(notifications));
+}
+
+async function getStudentNotifications() {
+  if (session.token?.startsWith('frontend-demo-')) {
+    const notifications = getFrontendDemoNotifications(session.user.id);
+    return {
+      notifications,
+      unreadCount: notifications.filter((notification) => !notification.read_at).length,
+    };
+  }
+  return api('/notifications');
+}
+
+async function markStudentNotificationsRead() {
+  if (session.token?.startsWith('frontend-demo-')) {
+    markFrontendDemoNotificationsRead(session.user.id);
+    return;
+  }
+  await api('/notifications/read-all', { method: 'PUT' });
 }
 
 function previewApplicationUserKey() {
@@ -834,12 +1144,19 @@ function frontendDemoRegister(body) {
     password: String(body.password || ''),
     role: body.role === 'employer' ? 'employer' : 'student',
     phone: body.phone || '',
+    profile_photo_url: body.profile_photo_url || '',
   };
   accounts.push(account);
   saveFrontendDemoAccounts(accounts);
   return {
     token: `frontend-demo-${account.id}`,
-    user: { id: account.id, name: account.name, email: account.email, role: account.role },
+    user: {
+      id: account.id,
+      name: account.name,
+      email: account.email,
+      role: account.role,
+      profile_photo_url: account.profile_photo_url,
+    },
   };
 }
 
@@ -851,7 +1168,13 @@ function frontendDemoLogin(body) {
   if (!account) throw new Error('Wrong email or password');
   return {
     token: `frontend-demo-${account.id}`,
-    user: { id: account.id, name: account.name, email: account.email, role: account.role },
+    user: {
+      id: account.id,
+      name: account.name,
+      email: account.email,
+      role: account.role,
+      profile_photo_url: account.profile_photo_url,
+    },
   };
 }
 
@@ -868,6 +1191,24 @@ async function api(path, { method = 'GET', body } = {}) {
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.message || 'Something went wrong. Try again.');
   return data;
+}
+
+function profilePhotoSource(profilePhotoUrl) {
+  if (!profilePhotoUrl) return '';
+  return String(profilePhotoUrl).startsWith('data:')
+    ? profilePhotoUrl
+    : new URL(profilePhotoUrl, API).href;
+}
+
+async function uploadProfilePhoto(file) {
+  if (session.token?.startsWith('frontend-demo-')) {
+    const profilePhotoUrl = await fileToDataUrl(file);
+    return updateFrontendDemoProfilePhoto(session.user.id, profilePhotoUrl).profile_photo_url;
+  }
+  const body = new FormData();
+  body.append('profilePicture', file);
+  const result = await api('/profile/photo', { method: 'POST', body });
+  return result.profile_photo_url;
 }
 
 function formatSalaryRange(values, formatter, openEnded) {
@@ -929,11 +1270,25 @@ function requireRolePage(role, base = '../') {
 function renderAdminShell(active = 'dashboard') {
   const user = session.user;
   document.getElementById('admin-nav').innerHTML = `
-    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-5 py-3">
-      <a class="flex items-center gap-2 text-xl font-extrabold text-[#123B66] no-underline" href="admin.html"><img class="h-9 w-auto" src="${esc(frontendAsset('img/jobhub-logo.png'))}" alt="JobHub"><span class="text-xs font-semibold text-slate-500">ADMIN</span></a>
-      <button id="admin-menu-toggle" class="admin-menu-toggle" type="button" aria-expanded="false" aria-controls="admin-sidebar">Menu</button>
-      <div class="flex items-center gap-3 text-sm"><span>${esc(user?.name || 'Administrator')}</span><button id="admin-logout" class="rounded border border-slate-300 px-3 py-1.5 font-semibold">Log out</button></div>
-    </div>`;
+    <nav class="site-nav"><div class="site-nav-inner">
+      <a class="site-brand" href="admin.html"><img class="site-brand-logo" src="${esc(frontendAsset('img/jobhub-logo.png'))}" alt="JobHub"></a>
+      <span class="nav-role-marker">ADMIN</span>
+      <button id="admin-menu-toggle" class="site-nav-toggle admin-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav-menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div id="site-nav-menu" class="site-nav-menu">
+        <div class="site-nav-links">
+          <a class="site-nav-link" href="../home.html">Home</a>
+          <a class="site-nav-link" href="jobs.html">Find Jobs</a>
+          <a class="site-nav-link" href="companies.html">Companies</a>
+          <a class="site-nav-link" href="about.html">About Us</a>
+        </div>
+        <div class="site-nav-actions">
+          <span class="nav-user">${esc(user?.name || 'Administrator')}</span>
+          <button id="admin-logout" class="nav-sign-in" type="button">Log out</button>
+        </div>
+      </div>
+    </div></nav>`;
   const items = [
     ['dashboard', 'Overview', 'admin.html'],
     ['users', 'Users', 'admin-users.html'],
@@ -945,17 +1300,27 @@ function renderAdminShell(active = 'dashboard') {
       ${items.map(([id, label, href]) => `<a class="block rounded px-3 py-2 text-sm font-semibold no-underline ${id === active ? 'bg-[#123B66] text-white' : 'text-slate-700 hover:bg-slate-100'}" ${id === active ? 'aria-current="page"' : ''} href="${href}">${label}</a>`).join('')}
     </nav>`;
   const sidebar = document.getElementById('admin-sidebar');
+  const menu = document.getElementById('site-nav-menu');
   const menuToggle = document.getElementById('admin-menu-toggle');
   menuToggle.onclick = () => {
-    const isOpen = sidebar.classList.toggle('open');
+    const isOpen = menu.classList.toggle('open');
+    sidebar.classList.toggle('open', isOpen);
     menuToggle.setAttribute('aria-expanded', String(isOpen));
-    menuToggle.textContent = isOpen ? 'Close menu' : 'Menu';
+    menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
   };
   sidebar.addEventListener('click', (event) => {
     if (!event.target.closest('a')) return;
     sidebar.classList.remove('open');
+    menu.classList.remove('open');
     menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.textContent = 'Menu';
+    menuToggle.setAttribute('aria-label', 'Open menu');
+  });
+  menu.addEventListener('click', (event) => {
+    if (!event.target.closest('a')) return;
+    menu.classList.remove('open');
+    sidebar.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open menu');
   });
   document.getElementById('admin-logout').onclick = () => {
     session.clear();
@@ -997,9 +1362,15 @@ function renderNav(base = '') {
       ? ['employer.html', 'employer-jobs.html', 'employer-post.html', 'employer-applicants.html', 'employer-analytics.html', 'employer-profile.html']
       : [];
   const hasRoleSidebar = sidebarPages.includes(currentPage);
-  const publicPages = [...publicLinks.map(([page]) => page), 'company.html', 'job.html'];
+  const publicPages = [...publicLinks.map(([page]) => page), 'home.html', 'company.html', 'job.html'];
   const isPublicPage = publicPages.includes(currentPage);
-  const visibleLinks = isPublicPage ? publicLinks : hasRoleSidebar ? [] : [...publicLinks, ...roleLinks];
+  const isStudentDashboard = u?.role === 'student' && ['student.html', 'dashboard.html'].includes(currentPage);
+  const hasStudentNotifications = isStudentDashboard && currentPage === 'student.html';
+  const visibleLinks = isPublicPage
+    ? publicLinks
+    : hasRoleSidebar
+      ? []
+      : isStudentDashboard ? roleLinks : [...publicLinks, ...roleLinks];
   const sidebarLinks = u?.role === 'student'
     ? [
       ['student.html', 'Dashboard', 'pages/student.html'],
@@ -1013,13 +1384,23 @@ function renderNav(base = '') {
     ? (base ? '../home.html' : 'home.html')
     : u?.role === 'student' ? 'pages/student.html'
       : u?.role === 'employer' ? 'pages/employer.html' : 'index.html';
-  const links = isPublicPage
-    ? ''
-    : u
-      ? hasRoleSidebar
-        ? `<a class="nav-account" href="${base}pages/${u.role === 'employer' ? 'employer-profile.html' : 'profile.html'}" aria-label="Account settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg></a>`
-        : `<span class="nav-user">${esc(u.name)}</span><button id="logout" class="nav-sign-in">Log out</button>`
-      : `<a class="nav-account" href="${base}pages/login.html" aria-label="Sign in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg><span class="sr-only">Sign In</span></a>`;
+  const links = u
+    ? hasRoleSidebar
+      ? `<a class="nav-account" href="${base}pages/${u.role === 'employer' ? 'employer-profile.html' : 'profile.html'}" aria-label="Account settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg></a>`
+      : `<span class="nav-user">${esc(u.name)}</span><button id="logout" class="nav-sign-in">Log out</button>`
+    : `<a class="nav-sign-in" href="${base}pages/login.html">Sign in</a><a class="nav-post-job" href="${base}pages/register.html">Create account</a>`;
+  const studentNotifications = hasStudentNotifications ? `
+    <div class="student-notifications">
+      <button id="notification-toggle" class="dashboard-notification" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notification-panel">
+        <span aria-hidden="true">♧</span>
+        <span id="notification-count" class="notification-count" hidden></span>
+      </button>
+      <section id="notification-panel" class="student-notifications-panel" aria-label="Notifications" hidden>
+        <h2>Notifications</h2>
+        <p id="notification-status" class="notification-status" role="status"></p>
+        <div id="notification-list" class="notification-list"></div>
+      </section>
+    </div>` : '';
   const sidebar = hasRoleSidebar ? `
     <aside id="account-sidebar" class="account-sidebar">
       <nav aria-label="${u.role === 'employer' ? 'Employer' : 'Student'} navigation">
@@ -1028,7 +1409,7 @@ function renderNav(base = '') {
       <button id="sidebar-logout" type="button"><span aria-hidden="true">↪</span>Log Out</button>
     </aside>` : '';
   const renderedLinks = visibleLinks.map(([page, label, href]) =>
-    `<a class="site-nav-link ${currentPage === page || (currentPage === 'company.html' && page === 'companies.html') || (currentPage === 'job.html' && page === 'jobs.html') ? 'active' : ''}" href="${base}${href}">${label}</a>`
+    `<a class="site-nav-link ${currentPage === page || (currentPage === 'home.html' && page === 'index.html') || (currentPage === 'company.html' && page === 'companies.html') || (currentPage === 'job.html' && page === 'jobs.html') ? 'active' : ''}" href="${base}${href}">${label}</a>`
   ).join('');
   document.getElementById('nav').innerHTML = `
     <nav class="site-nav"><div class="site-nav-inner">
@@ -1039,7 +1420,7 @@ function renderNav(base = '') {
       </button>
       <div id="site-nav-menu" class="site-nav-menu">
         <div class="site-nav-links">${renderedLinks}</div>
-        <div class="site-nav-actions">${links}</div>
+        <div class="site-nav-actions">${studentNotifications}${links}</div>
       </div>
     </div></nav>`;
   document.body.classList.toggle('role-sidebar-page', hasRoleSidebar);

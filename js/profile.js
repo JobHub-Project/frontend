@@ -4,10 +4,65 @@ if (requireRolePage('student')) {
   const form = document.getElementById('profile-form');
   const feedback = document.getElementById('feedback');
   const cvState = document.getElementById('cv-state');
+  const photoInput = document.getElementById('profile-picture');
+  const photoButton = document.getElementById('upload-profile-photo');
+  const photoFeedback = document.getElementById('profile-photo-feedback');
+  const photoPreview = document.getElementById('profile-photo');
+  const photoPlaceholder = document.getElementById('profile-photo-placeholder');
   const profileFields = [
     'name', 'phone', 'location', 'school', 'major', 'graduation_year', 'bio',
     'portfolio_url', 'cv_url', 'education', 'skills', 'experience',
   ];
+
+  function showProfilePhoto(photoUrl) {
+    if (photoUrl) {
+      photoPreview.src = profilePhotoSource(photoUrl);
+      photoPreview.hidden = false;
+      photoPlaceholder.hidden = true;
+    } else {
+      photoPreview.removeAttribute('src');
+      photoPreview.hidden = true;
+      photoPlaceholder.hidden = false;
+    }
+  }
+
+  photoInput.addEventListener('change', async () => {
+    const file = photoInput.files[0];
+    photoFeedback.textContent = '';
+    if (!file) return;
+    if (!isValidProfilePhoto(file)) {
+      photoFeedback.textContent = 'Choose a JPG, PNG, or WEBP image no larger than 5 MB.';
+      return;
+    }
+    try {
+      photoPreview.src = await fileToDataUrl(file);
+      photoPreview.hidden = false;
+      photoPlaceholder.hidden = true;
+    } catch (error) {
+      photoFeedback.textContent = error.message;
+    }
+  });
+
+  photoButton.addEventListener('click', async () => {
+    const file = photoInput.files[0];
+    if (!file || !isValidProfilePhoto(file)) {
+      photoFeedback.textContent = 'Choose a JPG, PNG, or WEBP image no larger than 5 MB.';
+      return;
+    }
+    photoButton.disabled = true;
+    photoFeedback.textContent = 'Uploading photo…';
+    try {
+      const profilePhotoUrl = await uploadProfilePhoto(file);
+      showProfilePhoto(profilePhotoUrl);
+      session.set(session.token, { ...session.user, profile_photo_url: profilePhotoUrl });
+      photoFeedback.textContent = 'Profile photo updated.';
+      photoInput.value = '';
+    } catch (error) {
+      photoFeedback.textContent = error.message;
+    } finally {
+      photoButton.disabled = false;
+    }
+  });
 
   function updateCompletion() {
     const completed = profileFields.filter((name) => String(form.elements[name].value || '').trim()).length;
@@ -47,8 +102,14 @@ if (requireRolePage('student')) {
       for (const field of ['email', ...profileFields]) {
         form.elements[field].value = profile[field] ?? '';
       }
+      showProfilePhoto(profile.profile_photo_url);
       cvState.textContent = profile.cv_url ? 'CV link saved to your profile.' : 'No CV link saved yet.';
-      session.set(session.token, { ...session.user, name: profile.name, email: profile.email });
+      session.set(session.token, {
+        ...session.user,
+        name: profile.name,
+        email: profile.email,
+        profile_photo_url: profile.profile_photo_url,
+      });
       updateCompletion();
     } catch (error) {
       feedback.innerHTML = `<div class="rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700">${esc(error.message)}. Please try again.</div>`;

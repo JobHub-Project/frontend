@@ -24,14 +24,7 @@
   </script>
 </head>
 <body class="reference-page dashboard-page student-dashboard-page">
-  <header class="dashboard-topbar">
-    <a class="dashboard-brand" href="dashboard.html"><span aria-hidden="true">▰</span> JobHub.</a>
-    <nav class="dashboard-topnav" aria-label="Main navigation">
-      <a href="index.html" data-dashboard-view="dashboard">Home</a>
-      <a href="#jobs" data-dashboard-view="jobs">Jobs</a>
-      <a href="#companies" data-dashboard-view="companies">Companies</a>
-    </nav>
-  </header>
+  <header id="nav"></header>
   <div class="dashboard-shell">
     <aside class="dashboard-sidebar">
       <div>
@@ -277,6 +270,8 @@
       </section>
     </main>
   </div>
+  <script src="js/api.js"></script>
+  <script>renderNav('');</script>
   <script>
     const dashboardView = document.getElementById('dashboard-view');
     const jobsView = document.getElementById('jobs-view');

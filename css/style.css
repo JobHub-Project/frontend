@@ -53,13 +53,13 @@ body#top:not(.auth-page-body) h3 {
 
 .home-hero-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr);
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
-    "eyebrow visual"
-    "title visual"
-    "description visual"
-    "search visual"
-    "actions visual";
+    "eyebrow"
+    "title"
+    "description"
+    "search"
+    "actions";
   align-items: center;
   column-gap: 3rem;
   row-gap: .75rem;
@@ -92,23 +92,6 @@ body#top:not(.auth-page-body) h3 {
   margin: 0;
   font-size: 1rem;
   line-height: 1.7;
-}
-
-.home-hero-art {
-  grid-area: visual;
-  overflow: hidden;
-  aspect-ratio: 1.55 / 1;
-  border: 1px solid #e2e8f0;
-  border-radius: 1rem;
-  background: #e5e7eb;
-  box-shadow: 0 18px 40px rgb(30 58 95 / 12%);
-}
-
-.home-hero-art img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 .home-search {
@@ -362,7 +345,6 @@ body#top .portal-callout-actions a {
       "eyebrow"
       "title"
       "description"
-      "visual"
       "search"
       "actions";
     gap: .75rem;
@@ -370,10 +352,6 @@ body#top .portal-callout-actions a {
 
   .home-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .home-hero-art {
-    aspect-ratio: 1.7 / 1;
   }
 
   .portal-callout {
@@ -1528,19 +1506,6 @@ body:not(.role-sidebar-page) .site-nav-actions:empty {
   padding: 34px 0;
 }
 
-.registration-brand {
-  display: inline-block;
-  margin-bottom: 24px;
-  color: #1e3a5f;
-  font-size: 1.35rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.registration-brand span {
-  color: #2563eb;
-}
-
 .registration-choice-card,
 .registration-card {
   overflow: hidden;
@@ -1724,6 +1689,7 @@ body:not(.role-sidebar-page) .site-nav-actions:empty {
 }
 
 .registration-form-panel {
+  min-width: 0;
   padding: clamp(28px, 5vw, 52px);
 }
 
@@ -1742,13 +1708,14 @@ body:not(.role-sidebar-page) .site-nav-actions:empty {
 .registration-form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 20px 24px;
 }
 
 .registration-field {
   display: flex;
   min-width: 0;
   flex-direction: column;
+  gap: 7px;
 }
 
 .registration-field-wide,
@@ -1757,7 +1724,7 @@ body:not(.role-sidebar-page) .site-nav-actions:empty {
 }
 
 .registration-field label {
-  margin-bottom: 7px;
+  margin-bottom: 0;
   color: #111827;
   font-size: .84rem;
   font-weight: 600;
@@ -1771,6 +1738,7 @@ body:not(.role-sidebar-page) .site-nav-actions:empty {
 .registration-field input,
 .registration-field select,
 .registration-field textarea {
+  box-sizing: border-box;
   width: 100%;
   min-height: 46px;
   border: 1px solid #e5e7eb;
@@ -1795,6 +1763,57 @@ body:not(.role-sidebar-page) .site-nav-actions:empty {
   padding: 9px;
 }
 
+.registration-password-control {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.registration-field .registration-password-control input {
+  padding-right: 48px;
+}
+
+.registration-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 5px;
+  color: #1e3a5f;
+  background: transparent;
+  cursor: pointer;
+}
+
+.registration-password-eye,
+.registration-password-eye-off {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.registration-password-eye-off,
+.registration-password-toggle.is-visible .registration-password-eye {
+  display: none;
+}
+
+.registration-password-toggle.is-visible .registration-password-eye-off {
+  display: block;
+}
+
+.registration-password-toggle:focus-visible {
+  outline: 2px solid #1e3a5f;
+  outline-offset: 2px;
+}
+
 .registration-field input:focus,
 .registration-field select:focus,
 .registration-field textarea:focus {
@@ -1810,13 +1829,21 @@ body:not(.role-sidebar-page) .site-nav-actions:empty {
 
 .registration-field small,
 .registration-consents small {
-  margin-top: 5px;
+  margin-top: 0;
   color: #dc2626;
   font-size: .76rem;
 }
 
 .registration-field .registration-field-help {
   color: #64748b;
+}
+
+.registration-photo-preview {
+  width: 64px;
+  height: 64px;
+  border: 1px solid #e5e7eb;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .registration-consents {
@@ -2529,14 +2556,102 @@ body:not(.role-sidebar-page) .site-nav-actions:empty {
 }
 
 .dashboard-notification {
+  position: relative;
   display: grid;
   width: 30px;
   height: 30px;
+  padding: 0;
   place-items: center;
   border: 1px solid #e2e8f0;
   border-radius: 50%;
   color: #475569;
+  background: #fff;
+  cursor: pointer;
   text-decoration: none;
+}
+
+.notification-count[hidden],
+.student-notifications-panel[hidden] {
+  display: none;
+}
+
+.student-notifications {
+  position: relative;
+}
+
+.notification-count {
+  position: absolute;
+  top: -6px;
+  right: -7px;
+  display: grid;
+  min-width: 17px;
+  height: 17px;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  padding: 0 3px;
+  color: #fff;
+  background: #dc2626;
+  font-size: .62rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.student-notifications-panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 12px);
+  right: 0;
+  width: min(340px, calc(100vw - 32px));
+  max-height: min(420px, calc(100vh - 100px));
+  overflow: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgb(15 23 42 / 16%);
+}
+
+.student-notifications-panel h2 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.notification-status {
+  margin: 0;
+  color: #64748b;
+  font-size: .8rem;
+}
+
+.notification-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.notification-item {
+  display: grid;
+  gap: 4px;
+  border-radius: 8px;
+  padding: 10px;
+  color: #334155;
+  background: #f8fafc;
+  text-decoration: none;
+}
+
+.notification-item:hover {
+  background: #eff6ff;
+}
+
+.notification-item.unread {
+  border-left: 3px solid #2563eb;
+  background: #eff6ff;
+}
+
+.notification-item span,
+.notification-item time {
+  color: #64748b;
+  font-size: .75rem;
 }
 
 .dashboard-user {
@@ -2561,6 +2676,18 @@ body:not(.role-sidebar-page) .site-nav-actions:empty {
   font-family: Poppins, Inter, system-ui, sans-serif;
   font-size: .78rem;
   font-weight: 800;
+}
+
+.dashboard-user-avatar[src] {
+  object-fit: cover;
+}
+
+.profile-photo-preview {
+  width: 88px;
+  height: 88px;
+  border: 1px solid #cbd5e1;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .dashboard-top-actions {

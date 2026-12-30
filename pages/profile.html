@@ -53,6 +53,18 @@
         <button class="w-fit rounded bg-[#2563EB] px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700" type="submit">Save Changes</button>
       </div>
       <aside class="h-fit rounded-lg border border-slate-200 bg-white p-5">
+        <section class="mb-5 border-b border-slate-200 pb-5">
+          <h2 class="font-extrabold">Profile photo</h2>
+          <div class="mt-3 flex items-center gap-3">
+            <img id="profile-photo" class="profile-photo-preview" alt="Your profile photo" hidden>
+            <div id="profile-photo-placeholder" class="grid h-[88px] w-[88px] shrink-0 place-items-center rounded-full border border-slate-300 text-2xl text-blue-700" aria-hidden="true">♙</div>
+            <label class="text-sm font-semibold text-blue-700" for="profile-picture">Choose photo</label>
+          </div>
+          <input id="profile-picture" class="mt-3 block w-full text-sm" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+          <p class="mt-1 text-xs text-slate-500">JPG, PNG, or WEBP up to 5 MB.</p>
+          <button id="upload-profile-photo" class="mt-3 rounded border border-slate-300 px-3 py-2 text-sm font-semibold hover:bg-slate-50" type="button">Upload photo</button>
+          <p id="profile-photo-feedback" class="mt-2 text-sm" role="status" aria-live="polite"></p>
+        </section>
         <section class="border-b border-slate-200 pb-5">
           <h2 class="font-extrabold">Career Readiness Score</h2>
           <div class="mt-4 flex items-center gap-4">

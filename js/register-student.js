@@ -2,6 +2,7 @@ const form = document.getElementById('student-register-form');
 const feedback = document.getElementById('feedback');
 const submit = document.getElementById('submit');
 const requiredIds = ['name', 'email', 'phone', 'password', 'confirmPassword', 'educationLevel', 'school', 'major', 'terms', 'privacy'];
+renderNav('../');
 
 function showError(id, message) {
   const field = document.getElementById(id);
@@ -12,7 +13,7 @@ function showError(id, message) {
 }
 
 function clearErrors() {
-  requiredIds.concat('cv').forEach((id) => showError(id, ''));
+  requiredIds.concat('cv', 'profilePicture').forEach((id) => showError(id, ''));
   feedback.innerHTML = '';
 }
 
@@ -47,11 +48,38 @@ function validate() {
     showError('cv', 'Upload a PDF, DOC, or DOCX file no larger than 5 MB.');
     valid = false;
   }
+  const profilePicture = form.elements.profilePicture.files[0];
+  if (profilePicture && (profilePicture.size > 5 * 1024 * 1024 || !/\.(jpg|jpeg|png|webp)$/i.test(profilePicture.name))) {
+    showError('profilePicture', 'Upload a JPG, PNG, or WEBP image no larger than 5 MB.');
+    valid = false;
+  }
   return valid;
 }
 
 form.addEventListener('input', (event) => {
-  if (requiredIds.includes(event.target.id) || event.target.id === 'cv') showError(event.target.id, '');
+  if (requiredIds.includes(event.target.id) || event.target.id === 'cv' || event.target.id === 'profilePicture') showError(event.target.id, '');
+});
+
+form.elements.profilePicture.addEventListener('change', async () => {
+  const file = form.elements.profilePicture.files[0];
+  const preview = document.getElementById('profile-photo-preview');
+  showError('profilePicture', '');
+  if (!file) {
+    preview.hidden = true;
+    preview.removeAttribute('src');
+    return;
+  }
+  if (file.size > 5 * 1024 * 1024 || !/\.(jpg|jpeg|png|webp)$/i.test(file.name)) {
+    showError('profilePicture', 'Upload a JPG, PNG, or WEBP image no larger than 5 MB.');
+    preview.hidden = true;
+    return;
+  }
+  try {
+    preview.src = await fileToDataUrl(file);
+    preview.hidden = false;
+  } catch (error) {
+    showError('profilePicture', error.message);
+  }
 });
 
 form.addEventListener('submit', async (event) => {
@@ -82,7 +110,11 @@ form.addEventListener('submit', async (event) => {
       result = await api('/auth/register', { method: 'POST', body: data });
     } catch (error) {
       if (!/failed to fetch|load failed|network/i.test(error.message)) throw error;
-      result = frontendDemoRegister(body);
+      const profilePicture = form.elements.profilePicture.files[0];
+      result = frontendDemoRegister({
+        ...body,
+        profile_photo_url: profilePicture ? await fileToDataUrl(profilePicture) : '',
+      });
       feedback.innerHTML = '<p class="registration-feedback registration-feedback-warning">Frontend demo account created. This account is stored only in this browser.</p>';
     }
     session.set(result.token, result.user);

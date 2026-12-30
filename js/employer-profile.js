@@ -5,6 +5,73 @@ if (requireRolePage('employer')) {
   const feedback = document.getElementById('feedback');
   const verification = document.getElementById('verification');
   const reason = document.getElementById('verification-reason');
+  const photoInput = document.getElementById('profile-picture');
+  const photoButton = document.getElementById('upload-profile-photo');
+  const photoFeedback = document.getElementById('profile-photo-feedback');
+  const photoPreview = document.getElementById('profile-photo');
+  const photoPlaceholder = document.getElementById('profile-photo-placeholder');
+
+  function showProfilePhoto(photoUrl) {
+    if (photoUrl) {
+      photoPreview.src = profilePhotoSource(photoUrl);
+      photoPreview.hidden = false;
+      photoPlaceholder.hidden = true;
+    } else {
+      photoPreview.removeAttribute('src');
+      photoPreview.hidden = true;
+      photoPlaceholder.hidden = false;
+    }
+  }
+
+  photoInput.addEventListener('change', async () => {
+    const file = photoInput.files[0];
+    photoFeedback.textContent = '';
+    if (!file) return;
+    if (!isValidProfilePhoto(file)) {
+      photoFeedback.textContent = 'Choose a JPG, PNG, or WEBP image no larger than 5 MB.';
+      return;
+    }
+    try {
+      photoPreview.src = await fileToDataUrl(file);
+      photoPreview.hidden = false;
+      photoPlaceholder.hidden = true;
+    } catch (error) {
+      photoFeedback.textContent = error.message;
+    }
+  });
+
+  photoButton.addEventListener('click', async () => {
+    const file = photoInput.files[0];
+    if (!file || !isValidProfilePhoto(file)) {
+      photoFeedback.textContent = 'Choose a JPG, PNG, or WEBP image no larger than 5 MB.';
+      return;
+    }
+    photoButton.disabled = true;
+    photoFeedback.textContent = 'Uploading photo…';
+    try {
+      const profilePhotoUrl = await uploadProfilePhoto(file);
+      showProfilePhoto(profilePhotoUrl);
+      session.set(session.token, { ...session.user, profile_photo_url: profilePhotoUrl });
+      photoFeedback.textContent = 'Profile photo updated.';
+      photoInput.value = '';
+    } catch (error) {
+      photoFeedback.textContent = error.message;
+    } finally {
+      photoButton.disabled = false;
+    }
+  });
+
+  async function loadProfilePhoto() {
+    showProfilePhoto(session.user?.profile_photo_url);
+    if (session.token?.startsWith('frontend-demo-')) return;
+    try {
+      const profile = await api('/profile/photo');
+      showProfilePhoto(profile.profile_photo_url);
+      session.set(session.token, { ...session.user, profile_photo_url: profile.profile_photo_url });
+    } catch (error) {
+      photoFeedback.textContent = error.message;
+    }
+  }
 
   async function loadCompany() {
     try {
@@ -38,4 +105,5 @@ if (requireRolePage('employer')) {
   });
 
   loadCompany();
+  loadProfilePhoto();
 }

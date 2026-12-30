@@ -1,23 +1,4 @@
-// The public homepage is always guest/public navigation, even when another
-// account session exists in browser storage.
-const publicNavLinks = [
-  ['home.html', 'Home', 'home.html'],
-  ['jobs.html', 'Find Jobs', 'pages/jobs.html'],
-  ['companies.html', 'Companies', 'pages/companies.html'],
-  ['about.html', 'About Us', 'pages/about.html'],
-];
-const nav = document.getElementById('nav');
-nav.innerHTML = `
-  <nav class="site-nav"><div class="site-nav-inner">
-    <a class="site-brand" href="home.html"><img class="site-brand-logo" src="img/jobhub-logo.png" alt="JobHub"></a>
-    <div class="site-nav-menu">
-      <div class="site-nav-links">${publicNavLinks.map(([, label, href]) => `<a class="site-nav-link" href="${href}">${label}</a>`).join('')}</div>
-      <div class="site-nav-actions">
-        <a class="nav-sign-in" href="pages/login.html">Sign in</a>
-        <a class="nav-post-job" href="pages/register.html">Create account</a>
-      </div>
-    </div>
-  </div></nav>`;
+renderNav('');
 const form = document.getElementById('search');
 const list = document.getElementById('jobs-list');
 const count = document.getElementById('count');

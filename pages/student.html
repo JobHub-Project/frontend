@@ -11,24 +11,13 @@
   <link href="../css/style.css" rel="stylesheet">
 </head>
 <body class="reference-page dashboard-page student-dashboard-page">
-  <header class="dashboard-topbar">
-    <a class="dashboard-brand" href="../index.html"><span aria-hidden="true">▰</span> JobHub.</a>
-    <nav class="dashboard-topnav" aria-label="Main navigation">
-      <a href="../index.html">Home</a>
-      <a href="jobs.html">Jobs</a>
-      <a href="companies.html">Companies</a>
-      <a href="about.html">About</a>
-    </nav>
-    <div class="dashboard-top-actions">
-      <a class="dashboard-notification" href="#" aria-label="Notifications">♧</a>
-      <a class="dashboard-account" href="profile.html" aria-label="Student profile">♙</a>
-    </div>
-  </header>
+  <header id="nav"></header>
   <div class="dashboard-shell">
     <aside class="dashboard-sidebar">
       <div>
         <div class="dashboard-user">
-          <span class="dashboard-user-avatar" aria-hidden="true">♙</span>
+          <img id="sidebar-avatar" class="dashboard-user-avatar" alt="" hidden>
+          <span id="sidebar-avatar-placeholder" class="dashboard-user-avatar" aria-hidden="true">♙</span>
           <strong id="sidebar-name">Student</strong>
         </div>
         <nav aria-label="Student navigation">

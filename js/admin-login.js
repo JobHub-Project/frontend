@@ -1,5 +1,6 @@
 if (session.user?.role === 'admin' && session.token) location.replace('admin.html');
 
+renderNav('../');
 const form = document.getElementById('admin-login');
 const feedback = document.getElementById('feedback');
 form.addEventListener('submit', async (event) => {

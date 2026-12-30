@@ -10,8 +10,8 @@
   <link href="../css/style.css" rel="stylesheet">
 </head>
 <body class="registration-page">
+  <header id="nav"></header>
   <main class="registration-shell registration-form-shell">
-    <a class="registration-brand" href="../index.html">JobHub<span>.</span></a>
     <section class="registration-card">
       <aside class="registration-aside">
         <p class="registration-kicker">COMPANY / EMPLOYER</p>
@@ -49,14 +49,33 @@
             <input id="phone" name="phone" type="tel" autocomplete="tel" required>
             <small id="phone-error" hidden></small>
           </div>
+          <div class="registration-field registration-field-wide">
+            <label for="profilePicture">Profile Photo <span>(optional)</span></label>
+            <input id="profilePicture" name="profilePicture" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+            <small class="registration-field-help">JPG, PNG, or WEBP up to 5 MB.</small>
+            <img id="profile-photo-preview" class="registration-photo-preview" alt="Profile photo preview" hidden>
+            <small id="profilePicture-error" hidden></small>
+          </div>
           <div class="registration-field">
             <label for="password">Password</label>
-            <input id="password" name="password" type="password" autocomplete="new-password" required>
+            <div class="registration-password-control">
+              <input id="password" name="password" type="password" autocomplete="new-password" required>
+              <button class="registration-password-toggle" type="button" aria-controls="password" aria-label="Show password" aria-pressed="false">
+                <svg class="registration-password-eye" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.25 12s3.5-7 9.75-7 9.75 7 9.75 7-3.5 7-9.75 7-9.75-7-9.75-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <svg class="registration-password-eye-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.25 12s3.5-7 9.75-7 9.75 7 9.75 7-3.5 7-9.75 7-9.75-7-9.75-7Z"></path><path d="m3 3 18 18"></path></svg>
+              </button>
+            </div>
             <small id="password-error" hidden></small>
           </div>
           <div class="registration-field">
             <label for="confirmPassword">Confirm Password</label>
-            <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required>
+            <div class="registration-password-control">
+              <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required>
+              <button class="registration-password-toggle" type="button" aria-controls="confirmPassword" aria-label="Show confirm password" aria-pressed="false">
+                <svg class="registration-password-eye" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.25 12s3.5-7 9.75-7 9.75 7 9.75 7-3.5 7-9.75 7-9.75-7-9.75-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <svg class="registration-password-eye-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.25 12s3.5-7 9.75-7 9.75 7 9.75 7-3.5 7-9.75 7-9.75-7-9.75-7Z"></path><path d="m3 3 18 18"></path></svg>
+              </button>
+            </div>
             <small id="confirmPassword-error" hidden></small>
           </div>
           <div class="registration-field">
