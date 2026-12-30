@@ -10,8 +10,8 @@
   <link href="../css/style.css" rel="stylesheet">
 </head>
 <body class="registration-page">
+  <header id="nav"></header>
   <main class="registration-shell">
-    <a class="registration-brand" href="../index.html">JobHub<span>.</span></a>
     <section class="registration-choice-card">
       <div class="registration-choice-heading">
         <p>CREATE YOUR ACCOUNT</p>
@@ -26,7 +26,6 @@
           <span class="registration-choice-link">Create student account →</span>
         </a>
         <a class="registration-choice" href="register-employer.html">
-          <span class="registration-choice-icon" aria-hidden="true">▦</span>
           <strong>Company / Employer</strong>
           <small>Post jobs, manage listings, review applications, and find suitable candidates.</small>
           <span class="registration-choice-link">Create employer account →</span>
@@ -35,5 +34,7 @@
       <p class="registration-signin">Already have an account? <a href="login.html">Sign In</a></p>
     </section>
   </main>
+  <script src="../js/api.js"></script>
+  <script>renderNav('../');</script>
 </body>
 </html>

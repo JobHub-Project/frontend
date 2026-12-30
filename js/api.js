@@ -17,6 +17,7 @@ const UI_TRANSLATIONS = {
   'Post a job': 'ប្រកាសការងារ',
   'Sign In': 'ចូលគណនី',
   'Sign in': 'ចូលគណនី',
+  'Company sign up': 'ចុះឈ្មោះក្រុមហ៊ុន',
   'Sign in securely': 'ចូលគណនីដោយសុវត្ថិភាព',
   'Log out': 'ចេញពីគណនី',
   'Menu': 'ម៉ឺនុយ',
@@ -554,10 +555,13 @@ function setupLanguageToggle() {
   select.innerHTML = '<option value="en">English</option><option value="km">Khmer</option>';
   select.value = currentLanguage();
   select.addEventListener('change', () => setLanguage(select.value));
-  const container = document.querySelector('.site-nav-actions')
-    || document.querySelector('#admin-nav .flex.items-center.gap-3');
+  const navInner = document.querySelector('.site-nav-inner');
+  const container = navInner
+    || document.querySelector('#admin-nav .flex.items-center.gap-3')
+    || document.querySelector('.dashboard-top-actions');
   if (container) {
-    container.prepend(select);
+    if (navInner) container.append(select);
+    else container.prepend(select);
   } else {
     select.classList.add('language-toggle-floating');
     document.body.append(select);
@@ -882,10 +886,10 @@ function requireRolePage(role, base = '../') {
 function renderAdminShell(active = 'dashboard') {
   const user = session.user;
   document.getElementById('admin-nav').innerHTML = `
-    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-5 py-3">
-      <a class="flex items-center gap-2 text-xl font-extrabold text-[#123B66] no-underline" href="admin.html"><img class="h-9 w-auto" src="${esc(frontendAsset('img/jobhub-logo.png'))}" alt="JobHub"><span class="text-xs font-semibold text-slate-500">ADMIN</span></a>
+    <div class="admin-topbar flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-5 py-3">
+      <a class="admin-topbar-brand flex items-center gap-2 text-xl font-extrabold text-[#123B66] no-underline" href="admin.html"><img class="admin-topbar-logo h-9 w-auto" src="${esc(frontendAsset('img/jobhub-logo.png'))}" alt="JobHub"><span class="admin-topbar-label text-xs font-semibold text-slate-500">ADMIN</span></a>
       <button id="admin-menu-toggle" class="admin-menu-toggle" type="button" aria-expanded="false" aria-controls="admin-sidebar">Menu</button>
-      <div class="flex items-center gap-3 text-sm"><span>${esc(user?.name || 'Administrator')}</span><button id="admin-logout" class="rounded border border-slate-300 px-3 py-1.5 font-semibold">Log out</button></div>
+      <div class="admin-topbar-actions flex items-center gap-3 text-sm"><span>${esc(user?.name || 'Administrator')}</span><button id="admin-logout" class="rounded border border-slate-300 px-3 py-1.5 font-semibold">Log out</button></div>
     </div>`;
   const items = [
     ['dashboard', 'Overview', 'admin.html'],
@@ -978,7 +982,7 @@ function renderNav(base = '') {
   const sidebar = hasRoleSidebar ? `
     <aside id="account-sidebar" class="account-sidebar">
       <nav aria-label="${u.role === 'employer' ? 'Employer' : 'Student'} navigation">
-        ${sidebarLinks.map(([page, label, href]) => `<a class="${currentPage === page ? 'active' : ''}" ${currentPage === page ? 'aria-current="page"' : ''} href="${base}${href}"><span aria-hidden="true">▦</span>${label}</a>`).join('')}
+        ${sidebarLinks.map(([page, label, href]) => `<a class="${currentPage === page ? 'active' : ''}" ${currentPage === page ? 'aria-current="page"' : ''} href="${base}${href}">${label}</a>`).join('')}
       </nav>
       <button id="sidebar-logout" type="button"><span aria-hidden="true">↪</span>Log Out</button>
     </aside>` : '';

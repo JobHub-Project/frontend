@@ -1,3 +1,5 @@
+renderNav('../');
+
 const form = document.getElementById('student-register-form');
 const feedback = document.getElementById('feedback');
 const submit = document.getElementById('submit');
