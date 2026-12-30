@@ -14,7 +14,6 @@
   <main class="auth-main">
     <section class="auth-card">
       <aside class="auth-intro">
-        <a class="auth-brand" href="../home.html" aria-label="Go to public JobHub homepage"><span aria-hidden="true">▰</span> JobHub.</a>
         <h1>Welcome Back!</h1>
         <p>Sign in to continue your career journey.</p>
         <div class="auth-illustration" aria-hidden="true">
@@ -35,6 +34,38 @@
           <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Password" required>
           <button id="submit" type="submit">Sign In</button>
         </form>
+        <div class="auth-divider"><span>or</span></div>
+        <div id="google-button-container" class="auth-google-container">
+          <button id="google-sign-in" class="auth-google-button" type="button">Continue with Google</button>
+        </div>
+        <p id="google-status" class="auth-google-status" role="status" aria-live="polite"></p>
+        <section id="google-profile-panel" class="auth-google-profile" hidden>
+          <h2>Finish your student profile</h2>
+          <p id="google-identity"></p>
+          <form id="google-profile-form" class="auth-google-profile-form">
+            <label for="google-phone">Phone Number</label>
+            <input id="google-phone" name="phone" type="tel" autocomplete="tel" required>
+            <label for="google-education">Education Level</label>
+            <select id="google-education" name="educationLevel" required>
+              <option value="">Select education level</option>
+              <option>High School</option>
+              <option>Diploma</option>
+              <option>Bachelor's Degree</option>
+              <option>Master's Degree</option>
+              <option>Other</option>
+            </select>
+            <label for="google-school">University / School</label>
+            <input id="google-school" name="school" autocomplete="organization" required>
+            <label for="google-major">Major / Study Field</label>
+            <input id="google-major" name="major" required>
+            <div class="auth-google-consents">
+              <label><input name="termsAccepted" type="checkbox" value="true" required><span>I agree to the Terms of Service.</span></label>
+              <label><input name="privacyAccepted" type="checkbox" value="true" required><span>I agree to the Privacy Policy.</span></label>
+            </div>
+            <button id="google-profile-submit" type="submit">Create Student Account</button>
+            <button id="google-profile-cancel" class="auth-google-cancel" type="button">Cancel</button>
+          </form>
+        </section>
         <p class="auth-signup-note">Don’t have an account? <a href="register.html">Sign Up</a></p>
       </div>
     </section>

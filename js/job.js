@@ -30,7 +30,8 @@ function applyBox(buttonLabel = 'Send application') {
   return `<h2 class="h5">Apply for this job</h2><div id="msg"></div>
     <form id="apply">
       <label class="form-label" for="cv">Link to your CV</label>
-      <input id="cv" name="cv_url" type="url" class="form-control mb-3" placeholder="https://drive.google.com/…" required>
+      <input id="cv" name="cv_url" type="url" class="form-control mb-3" placeholder="https://drive.google.com/…">
+      <p id="cv-file-note" class="form-text">A CV link is optional if you uploaded a CV to your profile.</p>
       <label class="form-label" for="cl">Cover letter (optional)</label>
       <textarea id="cl" name="cover_letter" rows="4" class="form-control mb-3"></textarea>
       <div class="d-grid gap-2"><button class="btn btn-brand">${esc(buttonLabel)}</button>
@@ -38,16 +39,14 @@ function applyBox(buttonLabel = 'Send application') {
     </form>`;
 }
 
-function previewApplyBox() {
-  return applyBox('Apply Job');
-}
-
 function renderJob(j) {
   loadedJob = j;
+  const deadlinePassed = j.deadline && new Date(j.deadline).getTime() < Date.now();
   root.innerHTML = `
     <div class="col-lg-8"><div class="panel">
       ${j.image ? `<img class="mb-4 h-56 w-full rounded object-cover" src="${esc(j.image)}" alt="${esc(localizedLabel('A web developer working at a computer'))}" loading="lazy">` : ''}
       <h1 id="job-title" class="h2">${esc(localizedJobTitle(j.title))}</h1>
+      ${deadlinePassed ? '<p class="alert alert-warning py-2">This job deadline has passed.</p>' : ''}
       <div class="meta mb-3"><span id="job-company">${esc(localizedCompanyName(j.company, j.company_khmer_name))}</span> · <span id="job-location">${esc(j.location || localizedLabel('Location not listed'))}</span> · <span id="job-type">${esc(localizedLabel(String(j.job_type || '').replace(/-/g, ' ')))}</span></div>
       ${j.is_sample ? `<p class="alert alert-info py-2">${esc(localizedLabel('Preview listing only; not a current vacancy.'))}</p>` : ''}
       <div class="d-flex flex-wrap gap-2 mb-3">
@@ -61,8 +60,9 @@ function renderJob(j) {
       ${j.responsibilities ? `<h2 class="h5 mt-4">Responsibilities</h2><p style="white-space:pre-line">${esc(j.responsibilities)}</p>` : ''}
       ${j.requirements ? `<h2 class="h5 mt-4">Requirements</h2><p style="white-space:pre-line">${esc(j.requirements)}</p>` : ''}
       ${j.required_skills ? `<h2 class="h5 mt-4">Required skills</h2><p style="white-space:pre-line">${esc(j.required_skills)}</p>` : ''}
+      ${j.is_sample ? '' : `<div class="mt-4 border-top pt-3"><button id="show-job-report" class="btn btn-sm btn-outline-danger" type="button">Report suspicious job</button><form id="job-report-form" class="mt-3" hidden><div id="report-feedback"></div><label class="form-label" for="job-report-reason">Reason</label><select id="job-report-reason" class="form-select mb-2"><option>Suspicious or misleading</option><option>Expired or duplicate</option><option>Missing or false salary</option><option>Scam or payment request</option></select><label class="form-label" for="job-report-note">Additional details</label><textarea id="job-report-note" class="form-control mb-2" rows="3"></textarea><button class="btn btn-sm btn-danger" type="submit">Submit report</button></form></div>`}
     </div></div>
-    <div class="col-lg-4"><div class="panel">${j.is_sample ? previewApplyBox() : j.status === 'open' ? applyBox() : '<p>This job is closed.</p>'}</div></div>`;
+    <div class="col-lg-4"><div class="panel">${j.is_sample ? '<p class="meta">Sample listing only. Applications cannot be submitted for preview jobs.</p>' : j.status === 'open' ? applyBox() : '<p>This job is closed.</p>'}</div></div>`;
   updateLoadedJobLanguage();
 
   const msg = document.getElementById('msg');
@@ -71,27 +71,15 @@ function renderJob(j) {
   api('/profile').then((profile) => {
     const cv = form.elements.cv_url;
     if (!cv.value && profile.cv_url) cv.value = profile.cv_url;
+    if (profile.cv_file_available) {
+      document.getElementById('cv-file-note').textContent = 'Your uploaded CV will be shared securely with this employer.';
+    }
   }).catch((error) => notice(msg, `Could not load your saved CV: ${error.message}`));
   form.onsubmit = async (e) => {
     e.preventDefault();
     try {
       const formData = Object.fromEntries(new FormData(form));
-      if (loadedJob.is_sample) {
-        savePreviewApplication({
-          id: `preview-${String(id)}-${Date.now()}`,
-          job_id: String(id),
-          title: loadedJob.title,
-          company: loadedJob.company,
-          company_khmer_name: loadedJob.company_khmer_name,
-          status: 'pending',
-          created_at: new Date().toISOString(),
-          cv_url: formData.cv_url,
-          cover_letter: formData.cover_letter,
-          is_preview: true,
-        });
-      } else {
-        await api('/applications/job/' + encodeURIComponent(id), { method: 'POST', body: formData });
-      }
+      await api('/applications/job/' + encodeURIComponent(id), { method: 'POST', body: formData });
       notice(msg, 'Application sent. You can track it from your account.', 'success');
       form.reset();
     } catch (err) { notice(msg, err.message); }
@@ -120,3 +108,31 @@ function renderJob(j) {
 })();
 
 document.addEventListener('jobhub:languagechange', updateLoadedJobLanguage);
+
+root.addEventListener('click', (event) => {
+  if (event.target.id === 'show-job-report') {
+    document.getElementById('job-report-form').hidden = false;
+  }
+});
+
+root.addEventListener('submit', async (event) => {
+  if (event.target.id !== 'job-report-form') return;
+  event.preventDefault();
+  const form = event.target;
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  try {
+    await api(`/reports/jobs/${encodeURIComponent(id)}`, {
+      method: 'POST',
+      body: {
+        reason: document.getElementById('job-report-reason').value,
+        note: document.getElementById('job-report-note').value,
+      },
+    });
+    form.innerHTML = '<p class="alert alert-success py-2 mb-0">Report submitted. Thank you for keeping JobHub safer.</p>';
+  } catch (error) {
+    document.getElementById('report-feedback').innerHTML =
+      `<p class="alert alert-danger py-2">${esc(error.message)}</p>`;
+    button.disabled = false;
+  }
+});

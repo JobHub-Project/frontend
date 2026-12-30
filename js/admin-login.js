@@ -1,4 +1,8 @@
-if (session.user?.role === 'admin' && session.token) location.replace('admin.html');
+if (session.user?.role === 'admin' && session.token) {
+  location.replace('admin.html');
+} else {
+  renderNav('../');
+}
 
 renderNav('../');
 const form = document.getElementById('admin-login');
