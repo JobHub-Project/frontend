@@ -14,7 +14,7 @@ JobHub's responsive, bilingual English/Khmer web interface. It uses HTML, CSS, v
 
 4. Open `http://localhost:5500/`.
 
-Local development uses `http://localhost:5000/api`. In production, frontend requests use the same-origin `/api` path, so configure the web server to reverse-proxy `/api` to the backend. Set the backend `CORS_ORIGINS` to the deployed frontend origin.
+Local development uses `http://localhost:5000/api`. In production, frontend requests use the same-origin `/api` path, so configure the web server to reverse-proxy `/api` to the backend. Set the backend `CORS_ORIGINS` to the deployed frontend origin. The `/api/` proxy must allow request bodies up to at least 6 MB so optional 5 MB registration files can reach the API.
 
 ## Main pages
 

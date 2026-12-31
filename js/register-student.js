@@ -90,6 +90,8 @@ form.addEventListener('submit', async (event) => {
   data.set('role', 'student');
   data.set('termsAccepted', document.getElementById('terms').checked ? 'true' : 'false');
   data.set('privacyAccepted', document.getElementById('privacy').checked ? 'true' : 'false');
+  data.delete('profilePicture');
+  const hasProfilePicture = Boolean(form.elements.profilePicture.files[0]);
   const body = {
     name: data.get('name'),
     email: data.get('email'),
@@ -118,7 +120,11 @@ form.addEventListener('submit', async (event) => {
       feedback.innerHTML = '<p class="registration-feedback registration-feedback-warning">Frontend demo account created. This account is stored only in this browser.</p>';
     }
     session.set(result.token, result.user);
-    if (!feedback.innerHTML) feedback.innerHTML = '<p class="registration-feedback registration-feedback-success">Account created. Redirecting to your dashboard…</p>';
+    if (!feedback.innerHTML) {
+      feedback.innerHTML = hasProfilePicture && !result.token?.startsWith('frontend-demo-')
+        ? '<p class="registration-feedback registration-feedback-warning">Account created, but profile photos are not supported for server accounts yet. The selected photo was not saved.</p>'
+        : '<p class="registration-feedback registration-feedback-success">Account created. Redirecting to your dashboard…</p>';
+    }
     window.setTimeout(() => location.replace('student.html'), 650);
   } catch (error) {
     submit.disabled = false;

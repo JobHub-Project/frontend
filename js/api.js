@@ -1191,7 +1191,13 @@ async function api(path, { method = 'GET', body } = {}) {
     body: body ? (isFormData ? body : JSON.stringify(body)) : undefined,
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.message || 'Something went wrong. Try again.');
+  if (!res.ok) {
+    const message = data?.error?.message || data?.message;
+    const fallback = res.status === 413
+      ? 'Uploaded files must be no larger than 5 MB.'
+      : 'Something went wrong. Try again.';
+    throw new Error(typeof message === 'string' && message.trim() ? message : fallback);
+  }
   return data;
 }
 
