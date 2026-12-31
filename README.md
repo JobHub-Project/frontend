@@ -14,7 +14,7 @@ JobHub's responsive, bilingual English/Khmer web interface. It uses HTML, CSS, v
 
 4. Open `http://localhost:5500/`.
 
-The API base URL is configured at the top of `js/api.js`. Change it to the deployed API origin only when preparing a deployment. The backend CORS `CORS_ORIGINS` value must include the frontend's browser origin.
+Local development uses `http://localhost:5000/api`. In production, frontend requests use the same-origin `/api` path, so configure the web server to reverse-proxy `/api` to the backend. Set the backend `CORS_ORIGINS` to the deployed frontend origin.
 
 ## Main pages
 

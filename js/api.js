@@ -1,4 +1,6 @@
-const API = 'http://localhost:5000/api'; // change when deployed
+const API = ['localhost', '127.0.0.1'].includes(location.hostname)
+  ? 'http://localhost:5000/api'
+  : new URL('/api', location.origin).href;
 const frontendRoot = new URL('../', document.currentScript ? document.currentScript.src : location.href);
 
 function frontendAsset(path) {
