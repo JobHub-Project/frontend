@@ -77,7 +77,11 @@
           <div id="readiness-suggestions" class="mt-4 grid gap-2 text-sm text-slate-600"></div>
         </section>
         <h2 class="mt-5 font-extrabold">CV / Resume</h2>
-        <p class="mt-2 text-sm leading-5 text-slate-500">Add a shareable PDF or DOCX link. You can update it at any time.</p>
+        <p class="mt-2 text-sm leading-5 text-slate-500">Upload a PDF, DOC, or DOCX file (max 5 MB) or add a shareable link.</p>
+        <label class="mb-1 mt-4 block text-sm font-semibold" for="cv-file">Upload CV file</label>
+        <input id="cv-file" class="block w-full text-sm" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+        <button id="upload-cv-file" class="mt-2 rounded border border-slate-300 px-3 py-2 text-sm font-semibold hover:bg-slate-50" type="button">Upload CV</button>
+        <p id="cv-upload-feedback" class="mt-2 text-xs" role="status" aria-live="polite"></p>
         <label class="mb-1 mt-4 block text-sm font-semibold" for="cv_url">CV link</label>
         <input id="cv_url" name="cv_url" type="url" class="h-10 w-full rounded border border-slate-300 px-3" placeholder="https://…">
         <label class="mb-1 mt-4 block text-sm font-semibold" for="portfolio_url">Portfolio link</label>

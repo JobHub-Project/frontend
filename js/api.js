@@ -16,7 +16,6 @@ const UI_TRANSLATIONS = {
   'Companies': 'ក្រុមហ៊ុន',
   'About Us': 'អំពីយើង',
   'Post a Job': 'ប្រកាសការងារ',
-  'Post a job': 'ប្រកាសការងារ',
   'Sign In': 'ចូលគណនី',
   'Sign in': 'ចូលគណនី',
   'Sign in securely': 'ចូលគណនីដោយសុវត្ថិភាព',
@@ -58,7 +57,6 @@ const UI_TRANSLATIONS = {
   'JPG, PNG, or WEBP up to 5 MB.': 'JPG, PNG ឬ WEBP ទំហំមិនលើស ៥ MB។',
   'Choose a JPG, PNG, or WEBP image no larger than 5 MB.': 'ជ្រើសរើសរូបភាព JPG, PNG ឬ WEBP ដែលមានទំហំមិនលើស ៥ MB។',
   'Applicants': 'បេក្ខជន',
-  'Company Profile': 'ព័ត៌មានក្រុមហ៊ុន',
   'Overview': 'ទិដ្ឋភាពទូទៅ',
   'Users': 'អ្នកប្រើប្រាស់',
   'Jobs': 'ការងារ',
@@ -67,7 +65,6 @@ const UI_TRANSLATIONS = {
   'Search companies': 'ស្វែងរកក្រុមហ៊ុន',
   'Search users': 'ស្វែងរកអ្នកប្រើប្រាស់',
   'Search applications': 'ស្វែងរកពាក្យដាក់ការងារ',
-  'Search your jobs': 'ស្វែងរកការងាររបស់អ្នក',
   'Clear all': 'សម្អាតទាំងអស់',
   'Apply Filters': 'អនុវត្តតម្រង',
   'Filters': 'តម្រង',
@@ -110,11 +107,9 @@ const UI_TRANSLATIONS = {
   'Senior': 'កម្រិតជាន់ខ្ពស់',
   'View Details': 'មើលព័ត៌មានលម្អិត',
   'View Company': 'មើលក្រុមហ៊ុន',
-  'View all jobs': 'មើលការងារទាំងអស់',
   'Show recent jobs': 'បង្ហាញការងារថ្មីៗ',
   'View My Jobs': 'មើលការងាររបស់ខ្ញុំ',
   'Create Account': 'បង្កើតគណនី',
-  'Create an account': 'បង្កើតគណនី',
   'Create your account': 'បង្កើតគណនីរបស់អ្នក',
   'Choose an account type': 'ជ្រើសរើសប្រភេទគណនី',
   'Choose how you will use JobHub.': 'ជ្រើសរើសរបៀបប្រើប្រាស់ JobHub។',
@@ -124,10 +119,7 @@ const UI_TRANSLATIONS = {
   'Select': 'ជ្រើសរើស',
   'Join JobHub': 'ចូលរួម JobHub',
   'Full name': 'ឈ្មោះពេញ',
-  'Company name': 'ឈ្មោះក្រុមហ៊ុន',
   'Khmer company name': 'ឈ្មោះក្រុមហ៊ុនជាភាសាខ្មែរ',
-  'Company': 'ក្រុមហ៊ុន',
-  'Company email': 'អ៊ីមែលក្រុមហ៊ុន',
   'Company phone': 'ទូរស័ព្ទក្រុមហ៊ុន',
   'Company location': 'ទីតាំងក្រុមហ៊ុន',
   'Phone number': 'លេខទូរស័ព្ទ',
@@ -144,13 +136,11 @@ const UI_TRANSLATIONS = {
   'Find Your Dream Job Today': 'ស្វែងរកការងារក្នុងក្តីស្រមៃរបស់អ្នកថ្ងៃនេះ',
   'Browse thousands of job listings from top companies around the world. Your next career move starts here.': 'ស្វែងរកការងាររាប់ពាន់ពីក្រុមហ៊ុនល្បីៗ។ ជំហានអាជីពបន្ទាប់របស់អ្នកចាប់ផ្តើមនៅទីនេះ។',
   'Job title, keywords, or company': 'មុខតំណែង ពាក្យគន្លឹះ ឬក្រុមហ៊ុន',
-  'Recent Job Openings': 'ការងារថ្មីៗ',
   'Featured Companies': 'ក្រុមហ៊ុនពិសេស',
   'Explore Companies': 'ស្វែងរកក្រុមហ៊ុន',
   'Meet teams hiring on JobHub and discover where your skills can take you.': 'ស្គាល់ក្រុមហ៊ុនដែលកំពុងជ្រើសរើសនៅ JobHub និងស្វែងរកឱកាសសម្រាប់ជំនាញរបស់អ្នក។',
   'Search companies or industries': 'ស្វែងរកក្រុមហ៊ុន ឬវិស័យ',
   'Connecting talent with opportunity.': 'ភ្ជាប់ទេពកោសល្យទៅកាន់ឱកាស។',
-  'About JobHub': 'អំពី JobHub',
   'Your career journey starts with the right opportunity.': 'ដំណើរអាជីពរបស់អ្នកចាប់ផ្តើមជាមួយឱកាសត្រឹមត្រូវ។',
   'JobHub helps Cambodian students and job seekers find roles, understand their skills, and connect with employers ready to help them grow.': 'JobHub ជួយនិស្សិត និងអ្នកស្វែងរកការងារកម្ពុជា ស្វែងរកមុខតំណែង យល់ដឹងពីជំនាញរបស់ពួកគេ និងភ្ជាប់ជាមួយនិយោជកដែលត្រៀមជួយពួកគេរីកចម្រើន។',
   'Built for Cambodia’s next generation of talent': 'បង្កើតឡើងសម្រាប់ជំនាន់ថ្មីនៃទេពកោសល្យកម្ពុជា',
@@ -166,26 +156,21 @@ const UI_TRANSLATIONS = {
   'Use career tools to assess your readiness, identify skill gaps, and plan your next learning step.': 'ប្រើឧបករណ៍អាជីពដើម្បីមើលសមត្ថភាពរួចរាល់ រកឃើញគម្លាតជំនាញ និងគ្រោងជំហានការរៀនបន្ទាប់។',
   'Connect with employers': 'ភ្ជាប់ជាមួយនិយោជក',
   'Learn about company backgrounds and apply for opportunities that match your goals and interests.': 'ស្វែងយល់អំពីប្រវត្តិក្រុមហ៊ុន និងដាក់ពាក្យសម្រាប់ឱកាសដែលត្រូវនឹងគោលដៅ និងចំណាប់អារម្មណ៍របស់អ្នក។',
-  'Our mission': 'បេសកកម្មរបស់យើង',
   'Make career opportunities clearer, easier to discover, and more meaningful.': 'ធ្វើឱ្យឱកាសអាជីពកាន់តែច្បាស់លាស់ ងាយស្រួលស្វែងរក និងមានអត្ថន័យជាងមុន។',
   'We help Cambodian students and job seekers move from uncertainty to action with practical tools and relevant opportunities.': 'យើងជួយនិស្សិត និងអ្នកស្វែងរកការងារកម្ពុជា ផ្លាស់ប្តូរពីភាពមិនច្បាស់លាស់ទៅជាការធ្វើសកម្មភាព ជាមួយឧបករណ៍ជាក់ស្តែង និងឱកាសពាក់ព័ន្ធ។',
   'Our vision': 'ចក្ខុវិស័យរបស់យើង',
   'Build a trusted bridge between talent and opportunity across Cambodia.': 'បង្កើតស្ពានដែលទុកចិត្តបានរវាងទេពកោសល្យ និងឱកាសទូទាំងកម្ពុជា។',
   'We want every job seeker to feel confident about their next step and every employer to find capable, motivated talent.': 'យើងចង់ឱ្យអ្នកស្វែងរកការងារ គ្រប់គ្នាមានទំនុកចិត្តលើជំហានបន្ទាប់របស់ពួកគេ និងឱ្យនិយោជកគ្រប់គ្នាស្វែងរកទេពកោសល្យដែលមានសមត្ថភាព និងមានឆន្ទៈ។',
-  'Our values': 'គុណតម្លៃរបស់យើង',
   'What guides JobHub': 'អ្វីដែលដឹកនាំ JobHub',
   'Clarity': 'ភាពច្បាស់លាស់',
   'We make career information simple and easy to understand.': 'យើងធ្វើឱ្យព័ត៌មានអាជីពសាមញ្ញ និងងាយយល់។',
   'Opportunity': 'ឱកាស',
   'We believe every learner deserves a fair opportunity to grow.': 'យើងជឿថាអ្នករៀនគ្រប់គ្នាសក្ដិសមទទួលបានឱកាសយុត្តិធម៌ដើម្បីរីកចម្រើន។',
-  'Trust': 'ទំនុកចិត្ត',
   'We aim to create a trusted and respectful experience for everyone.': 'យើងចង់បង្កើតបទពិសោធន៍ដែលទុកចិត្តបាន និងគោរពសម្រាប់មនុស្សគ្រប់គ្នា។',
   'Progress': 'វឌ្ឍនភាព',
   'We encourage practical steps that lead to real career progress.': 'យើងលើកទឹកចិត្តឱ្យធ្វើជំហានជាក់ស្តែងដែលនាំទៅរកវឌ្ឍនភាពអាជីពពិតប្រាកដ។',
   'Start your journey': 'ចាប់ផ្តើមដំណើររបស់អ្នក',
   'Your next opportunity may be closer than you think.': 'ឱកាសបន្ទាប់របស់អ្នកអាចនៅជិតជាងអ្នកគិត។',
-  'Find your next job': 'ស្វែងរកការងារបន្ទាប់របស់អ្នក',
-  'JobHub · Connecting talent with opportunity.': 'JobHub · ភ្ជាប់ទេពកោសល្យទៅកាន់ឱកាស។',
   'Connecting Cambodia’s talent with meaningful opportunities.': 'ភ្ជាប់ទេពកោសល្យនៅកម្ពុជាជាមួយឱកាសដែលមានអត្ថន័យ។',
   'A job board built for Cambodia': 'វេទិកាការងារដែលបង្កើតឡើងសម្រាប់កម្ពុជា',
   'JobHub is a bilingual job board for students, job seekers, and employers in Cambodia. Browse opportunities, learn about companies, save roles, and track applications in one place. Employers can present their organizations and manage candidates through a dedicated portal.': 'JobHub ជាវេទិកាការងារពីរភាសាសម្រាប់និស្សិត អ្នកស្វែងរកការងារ និងនិយោជកនៅកម្ពុជា។ ស្វែងរកឱកាស ស្វែងយល់អំពីក្រុមហ៊ុន រក្សាទុកមុខតំណែង និងតាមដានពាក្យដាក់ការងារនៅកន្លែងតែមួយ។ និយោជកអាចបង្ហាញព័ត៌មានក្រុមហ៊ុន និងគ្រប់គ្រងបេក្ខជនតាមរយៈផ្ទាំងគ្រប់គ្រងផ្ទាល់ខ្លួន។',
@@ -249,17 +234,13 @@ const UI_TRANSLATIONS = {
   'Meet Our Team': 'ជួបជាមួយក្រុមការងាររបស់យើង',
   'The people behind JobHub.': 'មនុស្សនៅពីក្រោយ JobHub។',
   'Portrait of a JobHub team member': 'រូបថតសមាជិកក្រុម JobHub',
-  'Create an account': 'បង្កើតគណនី',
   'Search or post': 'ស្វែងរក ឬប្រកាសការងារ',
   'Apply and review': 'ដាក់ពាក្យ និងពិនិត្យ',
   'Track progress': 'តាមដានវឌ្ឍនភាព',
-  'For job seekers': 'សម្រាប់អ្នកស្វែងរកការងារ',
-  'For employers': 'សម្រាប់និយោជក',
   'About the job': 'អំពីការងារ',
   'Responsibilities': 'ភារកិច្ច',
   'Requirements': 'លក្ខខណ្ឌតម្រូវ',
   'Required skills': 'ជំនាញដែលត្រូវការ',
-  'Salary not listed': 'មិនបានបញ្ជាក់ប្រាក់ខែ',
   'Apply by': 'ផុតកំណត់ដាក់ពាក្យ',
   'Send application': 'ដាក់ពាក្យ',
   'Save job': 'រក្សាទុកការងារ',
@@ -267,7 +248,6 @@ const UI_TRANSLATIONS = {
   'Active': 'សកម្ម',
   'Draft': 'សេចក្តីព្រាង',
   'Closed': 'បិទ',
-  'All': 'ទាំងអស់',
   'Pending': 'កំពុងរង់ចាំ',
   'Accepted': 'បានទទួល',
   'Rejected': 'បានបដិសេធ',
@@ -279,7 +259,6 @@ const UI_TRANSLATIONS = {
   'Applications': 'ពាក្យដាក់ការងារ',
   'Total Applications': 'ពាក្យដាក់ការងារសរុប',
   'Pending Applications': 'ពាក្យកំពុងរង់ចាំ',
-  'Total Job Posts': 'ការប្រកាសការងារសរុប',
   'Open jobs': 'ការងារបើកជ្រើសរើស',
   'Recent registrations': 'ការចុះឈ្មោះថ្មីៗ',
   'Recent jobs': 'ការងារថ្មីៗ',
@@ -298,7 +277,6 @@ const UI_TRANSLATIONS = {
   'Search company or email': 'ស្វែងរកក្រុមហ៊ុន ឬអ៊ីមែល',
   'Search name or email': 'ស្វែងរកឈ្មោះ ឬអ៊ីមែល',
   'All statuses': 'គ្រប់ស្ថានភាព',
-  'All verification states': 'គ្រប់ស្ថានភាពផ្ទៀងផ្ទាត់',
   'All roles': 'គ្រប់តួនាទី',
   'Filter by role': 'តម្រងតាមតួនាទី',
   'Filter by status': 'តម្រងតាមស្ថានភាព',
@@ -310,8 +288,6 @@ const UI_TRANSLATIONS = {
   'Verified': 'បានផ្ទៀងផ្ទាត់',
   'Verification': 'ការផ្ទៀងផ្ទាត់',
   'Company email': 'អ៊ីមែលក្រុមហ៊ុន',
-  'Website': 'គេហទំព័រ',
-  'Industry': 'វិស័យ',
   'Description': 'ការពិពណ៌នា',
   'Job title': 'មុខតំណែង',
   'Job details': 'ព័ត៌មានការងារ',
@@ -319,7 +295,6 @@ const UI_TRANSLATIONS = {
   'Salary maximum': 'ប្រាក់ខែអតិបរមា',
   'Application deadline': 'ថ្ងៃផុតកំណត់ដាក់ពាក្យ',
   'Job description': 'ការពិពណ៌នាការងារ',
-  'Company description': 'ការពិពណ៌នាក្រុមហ៊ុន',
   'Website': 'គេហទំព័រ',
   'Dashboard Overview': 'ទិដ្ឋភាពទូទៅនៃផ្ទាំងគ្រប់គ្រង',
   'Needs attention': 'ត្រូវការការយកចិត្តទុកដាក់',
@@ -332,7 +307,6 @@ const UI_TRANSLATIONS = {
   'No jobs match your search. Try fewer filters or a different keyword.': 'រកមិនឃើញការងារដែលត្រូវនឹងការស្វែងរកទេ។ សូមបន្ថយតម្រង ឬសាកល្បងពាក្យគន្លឹះផ្សេង។',
   'No jobs match your search. Try another keyword or location.': 'រកមិនឃើញការងារដែលត្រូវនឹងការស្វែងរកទេ។ សូមសាកល្បងពាក្យគន្លឹះ ឬទីតាំងផ្សេង។',
   'No open positions right now. Check back soon or browse other jobs.': 'មិនមានមុខតំណែងបើកជ្រើសរើសទេ។ សូមពិនិត្យមើលម្ដងទៀត ឬស្វែងរកការងារផ្សេង។',
-  'No jobs are available right now.': 'មិនមានការងារទំនេរនៅពេលនេះទេ។',
   'No companies match your search. Try another name.': 'រកមិនឃើញក្រុមហ៊ុនដែលត្រូវនឹងការស្វែងរកទេ។ សូមសាកល្បងឈ្មោះផ្សេង។',
   'No companies match your search. Try another name or industry.': 'រកមិនឃើញក្រុមហ៊ុនដែលត្រូវនឹងការស្វែងរកទេ។ សូមសាកល្បងឈ្មោះ ឬវិស័យផ្សេង។',
   'No applications yet. Applied jobs will appear here with their status.': 'មិនទាន់មានពាក្យដាក់ការងារទេ។ ការងារដែលអ្នកបានដាក់ពាក្យនឹងបង្ហាញនៅទីនេះ។',
@@ -350,11 +324,9 @@ const UI_TRANSLATIONS = {
   'Job saved.': 'បានរក្សាទុកការងារហើយ។',
   'Job saved to your list.': 'បានរក្សាទុកការងារក្នុងបញ្ជីរបស់អ្នកហើយ។',
   'Job removed from saved jobs.': 'បានដកការងារចេញពីបញ្ជីរក្សាទុកហើយ។',
-  'Manage the details candidates see on your company page.': 'គ្រប់គ្រងព័ត៌មានដែលបេក្ខជនមើលឃើញនៅលើទំព័រក្រុមហ៊ុនរបស់អ្នក។',
   'Your CV is on file. Keep your profile details up to date.': 'CV របស់អ្នកត្រូវបានរក្សាទុកហើយ។ សូមធ្វើបច្ចុប្បន្នភាពព័ត៌មានប្រវត្តិរូប។',
   'Add your CV and skills to apply faster.': 'បន្ថែម CV និងជំនាញរបស់អ្នក ដើម្បីដាក់ពាក្យបានលឿន។',
   'Browse jobs and save roles for later.': 'ស្វែងរកការងារ ហើយរក្សាទុកមុខតំណែងសម្រាប់ពេលក្រោយ។',
-  'Could not load your saved CV:': 'មិនអាចផ្ទុក CV ដែលបានរក្សាទុករបស់អ្នកបានទេ៖',
   'Application status': 'ស្ថានភាពពាក្យដាក់ការងារ',
   'You have not posted a job yet. Use “Post a job” to start.': 'អ្នកមិនទាន់បានប្រកាសការងារទេ។ ចុច “ប្រកាសការងារ” ដើម្បីចាប់ផ្តើម។',
   'Post a job': 'ប្រកាសការងារ',
@@ -365,7 +337,6 @@ const UI_TRANSLATIONS = {
   'Student accounts are active immediately. Company accounts may be checked by an admin before posting.': 'គណនីសិស្សអាចប្រើបានភ្លាមៗ។ គណនីក្រុមហ៊ុនអាចត្រូវបានអ្នកគ្រប់គ្រងពិនិត្យមុនប្រកាសការងារ។',
   'Manage the details candidates see on your company page.': 'គ្រប់គ្រងព័ត៌មានដែលបេក្ខជនមើលឃើញនៅលើទំព័រក្រុមហ៊ុនរបស់អ្នក។',
   'Recent Job Openings': 'ការងារថ្មីៗ',
-  'Company name': 'ឈ្មោះក្រុមហ៊ុន',
   'Search your jobs': 'ស្វែងរកការងាររបស់អ្នក',
   'Company description': 'ការពិពណ៌នាក្រុមហ៊ុន',
   'Company Profile': 'ព័ត៌មានក្រុមហ៊ុន',
@@ -382,7 +353,6 @@ const UI_TRANSLATIONS = {
   'For employers': 'សម្រាប់និយោជក',
   'Explore': 'ស្វែងយល់',
   'Find jobs': 'ស្វែងរកការងារ',
-  'About JobHub': 'អំពី JobHub',
   'Employer sign in': 'ចូលគណនីនិយោជក',
   'Company verification': 'ការផ្ទៀងផ្ទាត់ក្រុមហ៊ុន',
   'Save': 'រក្សាទុក',
@@ -393,7 +363,6 @@ const UI_TRANSLATIONS = {
   'Apply': 'ដាក់ពាក្យ',
   'View Profile': 'មើលប្រវត្តិរូប',
   'View Applicants': 'មើលបេក្ខជន',
-  'View all jobs': 'មើលការងារទាំងអស់',
   'Job Title': 'មុខតំណែង',
   'Company': 'ក្រុមហ៊ុន',
   'Industry': 'វិស័យ',
@@ -425,7 +394,6 @@ const UI_TRANSLATIONS = {
   'Graphic Design': 'រចនាក្រាហ្វិក',
   'Inventory': 'ស្តុកទំនិញ',
   'Retail Management': 'គ្រប់គ្រងការលក់រាយ',
-  'About JobHub': 'អំពី JobHub',
   'Create an account': 'បង្កើតគណនី',
   'Browse and search jobs without an account.': 'ស្វែងរកការងារដោយមិនចាំបាច់មានគណនី។',
   'Save openings and apply with your CV.': 'រក្សាទុកមុខតំណែង និងដាក់ពាក្យជាមួយ CV របស់អ្នក។',
@@ -439,14 +407,7 @@ const UI_TRANSLATIONS = {
   'State': 'ស្ថានភាព',
   'All jobs': 'ការងារទាំងអស់',
   'No applications match this filter': 'គ្មានពាក្យដាក់ការងារត្រូវនឹងតម្រងនេះទេ',
-  'No saved jobs yet': 'មិនទាន់មានការងារដែលបានរក្សាទុកទេ',
-  'No applicants yet': 'មិនទាន់មានបេក្ខជនទេ',
   'No jobs are available right now.': 'មិនមានការងារទំនេរនៅពេលនេះទេ។',
-  'Loading…': 'កំពុងផ្ទុក…',
-  'Loading': 'កំពុងផ្ទុក',
-  'View public profile': 'មើលប្រវត្តិរូបសាធារណៈ',
-  'Verification status': 'ស្ថានភាពផ្ទៀងផ្ទាត់',
-  'Administrator access': 'សិទ្ធិចូលប្រើរបស់អ្នកគ្រប់គ្រង',
   'Admin accounts are provisioned privately by the system owner.': 'គណនីអ្នកគ្រប់គ្រងត្រូវបានបង្កើតដោយម្ចាស់ប្រព័ន្ធតែប៉ុណ្ណោះ។',
   'JobHub – Find your next opportunity': 'JobHub – ស្វែងរកឱកាសការងារបន្ទាប់របស់អ្នក',
   'Find Jobs – JobHub': 'ស្វែងរកការងារ – JobHub',
@@ -465,7 +426,6 @@ const UI_TRANSLATIONS = {
   'Admin Overview – JobHub': 'ទិដ្ឋភាពទូទៅអ្នកគ្រប់គ្រង – JobHub',
   'Admin sign in – JobHub': 'ចូលគណនីអ្នកគ្រប់គ្រង – JobHub',
   'Change language': 'ប្ដូរភាសា',
-  'Select language': 'ជ្រើសរើសភាសា',
   'Switch to English': 'ប្ដូរទៅភាសាអង់គ្លេស',
   'Switch to Khmer': 'ប្ដូរទៅភាសាខ្មែរ',
   'No applications yet': 'មិនទាន់មានពាក្យដាក់ការងារទេ',
@@ -906,14 +866,14 @@ function companyLogo(name, size = 'h-12 w-12') {
   const logoFile = logoFiles[safeName.trim().toLowerCase()];
   if (logoFile) {
     const imageFit = ['sathapana bank', 'prince bank', 'phillip bank', 'ftb bank', 'smart axiata', 'cellcard', 'metfone', 'khmer beverages', 'royal group', 'amret', 'lucky supermarket', 'amazon cafe', 'kfc'].includes(safeName.trim().toLowerCase()) ? 'object-contain p-1' : 'object-cover';
-    return `<span class="inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white ${size}">
+    return `<span class="inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-white ${size}">
       <img class="h-full w-full ${imageFit}" src="${esc(frontendAsset(`img/${logoFile}`))}" alt="${esc(safeName)} logo" loading="lazy" decoding="async">
     </span>`;
   }
   const colors = companyPalette(safeName);
-  return `<span class="inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl ${size}">
+  return `<span class="inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full ${size}">
     <svg class="h-full w-full" viewBox="0 0 64 64" role="img" aria-label="${esc(safeName)} logo">
-      <rect width="64" height="64" rx="16" fill="${colors.background}"/>
+      <rect width="64" height="64" rx="32" fill="${colors.background}"/>
       <circle cx="50" cy="14" r="13" fill="${colors.accent}" opacity=".72"/>
       <path d="M0 48 24 24l16 16 11-11 13 13v22H0z" fill="${colors.primary}" opacity=".16"/>
       <text x="32" y="40" text-anchor="middle" fill="${colors.primary}" font-family="Arial,sans-serif" font-size="21" font-weight="700">${esc(companyInitials(safeName))}</text>
@@ -1290,7 +1250,14 @@ function salaryCompact(job) {
 }
 
 function notice(el, text, type = 'danger') {
-  el.innerHTML = text ? `<div class="alert alert-${type} py-2 mb-3" role="alert">${esc(text)}</div>` : '';
+  const palette = type === 'success'
+    ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+    : type === 'warning'
+      ? 'border-amber-200 bg-amber-50 text-amber-800'
+      : type === 'info'
+        ? 'border-blue-200 bg-blue-50 text-blue-800'
+        : 'border-red-200 bg-red-50 text-red-800';
+  el.innerHTML = text ? `<div class="mb-3 rounded border ${palette} px-3 py-2 text-sm" role="alert">${esc(text)}</div>` : '';
 }
 
 function requireRolePage(role, base = '../') {
@@ -1417,10 +1384,10 @@ function renderNav(base = '') {
   const sidebarLinks = u?.role === 'student'
     ? [
       ['student.html', 'Dashboard', 'pages/student.html'],
-      ['jobs.html', 'Job Matches', 'index.html#jobs'],
-      ['applications.html', 'Applications', 'index.html#applications'],
+      ['jobs.html', 'Job Matches', 'pages/jobs.html'],
+      ['applications.html', 'Applications', 'pages/applications.html'],
       ['saved.html', 'Saved Jobs', 'pages/saved.html'],
-      ['profile.html', 'Settings', 'index.html#settings'],
+      ['profile.html', 'Settings', 'pages/profile.html'],
     ]
     : roleLinks;
   const brandPath = isPublicPage

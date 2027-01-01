@@ -111,6 +111,8 @@ form.addEventListener('submit', async (event) => {
   data.set('role', 'employer');
   data.set('termsAccepted', document.getElementById('terms').checked ? 'true' : 'false');
   data.set('privacyAccepted', document.getElementById('privacy').checked ? 'true' : 'false');
+  const profilePicture = form.elements.profilePicture.files[0];
+  data.delete('profilePicture');
   const body = {
     name: data.get('contactName'),
     email: data.get('email'),
@@ -133,7 +135,6 @@ form.addEventListener('submit', async (event) => {
       result = await api('/auth/register', { method: 'POST', body: data });
     } catch (error) {
       if (!/failed to fetch|load failed|network/i.test(error.message)) throw error;
-      const profilePicture = form.elements.profilePicture.files[0];
       result = frontendDemoRegister({
         ...body,
         profile_photo_url: profilePicture ? await fileToDataUrl(profilePicture) : '',
@@ -141,6 +142,14 @@ form.addEventListener('submit', async (event) => {
       feedback.innerHTML = '<p class="registration-feedback registration-feedback-warning">Frontend demo account created. This account is stored only in this browser.</p>';
     }
     session.set(result.token, result.user);
+    if (profilePicture && !result.token?.startsWith('frontend-demo-')) {
+      try {
+        const profilePhotoUrl = await uploadProfilePhoto(profilePicture);
+        session.set(result.token, { ...result.user, profile_photo_url: profilePhotoUrl });
+      } catch (photoError) {
+        feedback.innerHTML = `<p class="registration-feedback registration-feedback-warning">Account created, but the profile photo could not be uploaded: ${esc(photoError.message)}</p>`;
+      }
+    }
     if (!feedback.innerHTML) feedback.innerHTML = '<p class="registration-feedback registration-feedback-success">Account created. Redirecting to your dashboard…</p>';
     window.setTimeout(() => location.replace('employer.html'), 650);
   } catch (error) {

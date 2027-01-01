@@ -77,7 +77,7 @@ if (requireRolePage('student')) {
     return `
       <article class="dashboard-job-card">
         <div class="dashboard-job-heading">
-          ${companyLogo(job.company || 'Company', 'h-10 w-10 rounded-xl')}
+          ${companyLogo(job.company || 'Company', 'h-10 w-10 rounded-full')}
           <div class="dashboard-job-title">
             <a href="job.html?id=${encodeURIComponent(job.id)}">${esc(job.title)}</a>
             <p>${esc(job.company || 'Company')} · ${esc(job.location || 'Location not listed')}</p>

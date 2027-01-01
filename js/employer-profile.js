@@ -10,6 +10,23 @@ if (requireRolePage('employer')) {
   const photoFeedback = document.getElementById('profile-photo-feedback');
   const photoPreview = document.getElementById('profile-photo');
   const photoPlaceholder = document.getElementById('profile-photo-placeholder');
+  const logoInput = document.getElementById('company-logo-input');
+  const logoButton = document.getElementById('upload-company-logo');
+  const logoFeedback = document.getElementById('company-logo-feedback');
+  const logoPreview = document.getElementById('company-logo-preview');
+  const logoPlaceholder = document.getElementById('company-logo-placeholder');
+
+  function showCompanyLogo(logoUrl) {
+    if (logoUrl) {
+      logoPreview.src = logoUrl;
+      logoPreview.hidden = false;
+      logoPlaceholder.hidden = true;
+    } else {
+      logoPreview.removeAttribute('src');
+      logoPreview.hidden = true;
+      logoPlaceholder.hidden = false;
+    }
+  }
 
   function showProfilePhoto(photoUrl) {
     if (photoUrl) {
@@ -61,6 +78,43 @@ if (requireRolePage('employer')) {
     }
   });
 
+  logoInput.addEventListener('change', async () => {
+    const file = logoInput.files[0];
+    logoFeedback.textContent = '';
+    if (!file) return;
+    if (!isValidProfilePhoto(file)) {
+      logoFeedback.textContent = 'Choose a JPG, PNG, or WEBP image no larger than 5 MB.';
+      return;
+    }
+    try {
+      showCompanyLogo(await fileToDataUrl(file));
+    } catch (error) {
+      logoFeedback.textContent = error.message;
+    }
+  });
+
+  logoButton.addEventListener('click', async () => {
+    const file = logoInput.files[0];
+    if (!file || !isValidProfilePhoto(file)) {
+      logoFeedback.textContent = 'Choose a JPG, PNG, or WEBP image no larger than 5 MB.';
+      return;
+    }
+    logoButton.disabled = true;
+    logoFeedback.textContent = 'Uploading logo…';
+    try {
+      const body = new FormData();
+      body.append('logo', file);
+      const result = await api('/companies/me/logo', { method: 'POST', body });
+      showCompanyLogo(result.logo_url);
+      logoFeedback.textContent = 'Company logo updated.';
+      logoInput.value = '';
+    } catch (error) {
+      logoFeedback.textContent = error.message;
+    } finally {
+      logoButton.disabled = false;
+    }
+  });
+
   async function loadProfilePhoto() {
     showProfilePhoto(session.user?.profile_photo_url);
     if (session.token?.startsWith('frontend-demo-')) return;
@@ -80,6 +134,7 @@ if (requireRolePage('employer')) {
         if (field.name && company[field.name] !== undefined && company[field.name] !== null) field.value = company[field.name];
       }
       verification.textContent = company.verification_status;
+      showCompanyLogo(company.logo_url);
       reason.textContent = company.verification_reason || (company.verification_status === 'pending'
         ? 'An admin will review your company before you can publish jobs.'
         : '');

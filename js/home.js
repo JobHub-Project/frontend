@@ -45,7 +45,7 @@ function renderJobs() {
         ${job.image ? `<img class="mb-3 h-28 w-full rounded-md object-cover" src="${esc(job.image)}" alt="${esc(localizedLabel('A web developer working at a computer'))}" loading="lazy">` : ''}
         <div class="home-job-card-header">
           <div class="flex min-w-0 items-center gap-3">
-            ${companyLogo(job.company, 'h-10 w-10 rounded-xl')}
+            ${companyLogo(job.company, 'h-10 w-10 rounded-full')}
             <div class="min-w-0">
               <h3 class="truncate text-sm font-extrabold text-slate-800">${esc(localizedJobTitle(job.title))}</h3>
               <p class="mt-0.5 truncate text-xs text-slate-500">${esc(localizedCompanyName(job.company || 'Company', job.company_khmer_name))}</p>
@@ -82,7 +82,7 @@ function renderPartnerCompanies() {
     <a class="partner-company-card" href="pages/company.html?name=${encodeURIComponent(company.name)}">
       ${companyArtwork(company.name, company.industry, 'partner-company-cover')}
       <div class="partner-company-info">
-        ${companyLogo(company.name, 'h-10 w-10 rounded-xl')}
+        ${companyLogo(company.name, 'h-10 w-10 rounded-full')}
         <div>
           <strong>${esc(localizedCompanyName(company.name, company.khmer_name))}</strong>
           <span>${esc(localizedLabel(company.industry || 'Company'))}</span>

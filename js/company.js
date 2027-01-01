@@ -27,7 +27,7 @@ function renderCompanyProfile() {
       ${companyArtwork(name, company?.industry, 'h-36 sm:h-48')}
       <div class="relative z-10 p-6">
         <div class="-mt-14 mb-3">
-          ${companyLogo(name, 'h-20 w-20 rounded-2xl border-4 border-white shadow-sm')}
+          ${companyLogo(name, 'h-20 w-20 rounded-full border-4 border-white shadow-sm')}
         </div>
         <h1 class="text-2xl font-extrabold">${esc(displayName)}</h1>
         <p class="mt-1 text-sm text-slate-500">${esc(details)}</p>

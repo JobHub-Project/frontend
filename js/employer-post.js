@@ -55,6 +55,7 @@ if (requireRolePage('employer')) {
     }
     try {
       let result;
+      let usedDemoFallback = false;
       try {
         result = await api(id ? `/jobs/${encodeURIComponent(id)}` : '/jobs', {
           method: id ? 'PUT' : 'POST',
@@ -62,6 +63,7 @@ if (requireRolePage('employer')) {
         });
       } catch (error) {
         if (!/failed to fetch|load failed|network/i.test(error.message)) throw error;
+        usedDemoFallback = true;
         const key = 'jh_frontend_demo_jobs';
         let jobs = [];
         try { jobs = JSON.parse(localStorage.getItem(key)) || []; } catch { jobs = []; }
@@ -75,10 +77,16 @@ if (requireRolePage('employer')) {
         if (!id && status === 'open') createFrontendDemoJobNotifications(result);
       }
       const message = status === 'draft'
-        ? 'Draft saved in this browser. Finish it later from My Jobs.'
+        ? usedDemoFallback
+          ? 'Draft saved in this browser. Finish it later from My Jobs.'
+          : 'Draft saved. Finish it later from My Jobs.'
         : result.status === 'draft'
           ? 'Job saved as a draft until your company is verified.'
-          : id ? 'Job updated.' : 'Job published in frontend demo mode.';
+          : id
+            ? 'Job updated.'
+            : usedDemoFallback
+              ? 'Job published in frontend demo mode.'
+              : 'Job published.';
       feedback.innerHTML = `<p class="rounded border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800" role="status">${esc(message)} <a class="font-bold underline" href="employer-jobs.html">View My Jobs</a></p>`;
       if (!id && status === 'draft') form.reset();
     } catch (error) {

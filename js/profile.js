@@ -9,6 +9,10 @@ if (requireRolePage('student')) {
   const photoFeedback = document.getElementById('profile-photo-feedback');
   const photoPreview = document.getElementById('profile-photo');
   const photoPlaceholder = document.getElementById('profile-photo-placeholder');
+  const cvFileInput = document.getElementById('cv-file');
+  const cvUploadButton = document.getElementById('upload-cv-file');
+  const cvUploadFeedback = document.getElementById('cv-upload-feedback');
+  let hasUploadedCv = false;
   const profileFields = [
     'name', 'phone', 'location', 'school', 'major', 'graduation_year', 'bio',
     'portfolio_url', 'cv_url', 'education', 'skills', 'experience',
@@ -64,6 +68,33 @@ if (requireRolePage('student')) {
     }
   });
 
+  cvUploadButton.addEventListener('click', async () => {
+    const file = cvFileInput.files[0];
+    if (!file || file.size > 5 * 1024 * 1024 || !/\.(pdf|doc|docx)$/i.test(file.name)) {
+      cvUploadFeedback.className = 'mt-2 text-xs text-red-700';
+      cvUploadFeedback.textContent = 'Choose a PDF, DOC, or DOCX file no larger than 5 MB.';
+      return;
+    }
+    cvUploadButton.disabled = true;
+    cvUploadFeedback.className = 'mt-2 text-xs text-slate-600';
+    cvUploadFeedback.textContent = 'Uploading CV…';
+    try {
+      const body = new FormData();
+      body.append('cv', file);
+      const result = await api('/profile/cv', { method: 'POST', body });
+      hasUploadedCv = true;
+      cvUploadFeedback.className = 'mt-2 text-xs text-emerald-700';
+      cvUploadFeedback.textContent = `Uploaded: ${result.cv_file_name}`;
+      cvState.textContent = 'CV file uploaded and saved to your profile.';
+      cvFileInput.value = '';
+    } catch (error) {
+      cvUploadFeedback.className = 'mt-2 text-xs text-red-700';
+      cvUploadFeedback.textContent = error.message;
+    } finally {
+      cvUploadButton.disabled = false;
+    }
+  });
+
   function updateCompletion() {
     const completed = profileFields.filter((name) => String(form.elements[name].value || '').trim()).length;
     const percent = Math.round(completed / profileFields.length * 100);
@@ -103,7 +134,10 @@ if (requireRolePage('student')) {
         form.elements[field].value = profile[field] ?? '';
       }
       showProfilePhoto(profile.profile_photo_url);
-      cvState.textContent = profile.cv_url ? 'CV link saved to your profile.' : 'No CV link saved yet.';
+      hasUploadedCv = Boolean(profile.cv_file_available);
+      cvState.textContent = hasUploadedCv
+        ? 'CV file uploaded and saved to your profile.'
+        : profile.cv_url ? 'CV link saved to your profile.' : 'No CV uploaded or linked yet.';
       session.set(session.token, {
         ...session.user,
         name: profile.name,
@@ -124,7 +158,9 @@ if (requireRolePage('student')) {
     try {
       await api('/profile', { method: 'PUT', body: values });
       session.set(session.token, { ...session.user, name: values.name });
-      cvState.textContent = values.cv_url ? 'CV link saved to your profile.' : 'No CV link saved yet.';
+      cvState.textContent = hasUploadedCv
+        ? 'CV file uploaded and saved to your profile.'
+        : values.cv_url ? 'CV link saved to your profile.' : 'No CV uploaded or linked yet.';
       updateReadiness();
       feedback.innerHTML = '<p class="rounded border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800" role="status">Profile updated.</p>';
       renderNav('../');

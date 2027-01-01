@@ -88,7 +88,7 @@ function render() {
   list.innerHTML = visible.length ? visible.map((job) => `
     <article class="job-result">
       <div class="job-result-main">
-        ${companyLogo(job.company, 'h-10 w-10 rounded-xl')}
+        ${companyLogo(job.company, 'h-10 w-10 rounded-full')}
         <div class="job-result-copy">
           <a class="job-result-title" href="job.html?id=${encodeURIComponent(job.id)}">${esc(localizedJobTitle(job.title))}</a>
           <a class="job-result-company" href="company.html?name=${encodeURIComponent(job.company || '')}">${esc(localizedCompanyName(job.company || 'Company', job.company_khmer_name))}</a>

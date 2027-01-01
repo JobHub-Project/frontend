@@ -34,7 +34,7 @@ function renderCompanies() {
       ${companyArtwork(company.name, company.industry, 'company-directory-cover')}
       <div class="company-directory-info">
         <div class="company-directory-heading">
-          ${companyLogo(company.name, 'h-11 w-11 rounded-xl')}
+          ${companyLogo(company.name, 'h-11 w-11 rounded-full')}
           <h3>${esc(localizedCompanyName(company.name, company.khmer_name))}</h3>
         </div>
         <p>${esc(localizedLabel(company.industry || 'Company'))}${company.location ? ` · ${esc(localizedLabel(company.location))}` : ''}</p>
