@@ -151,6 +151,41 @@ const UI_TRANSLATIONS = {
   'Search companies or industries': 'ស្វែងរកក្រុមហ៊ុន ឬវិស័យ',
   'Connecting talent with opportunity.': 'ភ្ជាប់ទេពកោសល្យទៅកាន់ឱកាស។',
   'About JobHub': 'អំពី JobHub',
+  'Your career journey starts with the right opportunity.': 'ដំណើរអាជីពរបស់អ្នកចាប់ផ្តើមជាមួយឱកាសត្រឹមត្រូវ។',
+  'JobHub helps Cambodian students and job seekers find roles, understand their skills, and connect with employers ready to help them grow.': 'JobHub ជួយនិស្សិត និងអ្នកស្វែងរកការងារកម្ពុជា ស្វែងរកមុខតំណែង យល់ដឹងពីជំនាញរបស់ពួកគេ និងភ្ជាប់ជាមួយនិយោជកដែលត្រៀមជួយពួកគេរីកចម្រើន។',
+  'Built for Cambodia’s next generation of talent': 'បង្កើតឡើងសម្រាប់ជំនាន់ថ្មីនៃទេពកោសល្យកម្ពុជា',
+  'Why JobHub exists': 'ហេតុអ្វី JobHub មាន',
+  'Make career opportunities easier to discover and understand.': 'ធ្វើឱ្យឱកាសអាជីពកាន់តែងាយស្វែងរក និងយល់ដឹង។',
+  'Job searching can feel overwhelming, especially when you are starting your career. JobHub brings opportunities, career tools, and employer information into one clear place.': 'ការស្វែងរកការងារអាចបង្កើតអារម្មណ៍ធ្ងន់ធ្ងរ ជាពិសេសនៅពេលអ្នកចាប់ផ្តើមអាជីពរបស់អ្នក។ JobHub ប្រមូលឱកាស ឧបករណ៍អាជីព និងព័ត៌មាននិយោជកទៅក្នុងកន្លែងតែមួយដែលច្បាស់លាស់។',
+  'We created this platform for Cambodian students and job seekers who want to understand roles, build their readiness, and take practical steps toward a better career.': 'យើងបានបង្កើតវេទិកានេះសម្រាប់និស្សិត និងអ្នកស្វែងរកការងារកម្ពុជា ដែលចង់ស្វែងយល់អំពីមុខតំណែង បង្កើនសមត្ថភាពរួចរាល់ និងធ្វើជំហានជាក់ស្តែងឆ្ពោះទៅកាន់អាជីពដែលល្អប្រសើរ។',
+  'What we focus on': 'អ្វីដែលយើងផ្តោតលើ',
+  'A simpler path from learning to work.': 'ផ្លូវងាយស្រួលជាងពីការរៀនទៅការងារ។',
+  'Discover opportunities': 'ស្វែងរកឱកាស',
+  'Explore jobs and internships from employers across Cambodia in a clear, easy-to-browse experience.': 'ស្វែងរកការងារ និងកម្មសិក្សាពីនិយោជកទូទាំងកម្ពុជា ក្នុងបទពិសោធន៍ដែលច្បាស់លាស់ និងងាយស្វែងរក។',
+  'Understand your skills': 'យល់ដឹងពីជំនាញរបស់អ្នក',
+  'Use career tools to assess your readiness, identify skill gaps, and plan your next learning step.': 'ប្រើឧបករណ៍អាជីពដើម្បីមើលសមត្ថភាពរួចរាល់ រកឃើញគម្លាតជំនាញ និងគ្រោងជំហានការរៀនបន្ទាប់។',
+  'Connect with employers': 'ភ្ជាប់ជាមួយនិយោជក',
+  'Learn about company backgrounds and apply for opportunities that match your goals and interests.': 'ស្វែងយល់អំពីប្រវត្តិក្រុមហ៊ុន និងដាក់ពាក្យសម្រាប់ឱកាសដែលត្រូវនឹងគោលដៅ និងចំណាប់អារម្មណ៍របស់អ្នក។',
+  'Our mission': 'បេសកកម្មរបស់យើង',
+  'Make career opportunities clearer, easier to discover, and more meaningful.': 'ធ្វើឱ្យឱកាសអាជីពកាន់តែច្បាស់លាស់ ងាយស្រួលស្វែងរក និងមានអត្ថន័យជាងមុន។',
+  'We help Cambodian students and job seekers move from uncertainty to action with practical tools and relevant opportunities.': 'យើងជួយនិស្សិត និងអ្នកស្វែងរកការងារកម្ពុជា ផ្លាស់ប្តូរពីភាពមិនច្បាស់លាស់ទៅជាការធ្វើសកម្មភាព ជាមួយឧបករណ៍ជាក់ស្តែង និងឱកាសពាក់ព័ន្ធ។',
+  'Our vision': 'ចក្ខុវិស័យរបស់យើង',
+  'Build a trusted bridge between talent and opportunity across Cambodia.': 'បង្កើតស្ពានដែលទុកចិត្តបានរវាងទេពកោសល្យ និងឱកាសទូទាំងកម្ពុជា។',
+  'We want every job seeker to feel confident about their next step and every employer to find capable, motivated talent.': 'យើងចង់ឱ្យអ្នកស្វែងរកការងារ គ្រប់គ្នាមានទំនុកចិត្តលើជំហានបន្ទាប់របស់ពួកគេ និងឱ្យនិយោជកគ្រប់គ្នាស្វែងរកទេពកោសល្យដែលមានសមត្ថភាព និងមានឆន្ទៈ។',
+  'Our values': 'គុណតម្លៃរបស់យើង',
+  'What guides JobHub': 'អ្វីដែលដឹកនាំ JobHub',
+  'Clarity': 'ភាពច្បាស់លាស់',
+  'We make career information simple and easy to understand.': 'យើងធ្វើឱ្យព័ត៌មានអាជីពសាមញ្ញ និងងាយយល់។',
+  'Opportunity': 'ឱកាស',
+  'We believe every learner deserves a fair opportunity to grow.': 'យើងជឿថាអ្នករៀនគ្រប់គ្នាសក្ដិសមទទួលបានឱកាសយុត្តិធម៌ដើម្បីរីកចម្រើន។',
+  'Trust': 'ទំនុកចិត្ត',
+  'We aim to create a trusted and respectful experience for everyone.': 'យើងចង់បង្កើតបទពិសោធន៍ដែលទុកចិត្តបាន និងគោរពសម្រាប់មនុស្សគ្រប់គ្នា។',
+  'Progress': 'វឌ្ឍនភាព',
+  'We encourage practical steps that lead to real career progress.': 'យើងលើកទឹកចិត្តឱ្យធ្វើជំហានជាក់ស្តែងដែលនាំទៅរកវឌ្ឍនភាពអាជីពពិតប្រាកដ។',
+  'Start your journey': 'ចាប់ផ្តើមដំណើររបស់អ្នក',
+  'Your next opportunity may be closer than you think.': 'ឱកាសបន្ទាប់របស់អ្នកអាចនៅជិតជាងអ្នកគិត។',
+  'Find your next job': 'ស្វែងរកការងារបន្ទាប់របស់អ្នក',
+  'JobHub · Connecting talent with opportunity.': 'JobHub · ភ្ជាប់ទេពកោសល្យទៅកាន់ឱកាស។',
   'Connecting Cambodia’s talent with meaningful opportunities.': 'ភ្ជាប់ទេពកោសល្យនៅកម្ពុជាជាមួយឱកាសដែលមានអត្ថន័យ។',
   'A job board built for Cambodia': 'វេទិកាការងារដែលបង្កើតឡើងសម្រាប់កម្ពុជា',
   'JobHub is a bilingual job board for students, job seekers, and employers in Cambodia. Browse opportunities, learn about companies, save roles, and track applications in one place. Employers can present their organizations and manage candidates through a dedicated portal.': 'JobHub ជាវេទិកាការងារពីរភាសាសម្រាប់និស្សិត អ្នកស្វែងរកការងារ និងនិយោជកនៅកម្ពុជា។ ស្វែងរកឱកាស ស្វែងយល់អំពីក្រុមហ៊ុន រក្សាទុកមុខតំណែង និងតាមដានពាក្យដាក់ការងារនៅកន្លែងតែមួយ។ និយោជកអាចបង្ហាញព័ត៌មានក្រុមហ៊ុន និងគ្រប់គ្រងបេក្ខជនតាមរយៈផ្ទាំងគ្រប់គ្រងផ្ទាល់ខ្លួន។',
@@ -1395,7 +1430,7 @@ function renderNav(base = '') {
   const links = u
     ? hasRoleSidebar
       ? `<a class="nav-account" href="${base}pages/${u.role === 'employer' ? 'employer-profile.html' : 'profile.html'}" aria-label="Account settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg></a>`
-      : `${isStudentDashboard ? '' : `<span class="nav-user">${esc(u.name)}</span>`}<button id="logout" class="nav-sign-in">Log out</button>`
+      : `${isStudentDashboard || u.name === 'Chan Sokleab' ? '' : `<span class="nav-user">${esc(u.name)}</span>`}<button id="logout" class="nav-sign-in">Log out</button>`
     : `<a class="nav-sign-in" href="${base}pages/login.html">Sign in</a><a class="nav-post-job" href="${base}pages/register.html">Create account</a>`;
   const studentNotifications = hasStudentNotifications ? `
     <div class="student-notifications">
