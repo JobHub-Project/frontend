@@ -32,7 +32,7 @@ if (requireRolePage('admin')) {
         ? dashboard.registrations.map((user) => `
           <div class="flex items-center justify-between gap-3 py-3">
             <div class="min-w-0">
-              <p class="truncate text-sm font-bold">${esc(user.name)}</p>
+              <p class="truncate text-sm font-bold">${userText(user.name)}</p>
               <p class="text-xs text-slate-500">
                 ${esc(user.role)} · ${esc(new Date(user.created_at).toLocaleDateString())}
               </p>
@@ -50,10 +50,10 @@ if (requireRolePage('admin')) {
           <div class="flex items-center justify-between gap-3 py-3">
             <div class="min-w-0">
               <p class="truncate text-sm font-bold">
-                ${esc(localizedJobTitle(job.title))}
+                ${userText(localizedJobTitle(job.title))}
               </p>
               <p class="text-xs text-slate-500">
-                ${esc(job.company)} · ${esc(new Date(job.created_at).toLocaleDateString())}
+                ${userText(job.company)} · ${esc(new Date(job.created_at).toLocaleDateString())}
               </p>
             </div>
             <span class="rounded-full border border-slate-300 px-2 py-1 text-xs">

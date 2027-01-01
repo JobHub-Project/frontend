@@ -10,13 +10,13 @@ function updateLoadedJobLanguage() {
   const companyName = document.getElementById('job-company');
   if (companyName) companyName.textContent = localizedCompanyName(loadedJob.company, loadedJob.company_khmer_name);
   document.getElementById('job-location').textContent = loadedJob.location || localizedLabel('Location not listed');
-  document.getElementById('job-type').textContent = localizedLabel(String(loadedJob.job_type || '').replace(/-/g, ' '));
+  document.getElementById('job-type').textContent = displayJobType(loadedJob.job_type);
   const category = document.getElementById('job-category');
   if (category) category.textContent = localizedCategory(loadedJob.category);
   const arrangement = document.getElementById('job-arrangement');
-  if (arrangement) arrangement.textContent = localizedLabel(loadedJob.work_arrangement);
+  if (arrangement) arrangement.textContent = loadedJob.work_arrangement;
   const experience = document.getElementById('job-experience');
-  if (experience) experience.textContent = localizedLabel(loadedJob.experience_level);
+  if (experience) experience.textContent = loadedJob.experience_level;
   document.getElementById('job-salary').innerHTML = `<strong>${esc(salary(loadedJob))}</strong>${loadedJob.deadline ? ` · ${esc(localizedLabel('Apply by'))} ${esc(String(loadedJob.deadline).slice(0, 10))}` : ''}`;
   const salaryNote = document.getElementById('job-salary-note');
   if (salaryNote) salaryNote.textContent = localizedSalaryNote(loadedJob);
@@ -54,21 +54,21 @@ function renderJob(j) {
   root.innerHTML = `
     <div class="lg:col-span-8"><div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
       ${j.image ? `<img class="mb-4 h-56 w-full rounded-lg object-cover" src="${esc(j.image)}" alt="${esc(localizedLabel('A web developer working at a computer'))}" loading="lazy">` : ''}
-      <h1 id="job-title" class="text-2xl font-extrabold text-slate-900 sm:text-3xl">${esc(localizedJobTitle(j.title))}</h1>
+      <h1 id="job-title" translate="no" class="text-2xl font-extrabold text-slate-900 sm:text-3xl">${esc(localizedJobTitle(j.title))}</h1>
       ${deadlinePassed ? '<p class="mt-3 rounded border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">This job deadline has passed.</p>' : ''}
-      <div class="mt-2 mb-3 text-sm text-slate-500"><span id="job-company">${esc(localizedCompanyName(j.company, j.company_khmer_name))}</span> · <span id="job-location">${esc(j.location || localizedLabel('Location not listed'))}</span> · <span id="job-type">${esc(localizedLabel(String(j.job_type || '').replace(/-/g, ' ')))}</span></div>
+      <div class="mt-2 mb-3 text-sm text-slate-500"><span id="job-company" translate="no">${esc(localizedCompanyName(j.company, j.company_khmer_name))}</span> · <span id="job-location" translate="no">${esc(j.location || 'Location not listed')}</span> · <span id="job-type" translate="no">${esc(displayJobType(j.job_type))}</span></div>
       ${j.is_sample ? `<p class="mb-3 rounded border border-blue-200 bg-blue-50 p-3 text-sm text-blue-800">${esc(localizedLabel('Preview listing only; not a current vacancy.'))}</p>` : ''}
       <div class="mb-4 flex flex-wrap gap-2">
-        ${j.category ? `<span id="job-category" class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">${esc(localizedCategory(j.category))}</span>` : ''}
-        ${j.work_arrangement ? `<span id="job-arrangement" class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">${esc(localizedLabel(j.work_arrangement))}</span>` : ''}
-        ${j.experience_level ? `<span id="job-experience" class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">${esc(localizedLabel(j.experience_level))}</span>` : ''}
+        ${j.category ? `<span id="job-category" translate="no" class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">${esc(localizedCategory(j.category))}</span>` : ''}
+        ${j.work_arrangement ? `<span id="job-arrangement" translate="no" class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">${esc(j.work_arrangement)}</span>` : ''}
+        ${j.experience_level ? `<span id="job-experience" translate="no" class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">${esc(j.experience_level)}</span>` : ''}
       </div>
       <p id="job-salary" class="text-slate-800"><strong>${esc(salary(j))}</strong>${j.deadline ? ` · ${esc(localizedLabel('Apply by'))} ${esc(String(j.deadline).slice(0, 10))}` : ''}</p>
-      ${localizedSalaryNote(j) ? `<p id="job-salary-note" class="mt-1 text-sm text-slate-500">${esc(localizedSalaryNote(j))}</p>` : ''}
-      <h2 class="mt-6 mb-2 text-lg font-extrabold">About the job</h2><p id="job-description" class="whitespace-pre-line text-sm leading-6 text-slate-700">${esc(localizedJobDescription(j))}</p>
-      ${j.responsibilities ? `<h2 class="mt-6 mb-2 text-lg font-extrabold">Responsibilities</h2><p class="whitespace-pre-line text-sm leading-6 text-slate-700">${esc(j.responsibilities)}</p>` : ''}
-      ${j.requirements ? `<h2 class="mt-6 mb-2 text-lg font-extrabold">Requirements</h2><p class="whitespace-pre-line text-sm leading-6 text-slate-700">${esc(j.requirements)}</p>` : ''}
-      ${j.required_skills ? `<h2 class="mt-6 mb-2 text-lg font-extrabold">Required skills</h2><p class="whitespace-pre-line text-sm leading-6 text-slate-700">${esc(j.required_skills)}</p>` : ''}
+      ${localizedSalaryNote(j) ? `<p id="job-salary-note" translate="no" class="mt-1 text-sm text-slate-500">${esc(localizedSalaryNote(j))}</p>` : ''}
+      <h2 class="mt-6 mb-2 text-lg font-extrabold">About the job</h2><p id="job-description" translate="no" class="whitespace-pre-line text-sm leading-6 text-slate-700">${esc(localizedJobDescription(j))}</p>
+      ${j.responsibilities ? `<h2 class="mt-6 mb-2 text-lg font-extrabold">Responsibilities</h2><p translate="no" class="whitespace-pre-line text-sm leading-6 text-slate-700">${esc(j.responsibilities)}</p>` : ''}
+      ${j.requirements ? `<h2 class="mt-6 mb-2 text-lg font-extrabold">Requirements</h2><p translate="no" class="whitespace-pre-line text-sm leading-6 text-slate-700">${esc(j.requirements)}</p>` : ''}
+      ${j.required_skills ? `<h2 class="mt-6 mb-2 text-lg font-extrabold">Required skills</h2><p translate="no" class="whitespace-pre-line text-sm leading-6 text-slate-700">${esc(j.required_skills)}</p>` : ''}
       ${j.is_sample ? '' : `<div class="mt-6 border-t border-slate-200 pt-4"><button id="show-job-report" class="rounded border border-red-300 px-3 py-1.5 text-xs font-bold text-red-700 hover:bg-red-50" type="button">Report suspicious job</button><form id="job-report-form" class="mt-3 grid gap-2" hidden><div id="report-feedback"></div><label class="text-sm font-semibold" for="job-report-reason">Reason</label><select id="job-report-reason" class="h-10 rounded border border-slate-300 bg-white px-3 text-sm"><option>Suspicious or misleading</option><option>Expired or duplicate</option><option>Missing or false salary</option><option>Scam or payment request</option></select><label class="text-sm font-semibold" for="job-report-note">Additional details</label><textarea id="job-report-note" class="rounded border border-slate-300 p-3 text-sm" rows="3"></textarea><button class="w-fit rounded bg-red-600 px-4 py-2 text-xs font-bold text-white hover:bg-red-700" type="submit">Submit report</button></form></div>`}
     </div></div>
     <div class="lg:col-span-4"><div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">${j.is_sample ? '<p class="text-sm text-slate-500">Sample listing only. Applications cannot be submitted for preview jobs.</p>' : j.status === 'open' ? applyBox() : '<p class="text-sm text-slate-600">This job is closed.</p>'}</div></div>`;

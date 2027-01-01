@@ -39,11 +39,11 @@ if (!currentUser || !['student', 'employer'].includes(currentUser.role)) {
         : '';
       return `<a class="block px-4 py-3 text-sm no-underline ${isActive ? 'bg-blue-50' : 'hover:bg-slate-50'}" href="messages.html?application_id=${encodeURIComponent(thread.application_id)}">
         <div class="flex items-center justify-between gap-2">
-          <strong class="truncate text-slate-900">${esc(localizedJobTitle(thread.job_title))}</strong>
+          <strong class="truncate text-slate-900">${userText(localizedJobTitle(thread.job_title))}</strong>
           <span class="shrink-0 text-[11px] text-slate-400">${esc(time)}</span>
         </div>
-        <p class="mt-0.5 truncate text-xs text-slate-600">${esc(thread.other_participant)} · ${esc(localizedCompanyName(thread.company))}</p>
-        <p class="mt-1 truncate text-xs text-slate-500">${esc(preview)}</p>
+        <p class="mt-0.5 truncate text-xs text-slate-600">${userText(thread.other_participant)} · ${userText(localizedCompanyName(thread.company))}</p>
+        <p class="mt-1 truncate text-xs text-slate-500">${userText(preview)}</p>
       </a>`;
     }).join('');
   }
@@ -57,8 +57,8 @@ if (!currentUser || !['student', 'employer'].includes(currentUser.role)) {
     messageList.innerHTML = messages.length ? messages.map((message) => {
       const mine = String(message.sender_id) === String(currentUser.id);
       return `<li class="max-w-[90%] rounded-lg ${mine ? 'self-end bg-blue-50' : 'self-start bg-slate-100'} px-4 py-3">
-        <p class="text-xs font-bold text-slate-600">${esc(mine ? 'You' : message.sender_name)}</p>
-        <p class="mt-1 whitespace-pre-wrap break-words text-sm text-slate-800">${esc(message.content)}</p>
+        <p class="text-xs font-bold text-slate-600">${mine ? esc('You') : userText(message.sender_name)}</p>
+        <p class="mt-1 whitespace-pre-wrap break-words text-sm text-slate-800">${userText(message.content)}</p>
         <time class="mt-2 block text-right text-[11px] text-slate-500">${esc(new Date(message.created_at).toLocaleString())}</time>
       </li>`;
     }).join('') : '<li class="m-auto text-center text-sm text-slate-500">No messages yet. Send a message to start the conversation.</li>';
@@ -92,8 +92,8 @@ if (!currentUser || !['student', 'employer'].includes(currentUser.role)) {
     sendButton.disabled = false;
     try {
       const result = await api(`/messages?application_id=${encodeURIComponent(applicationId)}`);
-      document.getElementById('conversation-title').textContent = localizedJobTitle(result.application.job_title);
-      document.getElementById('conversation-meta').textContent = `${result.application.other_participant} · ${localizedCompanyName(result.application.company)} · ${result.application.status}`;
+      document.getElementById('conversation-title').innerHTML = userText(localizedJobTitle(result.application.job_title));
+      document.getElementById('conversation-meta').innerHTML = `${userText(result.application.other_participant)} · ${userText(localizedCompanyName(result.application.company))} · ${esc(result.application.status)}`;
       renderMessages(result.messages, forceScroll);
       showFeedback('', false);
     } catch (error) {

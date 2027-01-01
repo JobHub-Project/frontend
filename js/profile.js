@@ -84,7 +84,7 @@ if (requireRolePage('student')) {
       const result = await api('/profile/cv', { method: 'POST', body });
       hasUploadedCv = true;
       cvUploadFeedback.className = 'mt-2 text-xs text-emerald-700';
-      cvUploadFeedback.textContent = `Uploaded: ${result.cv_file_name}`;
+      cvUploadFeedback.innerHTML = `Uploaded: ${userText(result.cv_file_name)}`;
       cvState.textContent = 'CV file uploaded and saved to your profile.';
       cvFileInput.value = '';
     } catch (error) {

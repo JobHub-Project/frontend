@@ -10,6 +10,10 @@ function frontendAsset(path) {
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+function userText(value) {
+  return `<span translate="no">${esc(value)}</span>`;
+}
+
 document.addEventListener('click', (event) => {
   const toggle = event.target.closest('.registration-password-toggle');
   if (!toggle) return;
@@ -370,6 +374,7 @@ const UI_TRANSLATIONS = {
   'Employer sign in': 'ចូលគណនីនិយោជក',
   'Company verification': 'ការផ្ទៀងផ្ទាត់ក្រុមហ៊ុន',
   'Save': 'រក្សាទុក',
+  'Saved': 'បានរក្សាទុក',
   'All': 'ទាំងអស់',
   'Any salary': 'ប្រាក់ខែណាក៏បាន',
   'Salary': 'ប្រាក់ខែ',
@@ -713,6 +718,11 @@ function translateTextNode(node) {
   const lastTranslated = translatedTextNodes.get(node);
   if (!originalTextNodes.has(node) || current !== lastTranslated) originalTextNodes.set(node, current);
   const original = originalTextNodes.get(node);
+  if (node.parentElement?.closest('[translate="no"]')) {
+    if (node.nodeValue !== original) node.nodeValue = original;
+    translatedTextNodes.set(node, original);
+    return;
+  }
   const trimmed = original.trim();
   const leading = original.match(/^\s*/)[0];
   const trailing = original.match(/\s*$/)[0];
@@ -724,6 +734,7 @@ function translateTextNode(node) {
 }
 
 function translateElementAttributes(element) {
+  if (element.closest('[translate="no"]')) return;
   const names = ['placeholder', 'aria-label', 'title', 'alt'];
   if (element.tagName === 'INPUT' && ['button', 'submit', 'reset'].includes(element.type)) {
     names.push('value');
@@ -753,10 +764,12 @@ function translateSubtree(root) {
     return;
   }
   if (root.nodeType !== Node.ELEMENT_NODE && root !== document.body) return;
+  if (root.nodeType === Node.ELEMENT_NODE && root.closest('[translate="no"]')) return;
   if (root.nodeType === Node.ELEMENT_NODE) translateElementAttributes(root);
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
-      return node.parentElement && ['SCRIPT', 'STYLE'].includes(node.parentElement.tagName)
+      return node.parentElement?.closest('[translate="no"]')
+        || node.parentElement && ['SCRIPT', 'STYLE'].includes(node.parentElement.tagName)
         ? NodeFilter.FILTER_REJECT
         : NodeFilter.FILTER_ACCEPT;
     },
@@ -929,62 +942,44 @@ function companyArtwork(name, industry = '', size = 'h-28') {
     || photos[Math.abs(companyHash(name)) % photos.length];
   return `<div class="company-artwork relative w-full overflow-hidden ${size}" aria-hidden="true">
     <img class="h-full w-full object-cover" src="${esc(frontendAsset(`assets/company-photos/${photo}`))}" alt="" loading="lazy" decoding="async">
-    ${industry ? `<span class="absolute bottom-3 right-3 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-slate-800">${esc(localizedCategory(industry))}</span>` : ''}
+    ${industry ? `<span class="absolute bottom-3 right-3 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-slate-800">${userText(localizedCategory(industry))}</span>` : ''}
   </div>`;
 }
 
 function localizedJobTitle(title) {
-  const match = String(title || '').match(/^(.*?)\s+\(([^()]*)\)\s*$/);
-  if (!match) return String(title || '');
-  return currentLanguage() === 'km' ? match[1].trim() : match[2].trim();
+  const text = String(title || '');
+  const match = text.match(/^(.*?)\s+\(([^()]*)\)\s*$/);
+  return match ? match[2].trim() : text;
+}
+
+function displayJobType(value) {
+  const text = String(value || '');
+  return ({
+    'full-time': 'Full-time',
+    'part-time': 'Part-time',
+    internship: 'Internship',
+    contract: 'Contract',
+  })[text.toLowerCase()] || text.replace(/-/g, ' ');
 }
 
 function localizedJobDescription(job) {
-  return currentLanguage() === 'km'
-    ? job.description_km || job.description || ''
-    : job.description_en || job.description || '';
+  return job.description_en || job.description || '';
 }
 
 function localizedLabel(text) {
   return currentLanguage() === 'km' ? translatedUiText(text) : text;
 }
 
-function localizedCompanyName(name, khmerName = '') {
-  if (currentLanguage() !== 'km') return name;
-  const names = {
-    'chip mong group': 'ក្រុមហ៊ុន ជីប ម៉ុង គ្រុប',
-    'aba bank': 'ធនាគារ ABA',
-    'acleda bank': 'ធនាគារ អេស៊ីលីដា',
-    'canadia bank': 'ធនាគារ កាណាឌីយ៉ា',
-    'wing bank': 'ធនាគារ វីង',
-    'techo international airport': 'អាកាសយានដ្ឋានអន្តរជាតិតេជោ',
-    'siem reap angkor international airport': 'អាកាសយានដ្ឋានអន្តរជាតិសៀមរាបអង្គរ',
-    'sihanoukville international airport': 'អាកាសយានដ្ឋានអន្តរជាតិក្រុងព្រះសីហនុ',
-    'phnom penh international airport': 'អាកាសយានដ្ឋានអន្តរជាតិភ្នំពេញ',
-    'sihanouk international airport': 'អាកាសយានដ្ឋានអន្តរជាតិក្រុងព្រះសីហនុ',
-    'cambodia airports': 'កម្ពុជា អ៊ែរផតស៍',
-    'sathapana bank': 'ធនាគារ ស្ថាបនា',
-    'prince bank': 'ធនាគារ ព្រីនស៍',
-    'phillip bank': 'ធនាគារ ហ្វីលីព',
-    'ftb bank': 'ធនាគារ ពាណិជ្ជកម្មក្រៅប្រទេសនៃកម្ពុជា',
-    'smart axiata': 'ស្មាត អាស្យាតា',
-    'cellcard': 'សែលកាត',
-    'metfone': 'មិត្តហ្វូន',
-    'khmer beverages': 'ភេសជ្ជៈខ្មែរ',
-    'royal group': 'រ៉ូយ៉ាល់ គ្រុប',
-    'cambodia angkor air': 'កម្ពុជា អង្គរ អ៊ែរ',
-  };
-  return khmerName || names[String(name || '').trim().toLowerCase()] || name;
+function localizedCompanyName(name) {
+  return String(name || '');
 }
 
 function localizedCategory(category) {
-  return localizedLabel(category || '');
+  return String(category || '');
 }
 
 function localizedSalaryNote(job) {
-  return currentLanguage() === 'km'
-    ? job.salary_note || job.salary_note_en || ''
-    : job.salary_note_en || job.salary_note || '';
+  return job.salary_note_en || job.salary_note || '';
 }
 
 const session = {
@@ -1240,7 +1235,7 @@ function salary(j) {
   const formatUsd = (value) => `$${Number(value).toLocaleString('en-US')}`;
   const values = [j.salary_min, j.salary_max].filter((value) => value !== null && value !== undefined && value !== '');
   const usd = formatSalaryRange(values, formatUsd, j.salary_max_open_ended === true);
-  const period = localizedLabel(j.salary_period === 'year' ? 'year' : 'month');
+  const period = j.salary_period === 'year' ? 'year' : 'month';
   return `${usd} USD / ${period}`;
 }
 
@@ -1249,7 +1244,7 @@ function salaryUsdRange(job) {
   if (!values.length) return localizedLabel('Salary not listed');
   const formatUsd = (value) => `$${Number(value).toLocaleString('en-US')}`;
   const usd = formatSalaryRange(values, formatUsd, job.salary_max_open_ended === true);
-  const period = localizedLabel(job.salary_period === 'year' ? 'year' : 'month');
+  const period = job.salary_period === 'year' ? 'year' : 'month';
   return `${usd} USD / ${period}`;
 }
 
@@ -1259,7 +1254,7 @@ function salaryCompact(job) {
   const formatUsd = (value) => `$${Number(value).toLocaleString('en-US')}`;
   const openEnded = job.salary_max_open_ended === true;
   const usd = formatSalaryRange(values, formatUsd, openEnded);
-  const period = localizedLabel(job.salary_period === 'year' ? 'year' : 'month');
+  const period = job.salary_period === 'year' ? 'year' : 'month';
   return `${usd} USD / ${period}`;
 }
 
@@ -1291,8 +1286,28 @@ function requireRolePage(role, base = '../') {
   return true;
 }
 
+const SIDEBAR_ICON_PATHS = {
+  dashboard: '<rect x="3.75" y="3.75" width="6.5" height="6.5" rx="1.25"/><rect x="13.75" y="3.75" width="6.5" height="6.5" rx="1.25"/><rect x="3.75" y="13.75" width="6.5" height="6.5" rx="1.25"/><rect x="13.75" y="13.75" width="6.5" height="6.5" rx="1.25"/>',
+  search: '<circle cx="10.75" cy="10.75" r="6.25"/><path d="m15.5 15.5 4.25 4.25"/>',
+  bookmark: '<path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-4-6 4V4.75Z"/>',
+  applications: '<path d="M7 3.75h7l4 4V20a1.25 1.25 0 0 1-1.25 1.25h-9.5A1.25 1.25 0 0 1 6 20V5a1.25 1.25 0 0 1 1-1.25Z"/><path d="M14 4v4h4M9 12h6M9 16h6"/>',
+  profile: '<circle cx="12" cy="8" r="3.25"/><path d="M5.25 20a6.75 6.75 0 0 1 13.5 0"/>',
+  logout: '<path d="M10 17l5-5-5-5M15 12H3.75"/><path d="M12 4h5.25A1.75 1.75 0 0 1 19 5.75v12.5A1.75 1.75 0 0 1 17.25 20H12"/>',
+  jobs: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/>',
+  users: '<path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20"/><circle cx="9.5" cy="7" r="4"/><path d="M17 11a4 4 0 1 0-1.4-7.75M17 14.5a4 4 0 0 1 4 4V20"/>',
+  company: '<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2M10 21v-3h4v3"/>',
+  post: '<path d="M6 3.75h7l4 4V12M13 4v4h4"/><path d="M18 15v7M14.5 18.5h7"/>',
+  analytics: '<path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/>',
+  settings: '<path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.75 1.75 0 1 1-2.5 2.5l-.1-.1a1.75 1.75 0 0 0-2.9 1.2v.3a1.75 1.75 0 1 1-3.5 0v-.2a1.75 1.75 0 0 0-2.9-1.3l-.1.1a1.75 1.75 0 1 1-2.5-2.5l.1-.1a1.75 1.75 0 0 0-1.2-2.9h-.3a1.75 1.75 0 1 1 0-3.5h.2a1.75 1.75 0 0 0 1.3-2.9l-.1-.1a1.75 1.75 0 1 1 2.5-2.5l.1.1a1.75 1.75 0 0 0 2.9-1.2v-.3a1.75 1.75 0 1 1 3.5 0v.2a1.75 1.75 0 0 0 2.9 1.3l.1-.1a1.75 1.75 0 1 1 2.5 2.5l-.1.1a1.75 1.75 0 0 0 1.2 2.9h.3a1.75 1.75 0 1 1 0 3.5h-.2a1.75 1.75 0 0 0-1.3 2.9Z"/>',
+};
+
+function sidebarIcon(name) {
+  const path = SIDEBAR_ICON_PATHS[name];
+  if (!path) throw new Error(`Unknown sidebar icon: ${name}`);
+  return `<svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${path}</svg>`;
+}
+
 function renderAdminShell(active = 'dashboard') {
-  const user = session.user;
   document.getElementById('admin-nav').innerHTML = `
     <nav class="site-nav"><div class="site-nav-inner">
       <a class="site-brand" href="admin.html"><img class="site-brand-logo" src="${esc(frontendAsset('img/jobhub-logo.png'))}" alt="JobHub"></a>
@@ -1308,20 +1323,20 @@ function renderAdminShell(active = 'dashboard') {
           <a class="site-nav-link" href="about.html">About Us</a>
         </div>
         <div class="site-nav-actions">
-          <span class="nav-user">${esc(user?.name || 'Administrator')}</span>
+          <a class="nav-profile" href="admin-profile.html">My Profile</a>
           <button id="admin-logout" class="nav-sign-in" type="button">Log out</button>
         </div>
       </div>
     </div></nav>`;
   const items = [
-    ['dashboard', 'Overview', 'admin.html'],
-    ['users', 'Users', 'admin-users.html'],
-    ['companies', 'Companies', 'admin-companies.html'],
-    ['jobs', 'Jobs', 'admin-jobs.html'],
+    ['dashboard', 'Overview', 'admin.html', 'dashboard'],
+    ['users', 'Users', 'admin-users.html', 'users'],
+    ['companies', 'Companies', 'admin-companies.html', 'company'],
+    ['jobs', 'Jobs', 'admin-jobs.html', 'jobs'],
   ];
   document.getElementById('admin-sidebar').innerHTML = `
     <nav class="flex flex-wrap gap-2 p-3 md:block md:space-y-1 md:p-4" aria-label="Admin navigation">
-      ${items.map(([id, label, href]) => `<a class="block rounded px-3 py-2 text-sm font-semibold no-underline ${id === active ? 'bg-[#123B66] text-white' : 'text-slate-700 hover:bg-slate-100'}" ${id === active ? 'aria-current="page"' : ''} href="${href}">${label}</a>`).join('')}
+      ${items.map(([id, label, href, icon]) => `<a class="flex items-center gap-2 rounded px-3 py-2 text-sm font-semibold no-underline ${id === active ? 'bg-[#123B66] text-white' : 'text-slate-700 hover:bg-slate-100'}" ${id === active ? 'aria-current="page"' : ''} href="${href}">${sidebarIcon(icon)}${label}</a>`).join('')}
     </nav>`;
   const sidebar = document.getElementById('admin-sidebar');
   const menu = document.getElementById('site-nav-menu');
@@ -1365,19 +1380,19 @@ function renderNav(base = '') {
   ];
   const roleLinks = u?.role === 'student'
     ? [
-      ['student.html', 'Dashboard', 'pages/student.html'],
-      ['saved.html', 'Saved Jobs', 'pages/saved.html'],
-      ['applications.html', 'My Applications', 'pages/applications.html'],
-      ['profile.html', 'Profile', 'pages/profile.html'],
+      ['student.html', 'Dashboard', 'pages/student.html', 'dashboard'],
+      ['saved.html', 'Saved Jobs', 'pages/saved.html', 'bookmark'],
+      ['applications.html', 'My Applications', 'pages/applications.html', 'applications'],
+      ['profile.html', 'Profile', 'pages/profile.html', 'profile'],
     ]
     : u?.role === 'employer'
       ? [
-        ['employer.html', 'Dashboard', 'pages/employer.html'],
-        ['employer-jobs.html', 'My Jobs', 'pages/employer-jobs.html'],
-        ['employer-post.html', 'Post a Job', 'pages/employer-post.html'],
-        ['employer-applicants.html', 'Applicants', 'pages/employer-applicants.html'],
-        ['employer-analytics.html', 'Analytics', 'pages/employer-analytics.html'],
-        ['employer-profile.html', 'Company Profile', 'pages/employer-profile.html'],
+        ['employer.html', 'Dashboard', 'pages/employer.html', 'dashboard'],
+        ['employer-jobs.html', 'My Jobs', 'pages/employer-jobs.html', 'jobs'],
+        ['employer-post.html', 'Post a Job', 'pages/employer-post.html', 'post'],
+        ['employer-applicants.html', 'Applicants', 'pages/employer-applicants.html', 'users'],
+        ['employer-analytics.html', 'Analytics', 'pages/employer-analytics.html', 'analytics'],
+        ['employer-profile.html', 'Company Profile', 'pages/employer-profile.html', 'company'],
       ]
       : [];
   const sidebarPages = u?.role === 'student'
@@ -1397,21 +1412,28 @@ function renderNav(base = '') {
       : isStudentDashboard ? publicLinks : [...publicLinks, ...roleLinks];
   const sidebarLinks = u?.role === 'student'
     ? [
-      ['student.html', 'Dashboard', 'pages/student.html'],
-      ['jobs.html', 'Job Matches', 'pages/jobs.html'],
-      ['applications.html', 'Applications', 'pages/applications.html'],
-      ['saved.html', 'Saved Jobs', 'pages/saved.html'],
-      ['profile.html', 'Settings', 'pages/profile.html'],
+      ['student.html', 'Dashboard', 'pages/student.html', 'dashboard'],
+      ['jobs.html', 'Job Matches', 'pages/jobs.html', 'search'],
+      ['applications.html', 'Applications', 'pages/applications.html', 'applications'],
+      ['saved.html', 'Saved Jobs', 'pages/saved.html', 'bookmark'],
+      ['profile.html', 'Settings', 'pages/profile.html', 'settings'],
     ]
     : roleLinks;
   const brandPath = isPublicPage
     ? (base ? '../home.html' : 'home.html')
     : u?.role === 'student' ? 'pages/student.html'
       : u?.role === 'employer' ? 'pages/employer.html' : 'index.html';
+  const profileLink = u?.role === 'student'
+    ? `<a class="nav-profile" href="${base}pages/profile.html">My Profile</a>`
+    : u?.role === 'employer'
+      ? `<a class="nav-profile" href="${base}pages/employer-profile.html">Company Profile</a>`
+      : u?.role === 'admin'
+        ? `<a class="nav-profile" href="${base}pages/admin-profile.html">My Profile</a>`
+        : '';
   const links = u
     ? hasRoleSidebar
       ? `<a class="nav-account" href="${base}pages/${u.role === 'employer' ? 'employer-profile.html' : 'profile.html'}" aria-label="Account settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg></a>`
-      : `${isStudentDashboard || u.name === 'Chan Sokleab' ? '' : `<span class="nav-user">${esc(u.name)}</span>`}<button id="logout" class="nav-sign-in">Log out</button>`
+      : `${profileLink || `<span class="nav-user">${userText(u.name)}</span>`}<button id="logout" class="nav-sign-in">Log out</button>`
     : `<a class="nav-sign-in" href="${base}pages/login.html">Sign in</a><a class="nav-post-job" href="${base}pages/register.html">Create account</a>`;
   const studentNotifications = hasStudentNotifications ? `
     <div class="student-notifications">
@@ -1431,9 +1453,9 @@ function renderNav(base = '') {
   const sidebar = hasRoleSidebar ? `
     <aside id="account-sidebar" class="account-sidebar">
       <nav aria-label="${u.role === 'employer' ? 'Employer' : 'Student'} navigation">
-        ${sidebarLinks.map(([page, label, href]) => `<a class="${currentPage === page ? 'active' : ''}" ${currentPage === page ? 'aria-current="page"' : ''} href="${base}${href}"><span aria-hidden="true">▦</span>${label}</a>`).join('')}
+        ${sidebarLinks.map(([page, label, href, icon]) => `<a class="${currentPage === page ? 'active' : ''}" ${currentPage === page ? 'aria-current="page"' : ''} href="${base}${href}">${sidebarIcon(icon)}${label}</a>`).join('')}
       </nav>
-      <button id="sidebar-logout" type="button"><span aria-hidden="true">↪</span>Log Out</button>
+      <button id="sidebar-logout" type="button">${sidebarIcon('logout')}Log Out</button>
     </aside>` : '';
   const renderedLinks = visibleLinks.map(([page, label, href]) =>
     `<a class="site-nav-link ${currentPage === page || (currentPage === 'home.html' && page === 'index.html') || (currentPage === 'company.html' && page === 'companies.html') || (currentPage === 'job.html' && page === 'jobs.html') ? 'active' : ''}" href="${base}${href}">${label}</a>`

@@ -23,8 +23,8 @@ if (requireRolePage('student')) {
       return `
       <article class="grid gap-3 rounded-lg border border-slate-200 bg-white p-4 shadow-sm sm:grid-cols-[1fr_auto] sm:items-center">
         <div>
-          <h2 class="font-extrabold">${esc(localizedJobTitle(app.title))}</h2>
-          <p class="mt-1 text-sm text-slate-500">${esc(localizedCompanyName(app.company, app.company_khmer_name))} · Applied ${esc(new Date(app.created_at).toLocaleDateString())}</p>
+          <h2 class="font-extrabold">${userText(localizedJobTitle(app.title))}</h2>
+          <p class="mt-1 text-sm text-slate-500">${userText(localizedCompanyName(app.company, app.company_khmer_name))} · Applied ${esc(new Date(app.created_at).toLocaleDateString())}</p>
           <span class="mt-2 inline-flex rounded-full border border-slate-300 px-2.5 py-1 text-xs font-semibold">${esc(statusLabel(app.status))}</span>
           ${app.scheduled_at ? `<p class="mt-2 rounded border border-blue-200 bg-blue-50 p-2 text-sm text-blue-800"><strong>Interview scheduled:</strong> ${esc(new Date(app.scheduled_at).toLocaleString())} · ${esc(app.interview_type)}</p>` : ''}
         </div>

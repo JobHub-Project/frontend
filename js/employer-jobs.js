@@ -16,8 +16,8 @@ if (requireRolePage('employer')) {
     list.innerHTML = rows.length ? rows.map((job) => `
       <article class="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
         <div class="min-w-[220px] flex-1">
-          <h2 class="font-extrabold">${esc(localizedJobTitle(job.title))}</h2>
-          <p class="mt-1 text-sm text-slate-500">${esc(String(job.job_type).replace(/-/g, ' '))} · ${esc(job.location || 'Location not listed')} · ${Number(job.applicants)} applicants</p>
+          <h2 class="font-extrabold">${userText(localizedJobTitle(job.title))}</h2>
+          <p class="mt-1 text-sm text-slate-500">${userText(displayJobType(job.job_type))} · ${job.location ? userText(job.location) : localizedLabel('Location not listed')} · ${Number(job.applicants)} applicants</p>
           <span class="mt-2 inline-flex rounded-full border border-slate-300 px-2.5 py-1 text-xs font-semibold">${esc(job.status)}</span>
         </div>
         <div class="flex flex-wrap gap-2">

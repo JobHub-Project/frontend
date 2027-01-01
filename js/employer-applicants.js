@@ -71,18 +71,18 @@ if (requireRolePage('employer')) {
       return `
         <article class="grid gap-3 rounded-lg border border-slate-200 bg-white p-4 shadow-sm md:grid-cols-[1fr_auto] md:items-center">
           <div class="min-w-0">
-            <h2 class="font-extrabold">${esc(app.name)}</h2>
-            <p class="mt-1 break-all text-sm text-slate-500">${esc(app.email)}${app.phone ? ' · ' + esc(app.phone) : ''}</p>
-            <p class="mt-1 text-sm text-slate-500">${esc(localizedJobTitle(app.job_title))} · ${esc(new Date(app.created_at).toLocaleDateString())}</p>
+            <h2 class="font-extrabold">${userText(app.name)}</h2>
+            <p class="mt-1 break-all text-sm text-slate-500">${userText(app.email)}${app.phone ? ` · ${userText(app.phone)}` : ''}</p>
+            <p class="mt-1 text-sm text-slate-500">${userText(localizedJobTitle(app.job_title))} · ${esc(new Date(app.created_at).toLocaleDateString())}</p>
             <div class="mt-2 flex flex-wrap gap-2">
               <span class="inline-flex rounded-full border border-slate-300 px-2.5 py-1 text-xs font-semibold">${esc(app.status)}</span>
               <span class="inline-flex rounded-full border px-2.5 py-1 text-xs font-bold ${matchColor}" title="Recommendation based on available profile and job data">${match.score}% match</span>
             </div>
-            ${app.skills ? `<p class="mt-2 text-sm text-slate-600"><strong>Skills:</strong> ${esc(app.skills)}</p>` : ''}
-            ${match.missingSkills.length ? `<p class="mt-1 text-xs text-slate-500">Possible skill gaps: ${esc(match.missingSkills.join(', '))}</p>` : ''}
+            ${app.skills ? `<p class="mt-2 text-sm text-slate-600"><strong>Skills:</strong> ${userText(app.skills)}</p>` : ''}
+            ${match.missingSkills.length ? `<p class="mt-1 text-xs text-slate-500">Possible skill gaps: ${userText(match.missingSkills.join(', '))}</p>` : ''}
             <p class="mt-1 text-xs text-slate-400">Match indicator supports review; employers remain responsible for hiring decisions.</p>
-            ${app.cover_letter ? `<p class="mt-2 text-sm text-slate-600">${esc(app.cover_letter)}</p>` : ''}
-            ${app.interview_notes ? `<p class="mt-2 text-sm text-slate-600"><strong>Interview notes:</strong> ${esc(app.interview_notes)}</p>` : ''}
+            ${app.cover_letter ? `<p class="mt-2 text-sm text-slate-600">${userText(app.cover_letter)}</p>` : ''}
+            ${app.interview_notes ? `<p class="mt-2 text-sm text-slate-600"><strong>Interview notes:</strong> ${userText(app.interview_notes)}</p>` : ''}
           </div>
           <div class="flex flex-wrap items-center gap-2">
             ${app.cv_file_available ? `<button class="download-cv rounded border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700" type="button" data-id="${esc(app.id)}" data-name="${esc(downloadName(app.cv_file_name))}">Download CV</button>` : cv ? `<a class="rounded border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 no-underline" href="${esc(cv)}" target="_blank" rel="noopener noreferrer">View CV</a>` : ''}
@@ -93,7 +93,7 @@ if (requireRolePage('employer')) {
               ${app.status === 'withdrawn' ? '<option value="withdrawn" selected disabled>Withdrawn</option>' : ''}
             </select>
             <label class="sr-only" for="notes-${esc(app.id)}">Interview notes</label>
-            <textarea id="notes-${esc(app.id)}" class="app-notes min-h-10 w-full rounded border border-slate-300 p-2 text-sm" data-id="${esc(app.id)}" maxlength="4000" placeholder="Interview notes (private to your team)">${esc(app.interview_notes || '')}</textarea>
+            <textarea id="notes-${esc(app.id)}" translate="no" class="app-notes min-h-10 w-full rounded border border-slate-300 p-2 text-sm" data-id="${esc(app.id)}" maxlength="4000" placeholder="Interview notes (private to your team)">${esc(app.interview_notes || '')}</textarea>
             <button class="save-notes rounded border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700" data-id="${esc(app.id)}" type="button">Save notes</button>
           </div>
         </article>`;
@@ -104,7 +104,7 @@ if (requireRolePage('employer')) {
     list.innerHTML = '<p class="text-sm text-slate-500">Loading applicants…</p>';
     try {
       jobs = await api('/jobs/mine');
-      jobSelect.innerHTML = '<option value="">All jobs</option>' + jobs.map((job) => `<option value="${esc(job.id)}">${esc(localizedJobTitle(job.title))}</option>`).join('');
+      jobSelect.innerHTML = '<option value="">All jobs</option>' + jobs.map((job) => `<option value="${esc(job.id)}" translate="no">${esc(localizedJobTitle(job.title))}</option>`).join('');
       if (jobs.some((job) => String(job.id) === initialJob)) jobSelect.value = initialJob;
       const groups = await Promise.all(jobs.map(async (job) => {
         const apps = await api(`/applications/job/${encodeURIComponent(job.id)}`);
@@ -129,7 +129,7 @@ if (requireRolePage('employer')) {
   function renderScheduleOptions() {
     document.getElementById('schedule-applicant').innerHTML = '<option value="">Select applicant</option>' +
       applicants.filter((app) => app.status !== 'withdrawn' && app.status !== 'rejected').map((app) =>
-        `<option value="${esc(app.id)}">${esc(app.name)} — ${esc(localizedJobTitle(app.job_title))}</option>`
+        `<option value="${esc(app.id)}" translate="no">${esc(app.name)} — ${esc(localizedJobTitle(app.job_title))}</option>`
       ).join('');
   }
 
@@ -138,7 +138,7 @@ if (requireRolePage('employer')) {
       <div class="grid gap-2">${schedules.map((schedule) => {
         const applicant = applicants.find((app) => String(app.id) === String(schedule.application_id));
         return `<article class="flex flex-wrap items-center justify-between gap-3 rounded border border-slate-200 p-3">
-          <div><strong>${esc(applicant?.name || schedule.applicant_name)}</strong><p class="text-sm text-slate-500">${esc(new Date(schedule.scheduled_at).toLocaleString())} · ${esc(schedule.interview_type)}</p></div>
+          <div><strong>${userText(applicant?.name || schedule.applicant_name)}</strong><p class="text-sm text-slate-500">${esc(new Date(schedule.scheduled_at).toLocaleString())} · ${esc(schedule.interview_type)}</p></div>
           <button class="cancel-schedule rounded border border-red-200 px-3 py-2 text-sm font-semibold text-red-700" type="button" data-id="${esc(schedule.id)}">Cancel</button>
         </article>`;
       }).join('')}</div>` : '<p class="text-sm text-slate-500">No interviews scheduled yet.</p>';
@@ -191,7 +191,7 @@ if (requireRolePage('employer')) {
   matchSort.addEventListener('change', render);
   query.addEventListener('input', render);
   document.addEventListener('jobhub:languagechange', () => {
-    jobSelect.innerHTML = '<option value="">All jobs</option>' + jobs.map((job) => `<option value="${esc(job.id)}">${esc(localizedJobTitle(job.title))}</option>`).join('');
+    jobSelect.innerHTML = '<option value="">All jobs</option>' + jobs.map((job) => `<option value="${esc(job.id)}" translate="no">${esc(localizedJobTitle(job.title))}</option>`).join('');
     render();
   });
   list.addEventListener('change', async (event) => {

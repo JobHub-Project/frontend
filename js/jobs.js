@@ -22,12 +22,7 @@ function arrangement(job) {
 }
 
 function jobTypeLabel(job) {
-  return ({
-    'full-time': 'Full-time',
-    'part-time': 'Part-time',
-    internship: 'Internship',
-    contract: 'Contract',
-  }[job.job_type] || job.job_type || '');
+  return displayJobType(job.job_type);
 }
 
 function filteredJobs() {
@@ -60,7 +55,7 @@ function populateLocations() {
   const currentLocation = locationSelect.value || initialLocation;
   const locations = [...new Set(allJobs.map((job) => job.location).filter(Boolean))].sort();
   locationSelect.innerHTML = '<option value="">All Locations</option>' + locations.map((value) =>
-    `<option value="${esc(value)}">${esc(value)}</option>`
+    `<option value="${esc(value)}" translate="no">${esc(value)}</option>`
   ).join('');
   if (locations.includes(currentLocation)) locationSelect.value = currentLocation;
   if (['full-time', 'part-time', 'internship', 'contract'].includes(initialType)) {
@@ -90,13 +85,13 @@ function render() {
       <div class="job-result-main">
         ${companyLogo(job.company, 'h-10 w-10 rounded-full')}
         <div class="job-result-copy">
-          <a class="job-result-title" href="job.html?id=${encodeURIComponent(job.id)}">${esc(localizedJobTitle(job.title))}</a>
-          <a class="job-result-company" href="company.html?name=${encodeURIComponent(job.company || '')}">${esc(localizedCompanyName(job.company || 'Company', job.company_khmer_name))}</a>
+          <a class="job-result-title" href="job.html?id=${encodeURIComponent(job.id)}">${userText(localizedJobTitle(job.title))}</a>
+          <a class="job-result-company" href="company.html?name=${encodeURIComponent(job.company || '')}">${userText(localizedCompanyName(job.company || 'Company', job.company_khmer_name))}</a>
           <div class="job-result-tags">
-            <span>${esc(localizedLabel(jobTypeLabel(job)))}</span>
-            <span>${esc(localizedLabel(({ remote: 'Remote', 'on-site': 'On-site', hybrid: 'Hybrid' })[arrangement(job)] || arrangement(job)))}</span>
+            <span>${userText(jobTypeLabel(job))}</span>
+            <span>${userText(({ remote: 'Remote', 'on-site': 'On-site', hybrid: 'Hybrid' })[arrangement(job)] || arrangement(job))}</span>
           </div>
-          <p class="job-result-location">${esc(job.location || localizedLabel('Location not listed'))}</p>
+          <p class="job-result-location">${job.location ? userText(job.location) : localizedLabel('Location not listed')}</p>
         </div>
         <div class="job-result-actions">
           <span class="job-result-salary">${esc(salaryUsdRange(job))}</span>
@@ -197,7 +192,10 @@ list.addEventListener('click', async (event) => {
   }
   try {
     await api(`/saved/${encodeURIComponent(button.dataset.jobId)}`, { method: 'POST' });
-    button.textContent = 'Saved';
+    button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.2 16.2-4-4 1.4-1.4 2.6 2.6 8.2-8.2 1.4 1.4-9.6 9.6Z"/></svg><span>Saved</span>';
+    button.classList.add('is-saved');
+    button.setAttribute('aria-label', 'Saved');
+    button.title = 'Saved';
     button.disabled = true;
     feedback.innerHTML = '<p class="mb-3 rounded border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800" role="status">Job saved to your list.</p>';
   } catch (error) {

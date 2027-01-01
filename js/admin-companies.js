@@ -28,9 +28,9 @@ if (requireRolePage('admin')) {
       list.innerHTML = companies.length ? companies.map((company) => `
         <article class="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
           <div class="flex flex-wrap items-start justify-between gap-3">
-            <div class="min-w-0"><h2 class="font-extrabold">${esc(company.name)}</h2><p class="mt-1 break-all text-sm text-slate-500">${esc(company.email)}</p><p class="mt-1 text-sm text-slate-500">${esc(company.industry || 'Industry not listed')} · ${esc(company.location || 'Location not listed')}</p>
-            ${safeWebsite(company.website) ? `<a class="mt-1 inline-block break-all text-sm text-blue-700 hover:underline" href="${esc(safeWebsite(company.website))}" target="_blank" rel="noopener noreferrer">${esc(company.website)}</a>` : ''}
-            ${company.verification_reason ? `<p class="mt-2 text-sm text-red-700">Reason: ${esc(company.verification_reason)}</p>` : ''}</div>
+            <div class="min-w-0"><h2 class="font-extrabold">${userText(company.name)}</h2><p class="mt-1 break-all text-sm text-slate-500">${userText(company.email)}</p><p class="mt-1 text-sm text-slate-500">${company.industry ? userText(company.industry) : localizedLabel('Industry not listed')} · ${company.location ? userText(company.location) : localizedLabel('Location not listed')}</p>
+            ${safeWebsite(company.website) ? `<a class="mt-1 inline-block break-all text-sm text-blue-700 hover:underline" href="${esc(safeWebsite(company.website))}" target="_blank" rel="noopener noreferrer">${userText(company.website)}</a>` : ''}
+            ${company.verification_reason ? `<p class="mt-2 text-sm text-red-700">Reason: ${userText(company.verification_reason)}</p>` : ''}</div>
             <span class="rounded-full border border-slate-300 px-3 py-1 text-xs font-semibold">${esc(company.verification_status)}</span>
           </div>
           ${company.verification_status !== 'verified' ? `<div class="mt-3 flex flex-wrap gap-2"><button class="company-action rounded bg-emerald-700 px-3 py-2 text-sm font-bold text-white" data-id="${esc(company.id)}" data-status="verified">Verify</button><button class="company-action rounded border border-red-200 px-3 py-2 text-sm font-bold text-red-700" data-id="${esc(company.id)}" data-status="rejected">Reject</button></div>` : ''}

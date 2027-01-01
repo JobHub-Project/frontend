@@ -19,8 +19,8 @@ const jobSkills = [
   'Graphic Design', 'Customer Service', 'Translation', 'Inventory', 'Retail Management',
 ];
 
-function badge(text, color) {
-  return `<span class="rounded-full px-2 py-1 text-[10px] font-semibold ${color}">${esc(text)}</span>`;
+function badge(text, color, isUserContent = false) {
+  return `<span class="rounded-full px-2 py-1 text-[10px] font-semibold ${color}">${isUserContent ? userText(text) : esc(text)}</span>`;
 }
 
 function renderJobs() {
@@ -47,20 +47,20 @@ function renderJobs() {
           <div class="flex min-w-0 items-center gap-3">
             ${companyLogo(job.company, 'h-10 w-10 rounded-full')}
             <div class="min-w-0">
-              <h3 class="truncate text-sm font-extrabold text-slate-800">${esc(localizedJobTitle(job.title))}</h3>
-              <p class="mt-0.5 truncate text-xs text-slate-500">${esc(localizedCompanyName(job.company || 'Company', job.company_khmer_name))}</p>
+              <h3 class="truncate text-sm font-extrabold text-slate-800">${userText(localizedJobTitle(job.title))}</h3>
+              <p class="mt-0.5 truncate text-xs text-slate-500">${userText(localizedCompanyName(job.company || 'Company', job.company_khmer_name))}</p>
             </div>
           </div>
           ${job.is_sample ? `<span class="home-preview-label">${esc(localizedLabel('Preview'))}</span>` : ''}
         </div>
         <div class="mt-3 flex flex-wrap gap-1.5">
-          ${badge(localizedLabel(mode), 'bg-blue-100 text-blue-800')}
-          ${badge(localizedLabel(jobType), 'bg-emerald-100 text-emerald-800')}
-          ${badge(localizedLabel(skill), 'bg-violet-100 text-violet-800')}
+          ${badge(mode, 'bg-blue-100 text-blue-800', true)}
+          ${badge(jobType, 'bg-emerald-100 text-emerald-800', true)}
+          ${badge(skill, 'bg-violet-100 text-violet-800', true)}
         </div>
-        <p class="home-job-description mt-3">${esc(localizedJobDescription(job))}</p>
+        <p class="home-job-description mt-3">${userText(localizedJobDescription(job))}</p>
         <div class="mt-3 flex items-center justify-between gap-2 text-xs">
-          <span class="truncate text-slate-500"><span aria-hidden="true">⌖</span> ${esc(localizedLabel(job.location || 'Location not listed'))}</span>
+          <span class="truncate text-slate-500"><span aria-hidden="true">⌖</span> ${job.location ? userText(job.location) : localizedLabel('Location not listed')}</span>
           <span class="home-job-salary text-right font-semibold text-slate-800">${esc(salaryCompact(job))}</span>
         </div>
         <a class="mt-auto block rounded bg-[#2563EB] px-3 py-2 text-center text-xs font-bold text-white no-underline transition hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-200" href="pages/job.html?id=${encodeURIComponent(job.id)}">View Details</a>
@@ -84,8 +84,8 @@ function renderPartnerCompanies() {
       <div class="partner-company-info">
         ${companyLogo(company.name, 'h-10 w-10 rounded-full')}
         <div>
-          <strong>${esc(localizedCompanyName(company.name, company.khmer_name))}</strong>
-          <span>${esc(localizedLabel(company.industry || 'Company'))}</span>
+          <strong>${userText(localizedCompanyName(company.name, company.khmer_name))}</strong>
+          <span>${company.industry ? userText(company.industry) : localizedLabel('Company')}</span>
         </div>
       </div>
     </a>`).join('');

@@ -35,11 +35,11 @@ function renderCompanies() {
       <div class="company-directory-info">
         <div class="company-directory-heading">
           ${companyLogo(company.name, 'h-11 w-11 rounded-full')}
-          <h3>${esc(localizedCompanyName(company.name, company.khmer_name))}</h3>
+          <h3>${userText(localizedCompanyName(company.name, company.khmer_name))}</h3>
         </div>
-        <p>${esc(localizedLabel(company.industry || 'Company'))}${company.location ? ` · ${esc(localizedLabel(company.location))}` : ''}</p>
+        <p>${company.industry ? userText(company.industry) : localizedLabel('Company')}${company.location ? ` · ${userText(company.location)}` : ''}</p>
         ${company.is_former ? `<span class="company-status-tag">${esc(localizedLabel('Former airport'))}</span>` : ''}
-        <p class="company-directory-description">${esc(currentLanguage() === 'km' ? company.description_km || company.description || '' : company.description || '')}</p>
+        <p class="company-directory-description">${userText(company.description || '')}</p>
         <p>${currentLanguage() === 'km' ? khmerDigits(company.open_jobs) : Number(company.open_jobs).toLocaleString()} ${currentLanguage() === 'km' ? 'មុខតំណែងកំពុងជ្រើសរើស' : `open ${Number(company.open_jobs) === 1 ? 'job' : 'jobs'}`}</p>
       </div>
     </a>`).join('')

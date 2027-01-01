@@ -79,13 +79,13 @@ if (requireRolePage('student')) {
         <div class="dashboard-job-heading">
           ${companyLogo(job.company || 'Company', 'h-10 w-10 rounded-full')}
           <div class="dashboard-job-title">
-            <a href="job.html?id=${encodeURIComponent(job.id)}">${esc(job.title)}</a>
-            <p>${esc(job.company || 'Company')} · ${esc(job.location || 'Location not listed')}</p>
+            <a href="job.html?id=${encodeURIComponent(job.id)}">${userText(job.title)}</a>
+            <p>${userText(job.company || 'Company')} · ${job.location ? userText(job.location) : localizedLabel('Location not listed')}</p>
           </div>
           <strong>${esc(salaryText)}</strong>
         </div>
         <div class="dashboard-job-meta">
-          <span>${esc(job.work_arrangement || 'On-site')}</span>
+          <span>${userText(job.work_arrangement || 'On-site')}</span>
         </div>
         <a class="dashboard-job-action" href="job.html?id=${encodeURIComponent(job.id)}">View Details</a>
       </article>`;

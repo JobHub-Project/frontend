@@ -11,8 +11,8 @@ if (requireRolePage('student')) {
     list.innerHTML = savedJobs.length ? savedJobs.map((job) => `
         <article class="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
           <div>
-            <h2 class="font-extrabold">${esc(localizedJobTitle(job.title))}</h2>
-            <p class="mt-1 text-sm text-slate-500">${esc(localizedCompanyName(job.company, job.company_khmer_name))} · ${esc(job.location || 'Location not listed')}</p>
+            <h2 class="font-extrabold">${userText(localizedJobTitle(job.title))}</h2>
+            <p class="mt-1 text-sm text-slate-500">${userText(localizedCompanyName(job.company, job.company_khmer_name))} · ${job.location ? userText(job.location) : localizedLabel('Location not listed')}</p>
           </div>
           <div class="flex gap-2">
             <a class="rounded bg-[#2563EB] px-3 py-2 text-sm font-bold text-white no-underline hover:bg-blue-700" href="job.html?id=${encodeURIComponent(job.id)}">View Details</a>

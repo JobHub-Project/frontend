@@ -35,7 +35,7 @@ async function loadJobs() {
   const jobs = await api('/jobs/mine');
   document.getElementById('myjobs').innerHTML = jobs.length ? jobs.map((j) => `
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 py-3 last:border-b-0">
-      <div><strong class="text-slate-900">${esc(localizedJobTitle(j.title))}</strong><div class="text-xs text-slate-500">${j.applicants} applicants · ${esc(j.status)}</div></div>
+      <div><strong class="text-slate-900">${userText(localizedJobTitle(j.title))}</strong><div class="text-xs text-slate-500">${j.applicants} applicants · ${esc(j.status)}</div></div>
       <div class="flex flex-wrap gap-2">
         <button class="rounded border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700 hover:bg-blue-100" data-view="${j.id}" data-title="${esc(j.title)}" type="button">Applicants</button>
         <a class="rounded border border-slate-300 px-2.5 py-1 text-xs font-semibold text-slate-700 no-underline hover:bg-slate-50" href="employer-post.html?id=${encodeURIComponent(j.id)}">Edit</a>
@@ -51,12 +51,12 @@ async function loadApps(jobId, title) {
   const apps = await api('/applications/job/' + jobId);
   document.getElementById('apps').innerHTML = apps.length ? apps.map((a) => `
     <div class="border-b border-slate-100 py-3 last:border-b-0">
-      <strong class="text-slate-900">${esc(a.name)}</strong> <span class="text-xs text-slate-500">${esc(a.email)}</span>
+      <strong class="text-slate-900">${userText(a.name)}</strong> <span class="text-xs text-slate-500">${userText(a.email)}</span>
       <div class="my-1.5 flex flex-wrap items-center gap-2">
         ${a.cv_file_available ? `<button type="button" class="rounded border border-slate-300 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50" data-cv="${esc(a.id)}" data-cv-name="${esc(String(a.cv_file_name || 'resume').split(/[\\/]/).pop().replace(/[^a-zA-Z0-9._-]/g, '_'))}">Download CV</button>` : safeCvUrl(a.cv_url) ? `<a class="text-xs font-semibold text-blue-700 hover:underline" href="${esc(safeCvUrl(a.cv_url))}" target="_blank" rel="noopener noreferrer">View CV</a>` : ''}
         <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700">${esc(a.status)}</span>
       </div>
-      ${a.cover_letter ? `<div class="mb-2 text-xs text-slate-600">${esc(a.cover_letter)}</div>` : ''}
+      ${a.cover_letter ? `<div class="mb-2 text-xs text-slate-600">${userText(a.cover_letter)}</div>` : ''}
       <div class="flex flex-wrap items-center gap-3">
         <a class="text-xs font-semibold text-blue-700 hover:underline" href="messages.html?application_id=${encodeURIComponent(a.id)}">Message candidate</a>
         <select class="rounded border border-slate-300 bg-white px-2 py-1 text-xs" data-app="${a.id}" aria-label="Application status">
