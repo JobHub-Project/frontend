@@ -12,7 +12,9 @@ api('/auth/email/config').then((config) => {
   if (!config.enabled) {
     showMessage('Email delivery is not configured on this server yet. Contact the administrator to reset your password.', true);
   }
-}).catch(() => {});
+}).catch((error) => {
+  showMessage(`Unable to check password reset availability: ${error.message}`, true);
+});
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
