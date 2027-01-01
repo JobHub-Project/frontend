@@ -4,18 +4,6 @@ const submit = document.getElementById('submit');
 const requiredIds = ['companyName', 'contactName', 'email', 'phone', 'password', 'confirmPassword', 'industry', 'address', 'description', 'terms', 'privacy'];
 renderNav('../');
 
-form.addEventListener('click', (event) => {
-  const toggle = event.target.closest('.registration-password-toggle');
-  if (!toggle) return;
-
-  const input = document.getElementById(toggle.getAttribute('aria-controls'));
-  const isVisible = input.type === 'text';
-  input.type = isVisible ? 'password' : 'text';
-  toggle.setAttribute('aria-label', `${isVisible ? 'Show' : 'Hide'} ${input.id === 'confirmPassword' ? 'confirm password' : 'password'}`);
-  toggle.setAttribute('aria-pressed', String(!isVisible));
-  toggle.classList.toggle('is-visible', !isVisible);
-});
-
 function showError(id, message) {
   const field = document.getElementById(id);
   const error = document.getElementById(`${id}-error`);

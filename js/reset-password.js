@@ -10,22 +10,27 @@ function showMessage(text, isError) {
 }
 
 if (!token) {
-  showMessage('This password reset link is missing its token.', true);
-  submit.disabled = true;
+  showMessage('Enter the 8-digit code from your email, or open the reset link.', false);
 }
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   const values = Object.fromEntries(new FormData(form));
+  const code = String(values.code || '').trim();
+  if (!token && !/^\d{8}$/.test(code)) {
+    showMessage('Enter the 8-digit code from your password reset email.', true);
+    return;
+  }
   if (values.password !== values.confirmPassword) {
     showMessage('Passwords do not match.', true);
     return;
   }
   submit.disabled = true;
   try {
+    const credentials = token ? { token } : { code };
     const result = await api('/auth/reset-password', {
       method: 'POST',
-      body: { token, password: values.password, confirmPassword: values.confirmPassword },
+      body: { ...credentials, password: values.password, confirmPassword: values.confirmPassword },
     });
     showMessage(result.message, false);
     form.reset();

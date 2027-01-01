@@ -1756,7 +1756,7 @@ body:not(.role-sidebar-page) .site-nav-actions:empty {
   min-width: 0;
 }
 
-.registration-field .registration-password-control input {
+.registration-password-control input {
   padding-right: 48px;
 }
 
@@ -1799,6 +1799,20 @@ body:not(.role-sidebar-page) .site-nav-actions:empty {
 .registration-password-toggle:focus-visible {
   outline: 2px solid #1e3a5f;
   outline-offset: 2px;
+}
+
+.auth-form .registration-password-toggle {
+  min-height: 32px;
+  margin-top: 0;
+  padding: 6px;
+  border: 0;
+  border-radius: 5px;
+  color: #1e3a5f;
+  background: transparent;
+}
+
+.auth-form .registration-password-toggle:hover {
+  background: transparent;
 }
 
 .registration-field input:focus,
@@ -4053,14 +4067,27 @@ body:not(.role-sidebar-page) .site-nav-actions:empty {
   font-size: .68rem;
 }
 
-.dashboard-detail-body aside button {
+.dashboard-detail-body aside .dashboard-detail-apply-link {
+  display: block;
   width: 100%;
-  border: 0;
+  border: 1px solid #2563eb;
   border-radius: 6px;
   padding: 9px;
   color: #fff;
   background: #2563eb;
   font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.dashboard-detail-body aside .dashboard-detail-apply-link:hover {
+  background: #1d4ed8;
+}
+
+.dashboard-detail-apply-note {
+  margin: 0 0 10px;
+  color: #64748b;
+  font-size: .8rem;
 }
 
 .dashboard-inpage-job:hover {

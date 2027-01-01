@@ -10,6 +10,20 @@ function frontendAsset(path) {
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+document.addEventListener('click', (event) => {
+  const toggle = event.target.closest('.registration-password-toggle');
+  if (!toggle) return;
+
+  const input = document.getElementById(toggle.getAttribute('aria-controls'));
+  if (!input) return;
+
+  const isVisible = input.type === 'text';
+  input.type = isVisible ? 'password' : 'text';
+  toggle.setAttribute('aria-label', `${isVisible ? 'Show' : 'Hide'} ${input.id === 'confirmPassword' ? 'confirm password' : 'password'}`);
+  toggle.setAttribute('aria-pressed', String(!isVisible));
+  toggle.classList.toggle('is-visible', !isVisible);
+});
+
 const UI_TRANSLATIONS = {
   'Home': 'ទំព័រដើម',
   'Find Jobs': 'ស្វែងរកការងារ',

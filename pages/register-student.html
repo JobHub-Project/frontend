@@ -53,12 +53,24 @@
           </div>
           <div class="registration-field">
             <label for="password">Password</label>
-            <input id="password" name="password" type="password" autocomplete="new-password" required>
+            <div class="registration-password-control">
+              <input id="password" name="password" type="password" autocomplete="new-password" required>
+              <button class="registration-password-toggle" type="button" aria-controls="password" aria-label="Show password" aria-pressed="false">
+                <svg class="registration-password-eye" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.25 12s3.5-7 9.75-7 9.75 7 9.75 7-3.5 7-9.75 7-9.75-7-9.75-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <svg class="registration-password-eye-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.25 12s3.5-7 9.75-7 9.75 7 9.75 7-3.5 7-9.75 7-9.75-7-9.75-7Z"></path><path d="m3 3 18 18"></path></svg>
+              </button>
+            </div>
             <small id="password-error" hidden></small>
           </div>
           <div class="registration-field">
             <label for="confirmPassword">Confirm Password</label>
-            <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required>
+            <div class="registration-password-control">
+              <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required>
+              <button class="registration-password-toggle" type="button" aria-controls="confirmPassword" aria-label="Show confirm password" aria-pressed="false">
+                <svg class="registration-password-eye" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.25 12s3.5-7 9.75-7 9.75 7 9.75 7-3.5 7-9.75 7-9.75-7-9.75-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <svg class="registration-password-eye-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.25 12s3.5-7 9.75-7 9.75 7 9.75 7-3.5 7-9.75 7-9.75-7-9.75-7Z"></path><path d="m3 3 18 18"></path></svg>
+              </button>
+            </div>
             <small id="confirmPassword-error" hidden></small>
           </div>
           <div class="registration-field">
