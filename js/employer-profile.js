@@ -142,6 +142,11 @@ if (requireRolePage('employer')) {
       publicProfile.href = `company.html?name=${encodeURIComponent(company.name)}`;
       publicProfile.hidden = company.verification_status !== 'verified';
     } catch (error) {
+      const publicProfile = document.getElementById('public-profile');
+      if (publicProfile) {
+        publicProfile.hidden = true;
+        publicProfile.removeAttribute('href');
+      }
       feedback.innerHTML = `<p class="rounded border border-red-200 bg-red-50 p-3 text-sm text-red-800" role="alert">${esc(error.message)}</p>`;
     }
   }

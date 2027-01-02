@@ -26,6 +26,7 @@
           <a href="saved.html"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-4-6 4V4.75Z"/></svg>Saved Jobs</a>
           <a href="applications.html"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3.75h7l4 4V20a1.25 1.25 0 0 1-1.25 1.25h-9.5A1.25 1.25 0 0 1 6 20V5a1.25 1.25 0 0 1 1-1.25Z"/><path d="M14 4v4h4M9 12h6M9 16h6"/></svg>My Applications</a>
           <a href="profile.html"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.25"/><path d="M5.25 20a6.75 6.75 0 0 1 13.5 0"/></svg>My Profile</a>
+          <a href="plans.html"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M17 5.5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Pro Membership</a>
         </nav>
       </div>
       <button id="dashboard-logout" type="button"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 17l5-5-5-5M15 12H3.75"/><path d="M12 4h5.25A1.75 1.75 0 0 1 19 5.75v12.5A1.75 1.75 0 0 1 17.25 20H12"/></svg>Log Out</button>
@@ -36,13 +37,17 @@
           <h1 id="welcome">Welcome back!</h1>
           <p>Let’s build your career together!</p>
           <a class="dashboard-welcome-action" href="jobs.html">Explore Jobs</a>
+          <a id="membership-action" class="dashboard-welcome-action mt-2" href="plans.html">Upgrade to Pro</a>
         </div>
         <div class="dashboard-art" aria-hidden="true"><span>[Hero Illustration]</span></div>
       </section>
       <div id="feedback" class="dashboard-feedback"></div>
+      <section id="membership-summary" class="mb-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm" aria-label="Membership status" aria-live="polite">
+        <p class="text-sm text-slate-600">Loading membership from JobHub…</p>
+      </section>
       <section class="student-dashboard-cards" aria-label="Career tools">
         <a class="student-dashboard-card" href="profile.html">
-          <span class="student-card-icon student-readiness-icon" aria-hidden="true"><strong id="readiness-ring">75%</strong></span>
+          <span class="student-card-icon student-readiness-icon" aria-hidden="true"><strong id="readiness-ring">—</strong></span>
           <strong>Career Readiness Score</strong>
           <small>View Details →</small>
         </a>

@@ -17,6 +17,7 @@
       <label class="sr-only" for="q">Search applicant</label><input id="q" class="h-10 rounded border border-slate-300 px-3 text-sm" placeholder="Search applicant name or email">
       <label class="sr-only" for="status">Filter by status</label><select id="status" class="h-10 rounded border border-slate-300 bg-white px-3 text-sm"><option value="">All statuses</option><option value="pending">Pending</option><option value="reviewed">Under review</option><option value="shortlisted">Shortlisted</option><option value="interview">Interview</option><option value="accepted">Accepted</option><option value="rejected">Rejected</option><option value="withdrawn">Withdrawn</option></select>
       <label class="sr-only" for="match-sort">Sort by match</label><select id="match-sort" class="h-10 rounded border border-slate-300 bg-white px-3 text-sm"><option value="">Default order</option><option value="high">Highest match</option></select>
+      <div class="flex min-w-0 gap-2 sm:col-span-2"><label class="sr-only" for="skill-filter">Filter candidates by skill (Employer Premium)</label><input id="skill-filter" class="h-10 min-w-0 flex-1 rounded border border-slate-300 px-3 text-sm" placeholder="Candidate skill (Premium)"><button id="apply-skill-filter" class="rounded border border-blue-200 bg-blue-50 px-3 text-sm font-semibold text-blue-800" type="button">Filter by skill</button></div>
     </div>
     <p id="count" class="mt-4 text-sm text-slate-500" aria-live="polite"></p>
     <div id="feedback" class="mt-3"></div>

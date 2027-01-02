@@ -65,6 +65,15 @@ if (requireRolePage('employer')) {
   async function loadAnalytics() {
     try {
       const result = await api('/dashboard');
+      if (!result.advancedAnalyticsAvailable) {
+        months = [];
+        drawChart();
+        document.getElementById('monthly-summary').innerHTML = '';
+        document.getElementById('pipeline-list').innerHTML =
+          '<li class="text-sm text-slate-600">Recruitment analytics are available with Employer Premium.</li>';
+        feedback.innerHTML = '<p class="rounded border border-blue-200 bg-blue-50 p-3 text-sm text-blue-800">Upgrade to Employer Premium to view monthly application trends and pipeline analytics. <a class="font-bold underline" href="plans.html">View plans</a>.</p>';
+        return;
+      }
       const counts = new Map(result.applicationsByMonth.map((item) => [item.month, Number(item.count)]));
       const now = new Date();
       months = Array.from({ length: 6 }, (_, index) => {

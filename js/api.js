@@ -808,6 +808,17 @@ function setupLanguageToggle() {
   applyTranslations();
 }
 
+function setupFavicon() {
+  let favicon = document.querySelector('link[rel="icon"]');
+  if (!favicon) {
+    favicon = document.createElement('link');
+    favicon.rel = 'icon';
+    document.head.append(favicon);
+  }
+  favicon.type = 'image/svg+xml';
+  favicon.href = frontendAsset('img/favicon.svg');
+}
+
 function addFloatingLanguageToggle() {
   setupLanguageToggle();
 }
@@ -821,6 +832,7 @@ if (document.body) {
   });
   languageObserver.observe(document.body, { childList: true, characterData: true, subtree: true });
   applyTranslations();
+  setupFavicon();
   if (!document.getElementById('nav') && !document.getElementById('admin-nav')) addFloatingLanguageToggle();
 }
 
@@ -1200,9 +1212,26 @@ async function api(path, { method = 'GET', body } = {}) {
     const fallback = res.status === 413
       ? 'Uploaded files must be no larger than 5 MB.'
       : 'Something went wrong. Try again.';
-    throw new Error(typeof message === 'string' && message.trim() ? message : fallback);
+    const error = new Error(typeof message === 'string' && message.trim() ? message : fallback);
+    error.status = res.status;
+    throw error;
   }
   return data;
+}
+
+async function logoutAndRedirect(destination, button) {
+  if (button) button.disabled = true;
+  let logoutError;
+  try {
+    if (session.token) await api('/auth/logout', { method: 'POST' });
+  } catch (error) {
+    if (error.status !== 401) logoutError = error;
+  }
+  session.clear();
+  if (logoutError) {
+    window.alert(`Signed out on this device, but the server could not confirm session revocation: ${logoutError.message}`);
+  }
+  location.href = destination;
 }
 
 function profilePhotoSource(profilePhotoUrl) {
@@ -1298,6 +1327,7 @@ const SIDEBAR_ICON_PATHS = {
   company: '<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2M10 21v-3h4v3"/>',
   post: '<path d="M6 3.75h7l4 4V12M13 4v4h4"/><path d="M18 15v7M14.5 18.5h7"/>',
   analytics: '<path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/>',
+  monetization: '<path d="M12 2v20M17 5.5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
   settings: '<path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.75 1.75 0 1 1-2.5 2.5l-.1-.1a1.75 1.75 0 0 0-2.9 1.2v.3a1.75 1.75 0 1 1-3.5 0v-.2a1.75 1.75 0 0 0-2.9-1.3l-.1.1a1.75 1.75 0 1 1-2.5-2.5l.1-.1a1.75 1.75 0 0 0-1.2-2.9h-.3a1.75 1.75 0 1 1 0-3.5h.2a1.75 1.75 0 0 0 1.3-2.9l-.1-.1a1.75 1.75 0 1 1 2.5-2.5l.1.1a1.75 1.75 0 0 0 2.9-1.2v-.3a1.75 1.75 0 1 1 3.5 0v.2a1.75 1.75 0 0 0 2.9 1.3l.1-.1a1.75 1.75 0 1 1 2.5 2.5l-.1.1a1.75 1.75 0 0 0 1.2 2.9h.3a1.75 1.75 0 1 1 0 3.5h-.2a1.75 1.75 0 0 0-1.3 2.9Z"/>',
 };
 
@@ -1333,6 +1363,7 @@ function renderAdminShell(active = 'dashboard') {
     ['users', 'Users', 'admin-users.html', 'users'],
     ['companies', 'Companies', 'admin-companies.html', 'company'],
     ['jobs', 'Jobs', 'admin-jobs.html', 'jobs'],
+    ['monetization', 'Monetization', 'admin-monetization.html', 'monetization'],
   ];
   document.getElementById('admin-sidebar').innerHTML = `
     <nav class="flex flex-wrap gap-2 p-3 md:block md:space-y-1 md:p-4" aria-label="Admin navigation">
@@ -1361,29 +1392,31 @@ function renderAdminShell(active = 'dashboard') {
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.setAttribute('aria-label', 'Open menu');
   });
-  document.getElementById('admin-logout').onclick = () => {
-    session.clear();
-    location.href = 'admin-login.html';
-  };
+  const adminLogout = document.getElementById('admin-logout');
+  adminLogout.onclick = () => logoutAndRedirect('admin-login.html', adminLogout);
   setupLanguageToggle();
 }
 
-// base is '' for index.html and '../' for files in /pages
+// base is '' for home.html and '../' for files in /pages
 function renderNav(base = '') {
-  const u = session.user;
   const currentPage = location.pathname.split('/').pop() || 'index.html';
-  const publicLinks = [
-    ['index.html', 'Home', 'index.html'],
-    ['jobs.html', 'Find Jobs', 'pages/jobs.html'],
-    ['companies.html', 'Companies', 'pages/companies.html'],
-    ['about.html', 'About Us', 'pages/about.html'],
-  ];
+  const isAdminLoginPage = currentPage === 'admin-login.html';
+  const u = isAdminLoginPage ? null : session.user;
+  const publicLinks = isAdminLoginPage
+    ? [['index.html', 'Home', 'index.html']]
+    : [
+      ['home.html', 'Home', 'home.html'],
+      ['jobs.html', 'Find Jobs', 'pages/jobs.html'],
+      ['companies.html', 'Companies', 'pages/companies.html'],
+      ['about.html', 'About Us', 'pages/about.html'],
+    ];
   const roleLinks = u?.role === 'student'
     ? [
       ['student.html', 'Dashboard', 'pages/student.html', 'dashboard'],
       ['saved.html', 'Saved Jobs', 'pages/saved.html', 'bookmark'],
       ['applications.html', 'My Applications', 'pages/applications.html', 'applications'],
       ['profile.html', 'Profile', 'pages/profile.html', 'profile'],
+      ['plans.html', 'Pro Membership', 'pages/plans.html', 'analytics'],
     ]
     : u?.role === 'employer'
       ? [
@@ -1393,16 +1426,17 @@ function renderNav(base = '') {
         ['employer-applicants.html', 'Applicants', 'pages/employer-applicants.html', 'users'],
         ['employer-analytics.html', 'Analytics', 'pages/employer-analytics.html', 'analytics'],
         ['employer-profile.html', 'Company Profile', 'pages/employer-profile.html', 'company'],
+        ['plans.html', 'Premium Plans', 'pages/plans.html', 'analytics'],
       ]
       : [];
   const sidebarPages = u?.role === 'student'
-    ? ['applications.html', 'saved.html', 'profile.html']
+    ? ['applications.html', 'saved.html', 'profile.html', 'plans.html']
     : u?.role === 'employer'
-      ? ['employer.html', 'employer-jobs.html', 'employer-post.html', 'employer-applicants.html', 'employer-analytics.html', 'employer-profile.html']
+      ? ['employer.html', 'employer-jobs.html', 'employer-post.html', 'employer-applicants.html', 'employer-analytics.html', 'employer-profile.html', 'plans.html']
       : [];
   const hasRoleSidebar = sidebarPages.includes(currentPage);
-  const publicPages = [...publicLinks.map(([page]) => page), 'home.html', 'company.html', 'job.html'];
-  const isPublicPage = publicPages.includes(currentPage);
+  const publicPages = [...publicLinks.map(([page]) => page), 'index.html', 'company.html', 'job.html'];
+  const isPublicPage = isAdminLoginPage || publicPages.includes(currentPage);
   const isStudentDashboard = u?.role === 'student' && ['student.html', 'dashboard.html'].includes(currentPage);
   const hasStudentNotifications = isStudentDashboard && currentPage === 'student.html';
   const visibleLinks = isPublicPage
@@ -1413,16 +1447,17 @@ function renderNav(base = '') {
   const sidebarLinks = u?.role === 'student'
     ? [
       ['student.html', 'Dashboard', 'pages/student.html', 'dashboard'],
-      ['jobs.html', 'Job Matches', 'pages/jobs.html', 'search'],
-      ['applications.html', 'Applications', 'pages/applications.html', 'applications'],
+      ['jobs.html', 'Find Jobs', 'pages/jobs.html', 'search'],
+      ['applications.html', 'My Applications', 'pages/applications.html', 'applications'],
       ['saved.html', 'Saved Jobs', 'pages/saved.html', 'bookmark'],
-      ['profile.html', 'Settings', 'pages/profile.html', 'settings'],
+      ['profile.html', 'My Profile', 'pages/profile.html', 'profile'],
+      ['plans.html', 'Pro Membership', 'pages/plans.html', 'analytics'],
     ]
     : roleLinks;
   const brandPath = isPublicPage
-    ? (base ? '../home.html' : 'home.html')
+    ? 'home.html'
     : u?.role === 'student' ? 'pages/student.html'
-      : u?.role === 'employer' ? 'pages/employer.html' : 'index.html';
+      : u?.role === 'employer' ? 'pages/employer.html' : 'home.html';
   const profileLink = u?.role === 'student'
     ? `<a class="nav-profile" href="${base}pages/profile.html">My Profile</a>`
     : u?.role === 'employer'
@@ -1430,7 +1465,9 @@ function renderNav(base = '') {
       : u?.role === 'admin'
         ? `<a class="nav-profile" href="${base}pages/admin-profile.html">My Profile</a>`
         : '';
-  const links = u
+  const links = isAdminLoginPage
+    ? ''
+    : u
     ? hasRoleSidebar
       ? `<a class="nav-account" href="${base}pages/${u.role === 'employer' ? 'employer-profile.html' : 'profile.html'}" aria-label="Account settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg></a>`
       : `${profileLink || `<span class="nav-user">${userText(u.name)}</span>`}<button id="logout" class="nav-sign-in">Log out</button>`
@@ -1488,8 +1525,8 @@ function renderNav(base = '') {
     toggle.setAttribute('aria-label', 'Open menu');
   });
   const out = document.getElementById('logout');
-  if (out) out.onclick = () => { session.clear(); location.href = base + 'index.html'; };
+  if (out) out.onclick = () => logoutAndRedirect(base + 'home.html', out);
   const sidebarLogout = document.getElementById('sidebar-logout');
-  if (sidebarLogout) sidebarLogout.onclick = () => { session.clear(); location.href = base + 'index.html'; };
+  if (sidebarLogout) sidebarLogout.onclick = () => logoutAndRedirect(base + 'home.html', sidebarLogout);
   setupLanguageToggle();
 }

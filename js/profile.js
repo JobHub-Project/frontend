@@ -1,5 +1,13 @@
 if (requireRolePage('student')) {
   renderNav('../');
+  api('/billing/subscriptions/me').then(({ subscription }) => {
+    const isPro = subscription.status === 'active' &&
+      ['premium', 'premium-yearly'].includes(subscription.plan_code);
+    document.getElementById('pro-badge').hidden = !isPro;
+  }).catch((error) => {
+    document.getElementById('feedback').innerHTML =
+      `<p class="rounded border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800" role="status">Membership status could not be loaded: ${esc(error.message)}</p>`;
+  });
 
   const form = document.getElementById('profile-form');
   const feedback = document.getElementById('feedback');

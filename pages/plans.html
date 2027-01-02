@@ -10,9 +10,21 @@
 <body class="min-h-screen bg-[#F3F4F6] text-[#1F2937]">
   <header id="nav" class="border-b border-slate-200 bg-white"></header>
   <main class="mx-auto max-w-6xl px-5 py-10">
-    <div class="text-center"><p class="text-sm font-bold uppercase tracking-wide text-blue-700">Freemium plans</p><h1 id="plans-title" class="mt-2 text-3xl font-extrabold">Choose a plan</h1></div>
+    <div class="text-center"><p class="text-sm font-bold uppercase tracking-wide text-blue-700">JobHub membership</p><h1 id="plans-title" class="mt-2 text-3xl font-extrabold">Choose a plan</h1><p class="mx-auto mt-2 max-w-2xl text-sm text-slate-600">Keep your free account for core job search, applications, and company tools. Paid access begins only after the payment provider confirms your payment.</p></div>
     <div id="plans-feedback" class="mx-auto mt-5 max-w-2xl"></div>
+    <section id="subscription-summary" class="mx-auto mt-6 max-w-4xl rounded-xl border border-slate-200 bg-white p-5 shadow-sm" aria-labelledby="subscription-heading">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div><h2 id="subscription-heading" class="font-extrabold">Your current membership</h2><p id="subscription-status" class="mt-1 text-sm text-slate-600" role="status">Loading membership status…</p></div>
+        <button id="cancel-subscription" class="rounded border border-red-200 px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-50" type="button" hidden>Cancel at period end</button>
+      </div>
+    </section>
     <div id="plan-grid" class="mt-7 grid gap-5 md:grid-cols-2"></div>
+    <section class="mx-auto mt-10 max-w-4xl" aria-labelledby="payment-history-heading">
+      <h2 id="payment-history-heading" class="text-xl font-extrabold">Payment history</h2>
+      <div id="payment-history" class="mt-3 overflow-x-auto rounded-xl border border-slate-200 bg-white p-4">
+        <p class="text-sm text-slate-500">Loading payment history…</p>
+      </div>
+    </section>
   </main>
   <script src="../js/api.js"></script>
   <script src="../js/plans.js"></script>

@@ -17,7 +17,10 @@ if (requireRolePage('admin')) {
       list.innerHTML = data.jobs.length ? data.jobs.map((job) => `
         <article class="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
           <div class="min-w-[220px] flex-1"><h2 class="font-extrabold">${userText(localizedJobTitle(job.title))}</h2><p class="mt-1 text-sm text-slate-500">${userText(job.company)} · ${Number(job.applicants)} applicants${job.deadline ? ' · deadline ' + esc(new Date(job.deadline).toLocaleDateString()) : ''}</p><span class="mt-2 inline-flex rounded-full border border-slate-300 px-2.5 py-1 text-xs font-semibold">${esc(job.status)}</span></div>
-          ${job.status !== 'removed' ? `<div class="flex flex-wrap gap-2"><button class="job-action rounded border border-slate-300 px-3 py-2 text-sm font-semibold" data-id="${esc(job.id)}" data-status="${job.status === 'open' ? 'closed' : 'open'}">${job.status === 'open' ? 'Close job' : 'Reopen job'}</button><button class="job-action rounded border border-red-200 px-3 py-2 text-sm font-semibold text-red-700" data-id="${esc(job.id)}" data-status="removed">Remove</button></div>` : ''}
+          <div class="flex flex-wrap gap-2">
+            <a class="inline-flex items-center rounded border border-blue-200 px-3 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50" href="job.html?id=${encodeURIComponent(job.id)}">View job details</a>
+            ${job.status !== 'removed' ? `<button class="job-action rounded border border-slate-300 px-3 py-2 text-sm font-semibold" data-id="${esc(job.id)}" data-status="${job.status === 'open' ? 'closed' : 'open'}">${job.status === 'open' ? 'Close job' : 'Reopen job'}</button><button class="job-action rounded border border-red-200 px-3 py-2 text-sm font-semibold text-red-700" data-id="${esc(job.id)}" data-status="removed">Remove</button>` : ''}
+          </div>
         </article>`).join('') : '<p class="rounded-lg border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">No jobs found.</p>';
     } catch (error) {
       list.innerHTML = `<p class="rounded border border-red-200 bg-red-50 p-4 text-sm text-red-700">${esc(error.message)}</p>`;

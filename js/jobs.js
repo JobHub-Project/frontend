@@ -5,6 +5,8 @@ const list = document.getElementById('job-list');
 const count = document.getElementById('count');
 const pagination = document.getElementById('pagination');
 const feedback = document.getElementById('feedback');
+const promotedSection = document.getElementById('promoted-section');
+const promotedList = document.getElementById('promoted-list');
 const perPage = 3;
 let allJobs = [];
 let currentPage = 1;
@@ -50,6 +52,31 @@ function filteredJobs() {
   return filtered;
 }
 
+function renderJobCard(job) {
+  return `
+    <article class="job-result">
+      <div class="job-result-main">
+        ${companyLogo(job.company, 'h-10 w-10 rounded-full')}
+        <div class="job-result-copy">
+          ${job.is_featured ? '<span class="mb-1 inline-flex rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900">Featured</span>' : ''}
+          <a class="job-result-title" href="job.html?id=${encodeURIComponent(job.id)}">${userText(localizedJobTitle(job.title))}</a>
+          <a class="job-result-company" href="company.html?name=${encodeURIComponent(job.company || '')}">${userText(localizedCompanyName(job.company || 'Company', job.company_khmer_name))}</a>
+          <div class="job-result-tags">
+            <span>${userText(jobTypeLabel(job))}</span>
+            <span>${userText(({ remote: 'Remote', 'on-site': 'On-site', hybrid: 'Hybrid' })[arrangement(job)] || arrangement(job))}</span>
+          </div>
+          <p class="job-result-location">${job.location ? userText(job.location) : localizedLabel('Location not listed')}</p>
+        </div>
+        <div class="job-result-actions">
+          <span class="job-result-salary">${esc(salaryUsdRange(job))}</span>
+          <button class="save-job" type="button" data-job-id="${esc(job.id)}" aria-label="Save ${esc(localizedJobTitle(job.title))}" title="Save job">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-3.75L6 21V4.75Zm2 .25v12.4l4-2.5 4 2.5V5H8Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </article>`;
+}
+
 function populateLocations() {
   const locationSelect = document.getElementById('location');
   const currentLocation = locationSelect.value || initialLocation;
@@ -72,41 +99,41 @@ function updateFilterCount() {
 }
 
 function render() {
-  const jobs = filteredJobs();
+  const matchingJobs = filteredJobs();
+  const promotedJobs = matchingJobs.filter((job) => job.is_featured);
+  const jobs = matchingJobs.filter((job) => !job.is_featured);
+  promotedSection.hidden = promotedJobs.length === 0;
+  promotedList.innerHTML = promotedJobs.map(renderJobCard).join('');
   const pageCount = Math.max(1, Math.ceil(jobs.length / perPage));
   currentPage = Math.min(currentPage, pageCount);
   const startIndex = (currentPage - 1) * perPage;
   const first = jobs.length ? startIndex + 1 : 0;
   const visible = jobs.slice(startIndex, startIndex + perPage);
   const last = Math.min(startIndex + perPage, jobs.length);
-  count.textContent = `Showing ${first}–${last} of ${jobs.length} ${jobs.length === 1 ? 'job' : 'jobs'}`;
-  list.innerHTML = visible.length ? visible.map((job) => `
-    <article class="job-result">
-      <div class="job-result-main">
-        ${companyLogo(job.company, 'h-10 w-10 rounded-full')}
-        <div class="job-result-copy">
-          <a class="job-result-title" href="job.html?id=${encodeURIComponent(job.id)}">${userText(localizedJobTitle(job.title))}</a>
-          <a class="job-result-company" href="company.html?name=${encodeURIComponent(job.company || '')}">${userText(localizedCompanyName(job.company || 'Company', job.company_khmer_name))}</a>
-          <div class="job-result-tags">
-            <span>${userText(jobTypeLabel(job))}</span>
-            <span>${userText(({ remote: 'Remote', 'on-site': 'On-site', hybrid: 'Hybrid' })[arrangement(job)] || arrangement(job))}</span>
-          </div>
-          <p class="job-result-location">${job.location ? userText(job.location) : localizedLabel('Location not listed')}</p>
-        </div>
-        <div class="job-result-actions">
-          <span class="job-result-salary">${esc(salaryUsdRange(job))}</span>
-          <button class="save-job" type="button" data-job-id="${esc(job.id)}" aria-label="Save ${esc(localizedJobTitle(job.title))}" title="Save job">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-3.75L6 21V4.75Zm2 .25v12.4l4-2.5 4 2.5V5H8Z"/></svg>
-          </button>
-        </div>
-      </div>
-    </article>`).join('')
-    : '<div class="rounded-lg border border-slate-200 bg-white p-6 text-center text-sm text-slate-600">No jobs match your search. Try fewer filters or a different keyword.</div>';
+  count.textContent = `Showing ${first}–${last} of ${jobs.length} ${jobs.length === 1 ? 'job' : 'jobs'}${promotedJobs.length ? ` · ${promotedJobs.length} promoted` : ''}`;
+  list.innerHTML = visible.length ? visible.map(renderJobCard).join('')
+    : promotedJobs.length ? ''
+      : '<div class="rounded-lg border border-slate-200 bg-white p-6 text-center text-sm text-slate-600">No jobs match your search. Try fewer filters or a different keyword.</div>';
 
-  pagination.innerHTML = pageCount > 1 ? Array.from({ length: pageCount }, (_, index) => {
-    const page = index + 1;
-    return `<button class="rounded border px-3 py-2 text-sm ${page === currentPage ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-300 bg-white text-slate-700'}" type="button" data-page="${page}" aria-label="Page ${page}" aria-current="${page === currentPage ? 'page' : 'false'}">${page}</button>`;
-  }).join('') : '';
+  if (pageCount <= 1) {
+    pagination.innerHTML = '';
+  } else {
+    const compact = window.matchMedia('(max-width: 760px)').matches;
+    const pages = compact
+      ? [...new Set([1, currentPage - 1, currentPage, currentPage + 1, pageCount].filter((page) => page >= 1 && page <= pageCount))]
+      : Array.from({ length: pageCount }, (_, index) => index + 1);
+    const pageButtons = pages.map((page, index) => {
+      const previous = pages[index - 1];
+      const ellipsis = previous && page - previous > 1
+        ? '<span class="pagination-ellipsis" aria-hidden="true">…</span>'
+        : '';
+      return `${ellipsis}<button class="rounded border px-3 py-2 text-sm ${page === currentPage ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-300 bg-white text-slate-700'}" type="button" data-page="${page}" aria-label="Page ${page}" aria-current="${page === currentPage ? 'page' : 'false'}">${page}</button>`;
+    }).join('');
+    pagination.innerHTML = `
+      <button class="pagination-direction" type="button" data-page="${currentPage - 1}" aria-label="Previous page" ${currentPage <= 1 ? 'disabled' : ''}>Previous</button>
+      ${pageButtons}
+      <button class="pagination-direction" type="button" data-page="${currentPage + 1}" aria-label="Next page" ${currentPage >= pageCount ? 'disabled' : ''}>Next</button>`;
+  }
 }
 
 async function load() {
@@ -147,13 +174,18 @@ const filterToggle = document.getElementById('open-filter');
 function closeFilters() {
   filterPanel.classList.remove('is-open');
   filterBackdrop.hidden = true;
+  filterPanel.removeAttribute('role');
+  filterPanel.removeAttribute('aria-modal');
   filterToggle.setAttribute('aria-expanded', 'false');
   filterToggle.focus();
 }
 filterToggle.addEventListener('click', () => {
   filterPanel.classList.add('is-open');
   filterBackdrop.hidden = false;
+  filterPanel.setAttribute('role', 'dialog');
+  filterPanel.setAttribute('aria-modal', 'true');
   filterToggle.setAttribute('aria-expanded', 'true');
+  document.getElementById('close-filter').focus();
 });
 document.getElementById('close-filter').addEventListener('click', closeFilters);
 filterBackdrop.addEventListener('click', closeFilters);
@@ -175,15 +207,34 @@ document.getElementById('clear').addEventListener('click', () => {
 });
 document.getElementById('filter-panel').addEventListener('input', updateFilterCount);
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && filterPanel.classList.contains('is-open')) closeFilters();
+  if (!filterPanel.classList.contains('is-open')) return;
+  if (event.key === 'Escape') {
+    closeFilters();
+    return;
+  }
+  if (event.key === 'Tab') {
+    const focusable = [...filterPanel.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), a[href]')]
+      .filter((element) => element.offsetParent !== null);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
 });
 pagination.addEventListener('click', (event) => {
   const button = event.target.closest('[data-page]');
-  if (!button) return;
-  currentPage = Number(button.dataset.page);
+  if (!button || button.disabled) return;
+  const pageCount = Math.max(1, Math.ceil(filteredJobs().length / perPage));
+  currentPage = Math.min(pageCount, Math.max(1, Number(button.dataset.page)));
   render();
 });
-list.addEventListener('click', async (event) => {
+async function handleSaveClick(event) {
   const button = event.target.closest('.save-job');
   if (!button) return;
   if (!session.user || session.user.role !== 'student') {
@@ -201,8 +252,11 @@ list.addEventListener('click', async (event) => {
   } catch (error) {
     feedback.innerHTML = `<p class="mb-3 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-800" role="alert">${esc(error.message)}</p>`;
   }
-});
+}
+list.addEventListener('click', handleSaveClick);
+promotedList.addEventListener('click', handleSaveClick);
 
 load();
 updateFilterCount();
 document.addEventListener('jobhub:languagechange', () => { currentPage = 1; render(); updateFilterCount(); });
+window.addEventListener('resize', () => render());

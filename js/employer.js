@@ -27,8 +27,45 @@ async function loadStats() {
   const by = Object.fromEntries(d.applicationsByStatus.map((s) => [s.status, s.count]));
   const total = Object.values(by).reduce((a, b) => a + b, 0);
   const box = (n, label) => `<div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><div class="text-3xl font-extrabold text-slate-900">${n ?? 0}</div><div class="mt-1 text-sm text-slate-500">${label}</div></div>`;
-  document.getElementById('stats').innerHTML =
-    box(d.jobs.open, 'Open jobs') + box(total, 'Applications') + box(by.shortlisted, 'Shortlisted') + box((Number(by.accepted) || 0) + (Number(by.hired) || 0), 'Accepted');
+  const basicStats = box(d.jobs.open, 'Open jobs') + box(total, 'Applications');
+  const premiumStats = box(by.shortlisted, 'Shortlisted') + box((Number(by.accepted) || 0) + (Number(by.hired) || 0), 'Accepted');
+  document.getElementById('stats').innerHTML = basicStats +
+    (d.advancedAnalyticsAvailable
+      ? premiumStats
+      : '<a class="rounded-xl border border-blue-200 bg-blue-50 p-5 text-sm font-semibold text-blue-800 no-underline" href="plans.html">Upgrade to Employer Premium for recruitment analytics.</a>');
+}
+
+async function loadMembership() {
+  const summary = document.getElementById('membership-summary');
+  try {
+    const { subscription } = await api('/billing/subscriptions/me');
+    const isPremium = subscription.status === 'active' && subscription.plan_code === 'business';
+    const periodEnd = subscription.current_period_end ? new Date(subscription.current_period_end) : null;
+    const expires = periodEnd && !Number.isNaN(periodEnd.getTime())
+      ? periodEnd.toLocaleDateString()
+      : null;
+    const features = isPremium && Array.isArray(subscription.features) ? subscription.features : [];
+    summary.innerHTML = `
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-lg font-extrabold">${esc(subscription.plan_name || (isPremium ? 'Employer Premium' : 'Free Employer'))}</h2>
+            ${isPremium ? '<span class="rounded-full bg-violet-100 px-2.5 py-1 text-xs font-bold text-violet-800">Employer Premium</span>' : ''}
+            <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-800">${esc(subscription.status || 'active')}</span>
+          </div>
+          ${expires ? `<p class="mt-1 text-sm text-slate-600">Membership expires ${esc(expires)}</p>` : ''}
+          ${subscription.activation_source === 'admin_demo_grant'
+            ? '<p class="mt-1 text-xs font-semibold text-blue-700">School demo membership · not a payment</p>'
+            : ''}
+        </div>
+        <a class="rounded border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 no-underline hover:bg-slate-50" href="plans.html">Manage membership</a>
+      </div>
+      ${features.length
+        ? `<ul class="mt-4 grid gap-2 text-sm text-slate-700 sm:grid-cols-2">${features.map((feature) => `<li class="rounded bg-slate-50 px-3 py-2">${userText(feature)}</li>`).join('')}</ul>`
+        : ''}`;
+  } catch (error) {
+    summary.innerHTML = `<p class="text-sm text-amber-800" role="status">Membership status could not be loaded: ${esc(error.message)}</p>`;
+  }
 }
 
 async function loadJobs() {
@@ -131,5 +168,5 @@ document.getElementById('load-starters').addEventListener('click', async (event)
   }
 });
 
-Promise.all([loadStats(), loadJobs()]).catch((err) => notice(msg, err.message));
+Promise.all([loadStats(), loadJobs(), loadMembership()]).catch((err) => notice(msg, err.message));
 })();

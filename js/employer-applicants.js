@@ -5,6 +5,8 @@ if (requireRolePage('employer')) {
   const query = document.getElementById('q');
   const statusSelect = document.getElementById('status');
   const matchSort = document.getElementById('match-sort');
+  const skillFilter = document.getElementById('skill-filter');
+  const skillFilterButton = document.getElementById('apply-skill-filter');
   const list = document.getElementById('applicant-list');
   const count = document.getElementById('count');
   const feedback = document.getElementById('feedback');
@@ -103,11 +105,14 @@ if (requireRolePage('employer')) {
   async function loadApplicants() {
     list.innerHTML = '<p class="text-sm text-slate-500">Loading applicants…</p>';
     try {
+      const selectedJob = jobSelect.value || initialJob;
       jobs = await api('/jobs/mine');
       jobSelect.innerHTML = '<option value="">All jobs</option>' + jobs.map((job) => `<option value="${esc(job.id)}" translate="no">${esc(localizedJobTitle(job.title))}</option>`).join('');
-      if (jobs.some((job) => String(job.id) === initialJob)) jobSelect.value = initialJob;
+      if (jobs.some((job) => String(job.id) === selectedJob)) jobSelect.value = selectedJob;
+      const skill = skillFilter.value.trim();
+      const skillQuery = skill ? `?skill=${encodeURIComponent(skill)}` : '';
       const groups = await Promise.all(jobs.map(async (job) => {
-        const apps = await api(`/applications/job/${encodeURIComponent(job.id)}`);
+        const apps = await api(`/applications/job/${encodeURIComponent(job.id)}${skillQuery}`);
         return apps.map((app) => ({
           ...app,
           job_id: job.id,
@@ -190,6 +195,7 @@ if (requireRolePage('employer')) {
   statusSelect.addEventListener('change', render);
   matchSort.addEventListener('change', render);
   query.addEventListener('input', render);
+  skillFilterButton.addEventListener('click', loadApplicants);
   document.addEventListener('jobhub:languagechange', () => {
     jobSelect.innerHTML = '<option value="">All jobs</option>' + jobs.map((job) => `<option value="${esc(job.id)}" translate="no">${esc(localizedJobTitle(job.title))}</option>`).join('');
     render();

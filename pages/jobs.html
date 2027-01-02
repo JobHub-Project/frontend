@@ -46,7 +46,7 @@
           <div class="filter-heading">
             <h2>Filters</h2>
             <button id="clear" type="button">Clear all</button>
-            <button id="close-filter" class="mobile-filter-close" type="button">Done</button>
+            <button id="close-filter" class="mobile-filter-close" type="button" aria-label="Close filters and return to job results">Done</button>
           </div>
           <fieldset>
             <legend>Job Type</legend>
@@ -93,6 +93,10 @@
             </label>
           </div>
           <div id="feedback" aria-live="polite"></div>
+          <section id="promoted-section" class="mb-5 rounded-xl border border-amber-200 bg-amber-50 p-4" aria-labelledby="promoted-heading" hidden>
+            <div class="mb-3"><h2 id="promoted-heading" class="text-lg font-extrabold text-amber-950">Promoted jobs</h2><p class="text-sm text-amber-900">Paid featured listings from verified employers.</p></div>
+            <div id="promoted-list" class="job-results-list"></div>
+          </section>
           <div id="job-list" class="job-results-list"></div>
           <nav id="pagination" class="reference-pagination" aria-label="Job pages"></nav>
         </section>
